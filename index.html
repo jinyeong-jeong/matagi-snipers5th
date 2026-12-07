@@ -1,9 +1,15 @@
 <!DOCTYPE html>
-<html lang="ja" class="scroll-smooth">
+<html lang="ja">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>MATAGI SNIPERS 5th Anniversary // THE HUNT & ARCHIVE</title>
+  <title>MATAGI SNIPERS 5th Anniversary // THE HUNT &amp; ARCHIVE</title>
+  <meta name="description" content="日本初のシニアプロeスポーツチーム「マタギスナイパーズ（MATAGI SNIPERS）」5周年記念特設サイト。秋田から世界へ挑み続けた5年間の軌跡、インタビュー、アーカイブを公開。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:title" content="MATAGI SNIPERS 5th Anniversary // THE HUNT &amp; ARCHIVE">
+  <meta property="og:description" content="「年齢はただの数字に過ぎない。我らは今も、獲物を追う狩人だ。」マタギスナイパーズ5周年記念特設サイト。">
+  <meta property="og:image" content="./img/KV.webp">
   <link rel="icon" type="image/svg+xml" href="./img/MS%20logo.svg">
 
   <!-- Typography: Tactical Athletic Editorial -->
@@ -90,7 +96,6 @@
           src="./img/KV.webp"
           alt="MATAGI SNIPERS Key Visual"
           class="hero-image"
-          onerror="this.onerror=null; this.src='./img/KV.png';"
         />
         <div class="hero-bottom-gradient"></div>
       </div>
@@ -98,7 +103,7 @@
       <div class="hero-slogan-container">
         <div class="hero-subtag">
           <span class="subtag-line"></span>
-          <span class="subtag-text">MATAGI SNIPERS // 5TH ANNIVERSARY</span>
+          <span class="subtag-text">MATAGI SNIPERS · 5TH ANNIVERSARY</span>
           <span class="subtag-line"></span>
         </div>
 
@@ -113,33 +118,19 @@
       </div>
     </section>
 
-    <!-- 공유 SVG 필터: 자연스러운 손찢김 종이 결 & 펄프 섬유질 -->
-    <svg width="0" height="0" style="position:absolute; pointer-events:none;" aria-hidden="true">
-      <defs>
-        <filter id="tornPaperNatural" x="-4%" y="-25%" width="108%" height="150%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.018 0.068" numOctaves="5" seed="11" result="paperNoise" />
-          <feDisplacementMap in="SourceGraphic" in2="paperNoise" scale="11" xChannelSelector="R" yChannelSelector="G" />
-        </filter>
-        <filter id="tornPulpNatural" x="-4%" y="-25%" width="108%" height="150%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.048 0.145" numOctaves="5" seed="29" result="pulpNoise" />
-          <feDisplacementMap in="SourceGraphic" in2="pulpNoise" scale="14" xChannelSelector="R" yChannelSelector="G" />
-        </filter>
-        <filter id="tornMiniNatural" x="-6%" y="-25%" width="112%" height="150%">
-          <feTurbulence type="fractalNoise" baseFrequency="0.032 0.098" numOctaves="4" seed="47" result="miniNoise" />
-          <feDisplacementMap in="SourceGraphic" in2="miniNoise" scale="8" xChannelSelector="R" yChannelSelector="G" />
-        </filter>
-      </defs>
-    </svg>
-
-    <!-- [SECTION 02] MESSAGE // 직선 섹션 전환 + 라이트 페이퍼 에디토리얼 구성 -->
+    <!-- [SECTION 02] MESSAGE // 하이콘트라스트 화이트 에디토리얼 -->
     <section id="sec-message" data-theme="light" class="editorial-section bg-paper message-clean-section">
       <div class="editorial-bg-watermark wm-message-hero">MESSAGE</div>
-      <div class="editorial-sector-tag">[ MATAGI-MAGAZINE // SECTION-02 : LEADERSHIP ]</div>
 
       <div class="section-content-wrap message-editorial-wrap">
         <div class="message-title-header">
+          <div class="section-index-badge">
+            <span>02</span>
+            <span class="index-badge-line"></span>
+            <span>LEADERSHIP MESSAGE</span>
+          </div>
           <h2 class="message-display-en">MESSAGE</h2>
-          <p class="message-display-jp">「5年の奇跡を、支えてくれたあなたへ」</p>
+          <p class="message-display-jp">5年の奇跡を、支えてくれたあなたへ</p>
         </div>
 
         <div class="message-body-text">
@@ -193,26 +184,20 @@
           <span class="history-nav-reveal-glyph" aria-hidden="true">&lt;</span>
         </button>
 
-        <!-- 화면 좌측 끝(left: 0) 밀착 연도 회전 다이얼 (활성 연도가 중앙 ▶ 바로 오른쪽 수평선상에 정확히 일치) -->
-        <aside class="history-arc-rail-aside" id="historyArcDialStage" aria-label="年度選択回転ダイヤル">
-          <svg class="history-arc-svg" viewBox="0 0 140 520" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M 0 12 Q 112 260 0 508" fill="none" stroke="rgba(255,255,255,0.18)" stroke-width="1.2" />
-            <path d="M 38 178 Q 74 260 38 342" fill="none" stroke="#8B2A7D" stroke-width="2.5" />
-          </svg>
-
-          <!-- 중앙 고정 포인터 (▶) -->
-          <span class="history-arc-pointer" aria-hidden="true">▶</span>
-
-          <!-- JS에서 HISTORY_ARCHIVE_DATA 6개 연도(2021~2026) 자동 렌더링 -->
+        <!-- 좌측 미니멀 수직 연도 인덱스 레일 (2021~2026) -->
+        <aside class="history-arc-rail-aside" id="historyArcDialStage" aria-label="年度選択インデックス">
           <div class="history-arc-items" id="historyArcItems" role="listbox" aria-label="年度一覧"></div>
         </aside>
 
-        <!-- 전경 콘텐츠: 상단 키커 + 하단 좌측(헤드라인·요약) / 우측(명확한 연도·건수 연동 상세보기 CTA 버튼) -->
+        <!-- 전경 콘텐츠: 상단 키커·카운터 바 + 하단 좌측(헤드라인·요약) / 우측(상세보기 CTA 버튼) -->
         <div class="history-wide-foreground">
-          <div class="history-wide-top-kicker">
-            <span class="scope-kicker-num">03</span>
-            <span class="scope-kicker-line" aria-hidden="true"></span>
-            <span>HISTORY // 5年間の軌跡</span>
+          <div class="history-top-bar">
+            <div class="history-wide-top-kicker">
+              <span class="scope-kicker-num">03</span>
+              <span class="scope-kicker-line" aria-hidden="true"></span>
+              <span>HISTORY — 5 YEARS CHRONICLE</span>
+            </div>
+            <span class="history-year-counter" id="historyYearCounter">01 / 06</span>
           </div>
 
           <div class="history-bottom-bar">
@@ -221,7 +206,6 @@
                 <span class="history-wide-badge" id="historyWideBadge">2021 — 1ST YEAR</span>
                 <span class="history-wide-period" id="historyWidePeriod">2021.09 – 2021.11</span>
                 <span class="history-wide-events-count" id="historyWideEventsCount">04 EVENTS</span>
-                <span class="history-year-counter" id="historyYearCounter">01 / 06</span>
               </div>
 
               <div class="history-headline-row">
@@ -292,98 +276,98 @@
       </div>
     </section>
 
-    <!-- [SECTION 04] SPECIAL INTERVIEW // 다크 배경 통합 섹션 (화이트 인터뷰 박스: PART 01 GM 세로 배치 + PART 02 네임 탭 & 대각선 쇼케이스) -->
+    <!-- [SECTION 04] SPECIAL INTERVIEW // T1·Gen.G 스타일 풀와이드 블랙 에디토리얼 -->
     <section id="sec-interview" data-theme="dark" class="torn-interview-section">
-      <div class="editorial-sector-tag">[ MATAGI-MAGAZINE // SECTION-04 : SPECIAL INTERVIEW ]</div>
-
       <!-- 통합 섹션 헤더 -->
       <header class="torn-section-header">
         <div class="section-index-badge">
           <span>04</span>
           <span class="index-badge-line"></span>
-          <span>SPECIAL INTERVIEW // LEADERSHIP &amp; ROSTER</span>
+          <span>SPECIAL INTERVIEW</span>
         </div>
         <h2 class="torn-main-title">THE VOICE</h2>
         <p class="torn-sub-desc">黒き戦場の裂け目から現れる、指揮官と狩人たちの真実の言葉。</p>
       </header>
 
-      <!-- =================================================================== -->
-      <!-- [DARK CANVAS + WHITE INTERVIEW BOXES] PART 01 (GM) + PART 02 (ROSTER) -->
-      <!-- =================================================================== -->
       <div class="iv-unified-container">
-        <!-- [PART 01] 리더십 인터뷰 (초대 GM & 현 GM 화이트 인터뷰 박스 세로 배치) -->
+        <!-- [PART 01] 리더십 인터뷰 (초대 GM · 현 GM 풀폭 대형 세로 전개) -->
         <div class="iv-leadership-stage">
           <div class="iv-part-head">
-            <span class="iv-part-kicker">PART 01 // LEADERSHIP MESSAGE</span>
+            <span class="iv-part-kicker">PART 01 · LEADERSHIP</span>
             <h3 class="iv-part-heading">指揮官メッセージ：創設から未来へ</h3>
           </div>
 
           <div class="iv-leadership-stack">
             <!-- [PART 01-A] 초대 GM 오가타 무소 -->
-            <article class="commander-column iv-white-box">
-              <div class="commander-meta-row">
-                <span class="commander-badge">LEADERSHIP 01 // FIRST GM</span>
-                <span class="commander-year">2021 — 2023</span>
+            <article class="iv-white-box">
+              <div class="iv-gm-meta-col">
+                <span class="iv-gm-num" aria-hidden="true">01</span>
+                <div class="commander-meta-row">
+                  <span class="commander-badge">FIRST GM</span>
+                  <span class="commander-year">2021 — 2023</span>
+                </div>
+                <h4 class="commander-name">初代GM<br>緒方 無双</h4>
               </div>
-              <h4 class="commander-name">初代GM 緒方 無双</h4>
-              <blockquote class="commander-quote">
-                「創設初期、すべてが不可能に見えた日々。<br>
-                デバイスを握るシニア選手たちの指先から、確かに勝負師の熱量が芽生えていた。」
-              </blockquote>
-              <div class="commander-body-copy">
-                <p>
-                  平均年齢66歳でプロeスポーツチームを立ち上げると発表した当初、周囲からは驚きの声ばかりが寄せられました。しかし、初めてゲーミングマウスを握り、画面の向こうの標的を見据えたメンバーの眼差しは、年齢という枠を完全に超えていました。
-                </p>
-                <p>
-                  一勝の重み、仲間と声を掛け合う喜び。あの原点の日々があったからこそ、マタギスナイパーズは単なる話題作りではなく、本物の「狩人の集団」へと成長できたのです。
-                </p>
+              <div class="iv-gm-content-col">
+                <blockquote class="commander-quote">
+                  「創設初期、すべてが不可能に見えた日々。<br>
+                  デバイスを握るシニア選手たちの指先から、確かに勝負師の熱量が芽生えていた。」
+                </blockquote>
+                <div class="commander-body-copy">
+                  <p>
+                    平均年齢66歳でプロeスポーツチームを立ち上げると発表した当初、周囲からは驚きの声ばかりが寄せられました。しかし、初めてゲーミングマウスを握り、画面の向こうの標的を見据えたメンバーの眼差しは、年齢という枠を完全に超えていました。
+                  </p>
+                  <p>
+                    一勝の重み、仲間と声を掛け合う喜び。あの原点の日々があったからこそ、マタギスナイパーズは単なる話題作りではなく、本物の「狩人の集団」へと成長できたのです。
+                  </p>
+                </div>
               </div>
             </article>
 
             <!-- [PART 01-B] 현 GM 겸 오너 스도 코헤이 -->
-            <article class="commander-column iv-white-box">
-              <div class="commander-meta-row">
-                <span class="commander-badge">LEADERSHIP 02 // OWNER &amp; CURRENT GM</span>
-                <span class="commander-year">2021 — 2026</span>
+            <article class="iv-white-box">
+              <div class="iv-gm-meta-col">
+                <span class="iv-gm-num" aria-hidden="true">02</span>
+                <div class="commander-meta-row">
+                  <span class="commander-badge">OWNER &amp; CURRENT GM</span>
+                  <span class="commander-year">2021 — 2026</span>
+                </div>
+                <h4 class="commander-name">現GM 兼 オーナー<br>須藤 晃平</h4>
               </div>
-              <h4 class="commander-name">現GM 兼 オーナー 須藤 晃平</h4>
-              <blockquote class="commander-quote">
-                「単なる高齢者福祉ではなく、勝利を競うプロスポーツとして。<br>
-                秋田から世界へ、5年先も我らは進化を止めない。」
-              </blockquote>
-              <div class="commander-body-copy">
-                <p>
-                  私たちが目指したのは、シニア世代が「保護される対象」ではなく、一人のアスリートとして対等に競い合い、地域に誇りをもたらす新しいカルチャーの創造でした。
-                </p>
-                <p>
-                  5周年を迎えた今、秋田から始まった小さな挑戦は世代も国境も超えて広がっています。支えてくださったすべての皆様と共に、次の5年へ向けた新たな狩りへ踏み出します。
-                </p>
+              <div class="iv-gm-content-col">
+                <blockquote class="commander-quote">
+                  「単なる高齢者福祉ではなく、勝利を競うプロスポーツとして。<br>
+                  秋田から世界へ、5年先も我らは進化を止めない。」
+                </blockquote>
+                <div class="commander-body-copy">
+                  <p>
+                    私たちが目指したのは、シニア世代が「保護される対象」ではなく、一人のアスリートとして対等に競い合い、地域に誇りをもたらす新しいカルチャーの創造でした。
+                  </p>
+                  <p>
+                    5周年を迎えた今、秋田から始まった小さな挑戦は世代も国境も超えて広がっています。支えてくださったすべての皆様と共に、次の5年へ向けた新たな狩りへ踏み出します。
+                  </p>
+                </div>
               </div>
             </article>
           </div>
         </div>
 
-        <!-- PART 01 → PART 02 다크 구분선 -->
         <div class="iv-section-part-divider" aria-hidden="true"></div>
 
-        <!-- =============================================================== -->
-        <!-- [PART 02] 선수단 로스터 인터뷰: 4인 대각선 슬라이드 배너 + 말풍선(▲) 화이트 인터뷰 박스 -->
-        <!-- =============================================================== -->
+        <!-- [PART 02] 선수단 로스터 인터뷰 -->
         <div class="iv-roster-stage">
           <div class="iv-roster-head">
             <div class="iv-roster-head-left">
-              <span class="iv-part-kicker">PART 02 // HUNTER ROSTER Q&amp;A</span>
+              <span class="iv-part-kicker">PART 02 · ROSTER Q&amp;A</span>
               <h3 class="iv-part-heading">選手団一問一答：「ゲームが人生に灯した熱量」</h3>
             </div>
 
             <div class="iv-roster-head-right">
-              <!-- 추후 아카데미 멤버 등 2개 이상 디비전이 등록되면 자동으로 필터 탭 활성화 -->
               <div class="iv-division-filters" id="ivDivisionFilters" role="tablist" aria-label="部門フィルター" hidden></div>
               <span class="iv-carousel-counter" id="ivCarouselCounter" aria-live="polite">01 / 06</span>
             </div>
           </div>
 
-          <!-- 상단: 중앙 대형 스포트라이트 + 좌·우 2인씩(총 5인) 사선 스테이지 + 양옆 좌/우 슬라이드 버튼 -->
           <div class="iv-slanted-carousel" id="ivSlantedCarousel">
             <button type="button" id="ivCarouselPrev" class="iv-carousel-side-btn is-prev" aria-label="前の選手へ">
               <svg viewBox="0 0 24 24" width="24" height="24" fill="none" aria-hidden="true">
@@ -392,9 +376,8 @@
             </button>
 
             <div class="iv-slanted-viewport" id="ivSlantedViewport">
-              <!-- 좌·우 대기 선수 뒤를 가로지르는 공통 사선 백드롭 띠 -->
+              <div class="iv-stage-watermark" id="ivStageWatermark" aria-hidden="true">ひろ　Boo</div>
               <span class="iv-spotlight-band" aria-hidden="true"></span>
-              <!-- 중앙 활성 선수 전용 대형 마타기 퍼플(#8B2A7D) 사선 프리즘 -->
               <span class="iv-spotlight-center-prism" aria-hidden="true"></span>
               <div class="iv-slanted-track" id="ivRosterGrid" role="tablist" aria-label="選手選択スライド"></div>
             </div>
@@ -406,45 +389,37 @@
             </button>
           </div>
 
-          <!-- 하단: 선택된 선수를 말풍선 꼬리(▲)로 가리키는 순백(#FFFFFF) 인터뷰 박스 -->
+          <!-- 하단: 다크 택티컬 에이전트 도시에 인터뷰 패널 -->
           <div
             id="ivSlashShowcase"
             class="iv-speech-box"
             role="tabpanel"
             aria-labelledby="iv-roster-tab-0"
           >
-            <!-- 선택된 선수 카드 중앙 아래로 부드럽게 따라오는 말풍선 삼각형 꼬리 -->
-            <span class="iv-speech-pointer" id="ivSpeechPointer" aria-hidden="true"></span>
-
             <div class="iv-speech-inner">
-              <div class="iv-speech-top-row">
-                <div class="iv-slash-identity">
-                  <span class="iv-team-mini-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" width="18" height="18" fill="none">
-                      <polygon points="12,2 22,12 12,22 2,12" stroke="#8B2A7D" stroke-width="2.2" />
-                      <circle cx="12" cy="12" r="3" fill="#8B2A7D" />
-                    </svg>
-                  </span>
+              <div class="iv-dossier-identity">
+                <div class="iv-speech-top-row">
                   <span class="iv-showcase-badge" id="ivShowcaseBadge">HUNTER #01</span>
+                  <span class="iv-speech-tag" id="ivShowcaseTagText">#01 COLLECTED // MATAGI SNIPERS ROSTER</span>
                 </div>
-                <span class="iv-speech-tag" id="ivShowcaseTagText">#01 COLLECTED // MATAGI SNIPERS ROSTER</span>
+
+                <h4 class="iv-showcase-name" id="ivShowcaseName">ひろ　Boo</h4>
+
+                <div class="iv-speech-rule" aria-hidden="true"></div>
+
+                <p class="iv-showcase-catch" id="ivShowcaseCatch">「諦めない背中を、次の世代へ見せ続ける。」</p>
               </div>
 
-              <h4 class="iv-showcase-name" id="ivShowcaseName">ひろ　Boo</h4>
-
-              <!-- 시안의 투톤 언더라인 (#8B2A7D 브랜드 포인트 + 라이트 그레이 라인) -->
-              <div class="iv-speech-rule" aria-hidden="true"></div>
-
-              <p class="iv-showcase-catch" id="ivShowcaseCatch">「諦めない背中を、次の世代へ見せ続ける。」</p>
-
-              <div class="iv-showcase-qa-list" id="ivShowcaseQaList">
-                <div class="iv-showcase-qa-item">
-                  <p class="iv-showcase-q">Q. 5年間で最も印象に残る瞬間は？</p>
-                  <p class="iv-showcase-a">A. 初めて公式戦で勝利を掴んだ瞬間、仲間と声を上げて喜び合った記憶が今も鮮明です。</p>
-                </div>
-                <div class="iv-showcase-qa-item">
-                  <p class="iv-showcase-q">Q. ファンの皆様へ一言</p>
-                  <p class="iv-showcase-a">A. 年齢を言い訳にせず、これからも一撃必殺の精神で戦い抜きます。</p>
+              <div class="iv-dossier-qa">
+                <div class="iv-showcase-qa-list" id="ivShowcaseQaList">
+                  <div class="iv-showcase-qa-item">
+                    <p class="iv-showcase-q">Q. 5年間で最も印象に残る瞬間は？</p>
+                    <p class="iv-showcase-a">A. 初めて公式戦で勝利を掴んだ瞬間、仲間と声を上げて喜び合った記憶が今も鮮明です。</p>
+                  </div>
+                  <div class="iv-showcase-qa-item">
+                    <p class="iv-showcase-q">Q. ファンの皆様へ一言</p>
+                    <p class="iv-showcase-a">A. 年齢を言い訳にせず、これからも一撃必殺の精神で戦い抜きます。</p>
+                  </div>
                 </div>
               </div>
             </div>
@@ -460,10 +435,10 @@
           <div class="section-index-badge">
             <span>05</span>
             <span class="index-badge-line"></span>
-            <span>UNSORTED NOTES // FIELD ARCHIVE</span>
+            <span>FIELD ARCHIVE</span>
           </div>
           <h2 class="unsorted-main-title">UNSORTED NOTES<span class="unsorted-kana">（アンソーテッド・ノーツ）</span></h2>
-          <p class="unsorted-subtitle">未分類のメモ — 5年間の裏側に残されたロゴ・キャラクター・地域連携の記録</p>
+          <p class="unsorted-subtitle">5年間の裏側に残されたロゴ・キャラクター・地域連携の記録</p>
         </header>
 
         <div class="unsorted-notes-stack">
@@ -527,16 +502,17 @@
               <div class="logo-compare-col">
                 <span class="logo-era-tag">NEW LOGO (CURRENT)</span>
                 <div class="logo-visual-box">
-                  <div class="new-logo-mock">
-                    <svg viewBox="0 0 180 150" width="150" height="125" fill="none" xmlns="http://www.w3.org/2000/svg">
-                      <circle cx="95" cy="48" r="32" stroke="#0F172A" stroke-width="3.5" fill="#F8FAFC"/>
-                      <path d="M74 34 C70 22, 82 20, 86 28 M116 34 C120 22, 108 20, 104 28" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round"/>
-                      <path d="M84 48 L90 45 M106 48 L100 45 M90 58 Q95 63 100 58" stroke="#8B2A7D" stroke-width="3" stroke-linecap="round"/>
-                      <line x1="25" y1="130" x2="155" y2="68" stroke="#0F172A" stroke-width="5" stroke-linecap="round"/>
-                      <polygon points="155,68 140,66 146,80" fill="#8B2A7D"/>
-                      <line x1="30" y1="74" x2="152" y2="128" stroke="#0F172A" stroke-width="5" stroke-linecap="round"/>
-                      <rect x="72" y="92" width="38" height="9" rx="2" transform="rotate(24 91 96)" fill="#0F172A"/>
+                  <div class="new-logo-mock" aria-label="CURRENT EMBLEM SLOT">
+                    <svg class="emblem-slot-svg" viewBox="0 0 120 120" width="92" height="92" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                      <polygon points="60,8 106,34 106,86 60,112 14,86 14,34" stroke="#0F172A" stroke-width="1.5" />
+                      <polygon points="60,18 97,39 97,81 60,102 23,81 23,39" stroke="rgba(15,23,42,0.22)" stroke-width="1" />
+                      <line x1="60" y1="24" x2="60" y2="96" stroke="rgba(15,23,42,0.18)" stroke-width="1" />
+                      <line x1="26" y1="60" x2="94" y2="60" stroke="rgba(15,23,42,0.18)" stroke-width="1" />
+                      <line x1="36" y1="84" x2="84" y2="36" stroke="#8B2A7D" stroke-width="2.2" />
+                      <line x1="36" y1="36" x2="84" y2="84" stroke="#0F172A" stroke-width="2.2" />
+                      <circle cx="60" cy="60" r="6" fill="#8B2A7D" />
                     </svg>
+                    <span class="emblem-slot-label">CURRENT EMBLEM // ASSET SLOT</span>
                   </div>
                 </div>
                 <h4 class="logo-version-title">CURRENT EMBLEM</h4>
@@ -648,188 +624,156 @@
       </div>
     </section>
 
-    <!-- [SECTION 06] ARCHIVES // 5TH ANNIVERSARY MEMORY BOARD (이전 폴라로이드 구성 + 사선 리본 자연스러운 섹션 전환) -->
+    <!-- [SECTION 06] ARCHIVES // ASYMMETRIC PRO BENTO PHOTO WALL -->
     <section id="sec-archives" data-theme="dark" class="memory-board-section">
-      <!-- 상단 기념 리본 브릿지 (05 UNSORTED NOTES #0B0B0F → 06 ARCHIVES 자연스러운 사선 연결) -->
-      <div class="anniv-ribbon-bridge is-top" aria-hidden="true">
-        <div class="ribbon-bridge-fill fill-prev-dark"></div>
-        <div class="anniv-ribbon-strip">
-          <div class="ribbon-track">
-            <span>MATAGI SNIPERS ★ 5TH ANNIVERSARY MEMORY BOARD ★ 2021 — 2026 AKITA PRIDE ★</span>
-            <span>MATAGI SNIPERS ★ 5TH ANNIVERSARY MEMORY BOARD ★ 2021 — 2026 AKITA PRIDE ★</span>
-            <span>MATAGI SNIPERS ★ 5TH ANNIVERSARY MEMORY BOARD ★ 2021 — 2026 AKITA PRIDE ★</span>
-            <span>MATAGI SNIPERS ★ 5TH ANNIVERSARY MEMORY BOARD ★ 2021 — 2026 AKITA PRIDE ★</span>
-          </div>
-        </div>
-      </div>
-
       <div class="memory-board-container">
-        <!-- 섹션 헤더 -->
         <div class="memory-board-header">
-          <div class="section-index-badge badge-center">
+          <div class="section-index-badge">
+            <span>06</span>
             <span class="index-badge-line"></span>
-            <span>06 // PHOTO ARCHIVES</span>
-            <span class="index-badge-line"></span>
+            <span>PHOTO ARCHIVES</span>
           </div>
-          <h2 class="memory-board-title">5年間の思い出ボード</h2>
+          <h2 class="memory-board-title">PHOTO ARCHIVES</h2>
           <p class="memory-board-desc">
-            秋田の拠点から始まった小さな一歩が、仲間とファンの笑顔に繋がるまで。写真をクリックすると拡大してご覧いただけます。
+            秋田の拠点から世界のステージへ。5年間の挑戦を刻んだ公式フォトアーカイブ（クリックで拡大）。
           </p>
         </div>
 
-        <!-- 폴라로이드 + 보라색 실 연결 보드 (처음부터 9장 노출) -->
+        <!-- 비대칭 벤토 풀블리드 포토 월 (실제 2021–2026 활동 사진 9선) -->
         <div class="polaroid-board-canvas" id="polaroidBoard">
-          <svg class="board-string-svg" viewBox="0 0 1200 1080" preserveAspectRatio="none" aria-hidden="true">
-            <path d="M210,165 Q410,95 600,190 T990,155" fill="none" stroke="#8B2A7D" stroke-width="2.5" stroke-linecap="round" />
-            <path d="M210,165 Q240,380 220,545 T210,910" fill="none" stroke="#8B2A7D" stroke-width="2" stroke-dasharray="6 6" />
-            <path d="M600,190 Q580,390 610,565 T595,930" fill="none" stroke="#B03A9E" stroke-width="2.5" />
-            <path d="M990,155 Q960,370 985,540 T990,900" fill="none" stroke="#8B2A7D" stroke-width="2" stroke-dasharray="6 6" />
-            <path d="M220,545 Q420,620 610,565 T985,540" fill="none" stroke="#D4AF37" stroke-width="1.8" opacity="0.75" />
-            <path d="M210,910 Q400,980 595,930 T990,900" fill="none" stroke="#8B2A7D" stroke-width="2" opacity="0.8" />
-          </svg>
-
           <div class="polaroid-grid" id="polaroidGrid">
-            <!-- CARD 01 -->
-            <article class="polaroid-card" data-photo-title="2021.09 // チーム創設・初顔合わせ">
-              <span class="board-pin pin-purple" aria-hidden="true"></span>
+            <!-- CARD 01 (WIDE HERO) -->
+            <article class="polaroid-card is-span-7" tabindex="0" role="button" data-photo-title="2021.09 // 日本初のシニアプロeスポーツチーム発足">
               <div class="polaroid-frame">
                 <div class="polaroid-photo-box">
-                  <span class="photo-tag-stamp">2021.09 BASECAMP</span>
-                  <div class="photo-mock-visual">ARCHIVE PHOTO #01</div>
+                  <img src="./img/21活動/history_2021.webp" alt="2021.09 日本初のシニアプロeスポーツチーム発足" loading="lazy" />
+                  <span class="photo-tag-stamp">2021 · FOUNDING</span>
                 </div>
                 <div class="polaroid-caption-area">
-                  <span class="polaroid-date">2021.09.21 // AKITA</span>
-                  <h3 class="polaroid-hand-note">「ここから全てが始まった！」</h3>
+                  <span class="polaroid-date">2021.09.21 · AKITA</span>
+                  <h3 class="polaroid-hand-note">日本初のシニアプロeスポーツチーム発足</h3>
                 </div>
               </div>
             </article>
 
             <!-- CARD 02 -->
-            <article class="polaroid-card" data-photo-title="2022.05 // 初めての公式戦出場">
-              <span class="board-pin pin-gold" aria-hidden="true"></span>
+            <article class="polaroid-card is-span-5" tabindex="0" role="button" data-photo-title="2023.09 // 初の自主主催大会「マタギスナイパーズカップ」">
               <div class="polaroid-frame">
                 <div class="polaroid-photo-box">
-                  <span class="photo-tag-stamp">FIRST VICTORY</span>
-                  <div class="photo-mock-visual">ARCHIVE PHOTO #02</div>
+                  <img src="./img/23活動/2023_02.webp" alt="2023.09 マタギスナイパーズカップ開催" loading="lazy" />
+                  <span class="photo-tag-stamp">2023 · TOURNAMENT</span>
                 </div>
                 <div class="polaroid-caption-area">
-                  <span class="polaroid-date">2022.05.14 // ONLINE ARENA</span>
-                  <h3 class="polaroid-hand-note">念願の公式戦初勝利のガッツポーズ</h3>
+                  <span class="polaroid-date">2023.09.09 · AKITA</span>
+                  <h3 class="polaroid-hand-note">初の自主主催大会「マタギスナイパーズカップ」</h3>
                 </div>
               </div>
             </article>
 
             <!-- CARD 03 -->
-            <article class="polaroid-card" data-photo-title="2023.08 // 秋田夏祭りファン交流会">
-              <span class="board-pin pin-purple" aria-hidden="true"></span>
+            <article class="polaroid-card is-span-4" tabindex="0" role="button" data-photo-title="2024.09 // 韓国公共放送「MBCドキュプライム」現地取材">
               <div class="polaroid-frame">
                 <div class="polaroid-photo-box">
-                  <span class="photo-tag-stamp">LOCAL EVENT</span>
-                  <div class="photo-mock-visual">ARCHIVE PHOTO #03</div>
+                  <img src="./img/24活動/2024_03.webp" alt="2024.09 韓国MBCドキュプライム現地取材" loading="lazy" />
+                  <span class="photo-tag-stamp">2024 · MBC DOCU</span>
                 </div>
                 <div class="polaroid-caption-area">
-                  <span class="polaroid-date">2023.08.06 // AKITA FESTIVAL</span>
-                  <h3 class="polaroid-hand-note">世代を超えて笑顔が広がった夏の日</h3>
+                  <span class="polaroid-date">2024.09.29 · GLOBAL MEDIA</span>
+                  <h3 class="polaroid-hand-note">韓国公共放送「MBCドキュプライム」現地取材</h3>
                 </div>
               </div>
             </article>
 
             <!-- CARD 04 -->
-            <article class="polaroid-card" data-photo-title="2024.02 // 厳冬期の強化ブートキャンプ">
-              <span class="board-pin pin-gold" aria-hidden="true"></span>
+            <article class="polaroid-card is-span-4" tabindex="0" role="button" data-photo-title="2025.07 // 男鹿ナマハゲロックフェスティバル出展">
               <div class="polaroid-frame">
                 <div class="polaroid-photo-box">
-                  <span class="photo-tag-stamp">OFF-SHOT</span>
-                  <div class="photo-mock-visual">ARCHIVE PHOTO #04</div>
+                  <img src="./img/25活動/2025_06.webp" alt="2025.07 男鹿ナマハゲロックフェスティバル出展" loading="lazy" />
+                  <span class="photo-tag-stamp">2025 · NAMAHAGE FES</span>
                 </div>
                 <div class="polaroid-caption-area">
-                  <span class="polaroid-date">2024.02.18 // WINTER CAMP</span>
-                  <h3 class="polaroid-hand-note">練習後のきりたんぽ鍋は格別の味！</h3>
+                  <span class="polaroid-date">2025.07.26 · OGA, AKITA</span>
+                  <h3 class="polaroid-hand-note">男鹿ナマハゲロックフェスティバル出展</h3>
                 </div>
               </div>
             </article>
 
             <!-- CARD 05 -->
-            <article class="polaroid-card" data-photo-title="2025.04 // 東京エキシビション遠征">
-              <span class="board-pin pin-purple" aria-hidden="true"></span>
+            <article class="polaroid-card is-span-4" tabindex="0" role="button" data-photo-title="2025.12 // GAME ON！SHIZUOKA 2025 遠征ステージ">
               <div class="polaroid-frame">
                 <div class="polaroid-photo-box">
-                  <span class="photo-tag-stamp">TOKYO STAGE</span>
-                  <div class="photo-mock-visual">ARCHIVE PHOTO #05</div>
+                  <img src="./img/25活動/2025_14.webp" alt="2025.12 GAME ON！SHIZUOKA 2025" loading="lazy" />
+                  <span class="photo-tag-stamp">2025 · SHIZUOKA</span>
                 </div>
                 <div class="polaroid-caption-area">
-                  <span class="polaroid-date">2025.04.27 // TOKYO EXPEDITION</span>
-                  <h3 class="polaroid-hand-note">大歓声に包まれた東京ステージ登壇</h3>
+                  <span class="polaroid-date">2025.12.13 · SHIZUOKA</span>
+                  <h3 class="polaroid-hand-note">「GAME ON！SHIZUOKA 2025」全国遠征</h3>
                 </div>
               </div>
             </article>
 
-            <!-- CARD 06 -->
-            <article class="polaroid-card is-anniv-card" data-photo-title="2026 // 5周年記念キービジュアル撮影">
-              <span class="board-pin pin-gold" aria-hidden="true"></span>
+            <!-- CARD 06 (WIDE 5TH ANNIV HIGHLIGHT) -->
+            <article class="polaroid-card is-anniv-card is-span-8" tabindex="0" role="button" data-photo-title="2026.11 // シンガポール「Silver Showdown 2026」世界遠征">
               <div class="polaroid-frame">
                 <div class="polaroid-photo-box">
-                  <span class="photo-tag-stamp stamp-anniv">5TH ANNIVERSARY</span>
-                  <div class="photo-mock-visual">ARCHIVE PHOTO #06</div>
+                  <img src="./img/26活動/2026_19.webp" alt="2026.11 シンガポール Silver Showdown 2026 日本代表遠征" loading="lazy" />
+                  <span class="photo-tag-stamp stamp-anniv">5TH ANNIVERSARY · SINGAPORE</span>
                 </div>
                 <div class="polaroid-caption-area">
-                  <span class="polaroid-date">2026 // 5TH ANNIV. SHOOT</span>
-                  <h3 class="polaroid-hand-note">これからも、秋田から世界へ！</h3>
+                  <span class="polaroid-date">2026.11.13 · SINGAPORE</span>
+                  <h3 class="polaroid-hand-note">シンガポール「Silver Showdown 2026」日本代表として初の海外遠征</h3>
                 </div>
               </div>
             </article>
 
             <!-- CARD 07 -->
-            <article class="polaroid-card" data-photo-title="2023.11 // 戦術ミーティング風景">
-              <span class="board-pin pin-purple" aria-hidden="true"></span>
+            <article class="polaroid-card is-span-4" tabindex="0" role="button" data-photo-title="2026.09 // 東京ゲームショウ2026（TGS2026）登壇">
               <div class="polaroid-frame">
                 <div class="polaroid-photo-box">
-                  <span class="photo-tag-stamp">STRATEGY LOG</span>
-                  <div class="photo-mock-visual">ARCHIVE PHOTO #07</div>
+                  <img src="./img/26活動/2026_15.webp" alt="2026.09 東京ゲームショウ2026" loading="lazy" />
+                  <span class="photo-tag-stamp">2026 · TGS 2026</span>
                 </div>
                 <div class="polaroid-caption-area">
-                  <span class="polaroid-date">2023.11.12 // TACTICS ROOM</span>
-                  <h3 class="polaroid-hand-note">手書きノートで作戦会議中…</h3>
+                  <span class="polaroid-date">2026.09.17 · MAKUHARI</span>
+                  <h3 class="polaroid-hand-note">東京ゲームショウ2026 ステージ登壇</h3>
                 </div>
               </div>
             </article>
 
             <!-- CARD 08 -->
-            <article class="polaroid-card" data-photo-title="2024.09 // 地元高校eスポーツ部との交流戦">
-              <span class="board-pin pin-gold" aria-hidden="true"></span>
+            <article class="polaroid-card is-span-6" tabindex="0" role="button" data-photo-title="2026.01 // 東京eスポーツフェスタ2026 ステージ出演">
               <div class="polaroid-frame">
                 <div class="polaroid-photo-box">
-                  <span class="photo-tag-stamp">NEXT GEN MATCH</span>
-                  <div class="photo-mock-visual">ARCHIVE PHOTO #08</div>
+                  <img src="./img/26活動/2026_02.webp" alt="2026.01 東京eスポーツフェスタ2026" loading="lazy" />
+                  <span class="photo-tag-stamp">2026 · TOKYO FESTA</span>
                 </div>
                 <div class="polaroid-caption-area">
-                  <span class="polaroid-date">2024.09.23 // SCHOOL MATCH</span>
-                  <h3 class="polaroid-hand-note">高校生チームとの白熱の交流戦！</h3>
+                  <span class="polaroid-date">2026.01.09 · TOKYO BIG SIGHT</span>
+                  <h3 class="polaroid-hand-note">「東京eスポーツフェスタ2026」出展・ステージ出演</h3>
                 </div>
               </div>
             </article>
 
             <!-- CARD 09 -->
-            <article class="polaroid-card" data-photo-title="2025.12 // ファンクラブ感謝祭オフショット">
-              <span class="board-pin pin-purple" aria-hidden="true"></span>
+            <article class="polaroid-card is-span-6" tabindex="0" role="button" data-photo-title="2026.10 // VALORANT SEASON 2026 ACT6 LAUNCH PARTY">
               <div class="polaroid-frame">
                 <div class="polaroid-photo-box">
-                  <span class="photo-tag-stamp">FAN THANKS DAY</span>
-                  <div class="photo-mock-visual">ARCHIVE PHOTO #09</div>
+                  <img src="./img/26活動/2026_18.webp" alt="2026.10 VALORANT SEASON 2026 ACT6 LAUNCH PARTY" loading="lazy" />
+                  <span class="photo-tag-stamp">2026 · VALORANT</span>
                 </div>
                 <div class="polaroid-caption-area">
-                  <span class="polaroid-date">2025.12.14 // SUPPORTERS DAY</span>
-                  <h3 class="polaroid-hand-note">応援してくれる皆様への感謝を込めて</h3>
+                  <span class="polaroid-date">2026.10.27 · TOKYO</span>
+                  <h3 class="polaroid-hand-note">「VALORANT SEASON 2026 ACT6 LAUNCH PARTY」参加</h3>
                 </div>
               </div>
             </article>
           </div>
         </div>
 
-        <!-- 하단 전체 연도별 아카이브 모달 오픈 버튼 (프로 e스포츠 에디토리얼 CTA) -->
+        <!-- 하단 전체 연도별 아카이브 모달 오픈 버튼 -->
         <div class="archive-more-action">
           <button type="button" id="openFullArchiveBtn" class="archive-more-btn">
-            <span class="archive-btn-kicker">VIEW MORE</span>
+            <span class="archive-btn-kicker">ALL PHOTOS</span>
             <span class="archive-btn-divider" aria-hidden="true"></span>
             <span class="archive-btn-label">全年度の活動写真を見る（2021–2026）</span>
             <span class="archive-btn-arrow" aria-hidden="true">→</span>
@@ -837,128 +781,69 @@
         </div>
       </div>
 
-      <!-- 하단 기념 리본 브릿지 (06 ARCHIVES → 07 PARTNERS #FFFFFF 자연스러운 사선 연결) -->
-      <div class="anniv-ribbon-bridge is-bottom" aria-hidden="true">
-        <div class="anniv-ribbon-strip">
-          <div class="ribbon-track">
-            <span>THANK YOU FOR 5 YEARS OF SUPPORT ★ MATAGI SNIPERS AKITA ★</span>
-            <span>THANK YOU FOR 5 YEARS OF SUPPORT ★ MATAGI SNIPERS AKITA ★</span>
-            <span>THANK YOU FOR 5 YEARS OF SUPPORT ★ MATAGI SNIPERS AKITA ★</span>
-            <span>THANK YOU FOR 5 YEARS OF SUPPORT ★ MATAGI SNIPERS AKITA ★</span>
-          </div>
-        </div>
-        <div class="ribbon-bridge-fill fill-next-light"></div>
-      </div>
-
-      <!-- [MODAL 1] 순수 사진 전용 풀뷰 확대 오버레이 -->
+      <!-- [MODAL 1] 풀스크린 포토 라이트박스 (좌/우 슬라이드 + 캡션·카운터) -->
       <div id="archiveLightbox" class="archive-lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo Zoom">
         <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
         <button type="button" class="lightbox-close-btn" id="lightboxCloseBtn" aria-label="Close">✕</button>
-        <div class="lightbox-pure-stage" id="lightboxMediaText">ARCHIVE PHOTO #01</div>
+        <button type="button" class="lightbox-nav-btn is-prev" id="lightboxPrevBtn" aria-label="前の写真">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+            <polyline points="15 5 8 12 15 19" stroke="currentColor" stroke-width="2" stroke-linecap="square" />
+          </svg>
+        </button>
+        <div class="lightbox-pure-stage" id="lightboxMediaText">ARCHIVE PHOTO</div>
+        <button type="button" class="lightbox-nav-btn is-next" id="lightboxNextBtn" aria-label="次の写真">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" aria-hidden="true">
+            <polyline points="9 5 16 12 9 19" stroke="currentColor" stroke-width="2" stroke-linecap="square" />
+          </svg>
+        </button>
+        <div class="lightbox-caption-bar" id="lightboxCaptionBar">
+          <div class="lightbox-caption-meta">
+            <span class="lightbox-caption-date" id="lightboxDate"></span>
+            <p class="lightbox-caption-title" id="lightboxTitle"></p>
+          </div>
+          <span class="lightbox-caption-counter" id="lightboxCounter"></span>
+        </div>
       </div>
 
-      <!-- [MODAL 2] 2021–2026 전체 연도별 포토 아카이브 풀스크린 모달 -->
+      <!-- [MODAL 2] 2021–2026 전체 연도별 포토 아카이브 풀스크린 시어터 -->
       <div id="fullArchiveModal" class="full-archive-modal" hidden role="dialog" aria-modal="true" aria-label="Full Photo Archive 2021-2026">
         <div class="full-modal-backdrop" id="fullModalBackdrop"></div>
         <div class="full-modal-window">
           <div class="full-modal-header">
             <div>
-              <span class="full-modal-tag">MATAGI SNIPERS // 2021–2026 COMPLETE ARCHIVE</span>
-              <h3 class="full-modal-title">5年間の活動記録ギャラリー</h3>
+              <span class="full-modal-tag">MATAGI SNIPERS · COMPLETE ARCHIVE</span>
+              <h3 class="full-modal-title">PHOTO ARCHIVES</h3>
             </div>
-            <button type="button" id="closeFullArchiveBtn" class="full-modal-close">✕ CLOSE</button>
+            <button type="button" id="closeFullArchiveBtn" class="full-modal-close" aria-label="閉じる">✕</button>
           </div>
 
-          <!-- 연도별 필터 탭 -->
+          <!-- 연도별 필터 탭 (실제 사진이 존재하는 연도) -->
           <div class="full-modal-filters" role="tablist" aria-label="Filter by year">
-            <button type="button" class="year-filter-btn is-active" data-filter-year="all">ALL (2021–2026)</button>
-            <button type="button" class="year-filter-btn" data-filter-year="2021">2021</button>
-            <button type="button" class="year-filter-btn" data-filter-year="2022">2022</button>
-            <button type="button" class="year-filter-btn" data-filter-year="2023">2023</button>
-            <button type="button" class="year-filter-btn" data-filter-year="2024">2024</button>
-            <button type="button" class="year-filter-btn" data-filter-year="2025">2025</button>
-            <button type="button" class="year-filter-btn" data-filter-year="2026">2026</button>
+            <button type="button" role="tab" aria-selected="true" class="year-filter-btn is-active" data-filter-year="all">ALL</button>
+            <button type="button" role="tab" aria-selected="false" class="year-filter-btn" data-filter-year="2021">2021</button>
+            <button type="button" role="tab" aria-selected="false" class="year-filter-btn" data-filter-year="2023">2023</button>
+            <button type="button" role="tab" aria-selected="false" class="year-filter-btn" data-filter-year="2024">2024</button>
+            <button type="button" role="tab" aria-selected="false" class="year-filter-btn" data-filter-year="2025">2025</button>
+            <button type="button" role="tab" aria-selected="false" class="year-filter-btn" data-filter-year="2026">2026</button>
           </div>
 
-          <!-- 연도별 전체 사진 그리드 (클릭 시 순수 사진만 확대) -->
-          <div class="full-modal-grid" id="fullModalGrid">
-            <div class="archive-vault-item" data-year="2021">
-              <div class="vault-thumb">2021.09 // PHOTO #01</div>
-              <span class="vault-date">2021.09.21</span>
-              <h4>チーム創設・初顔合わせ</h4>
-            </div>
-            <div class="archive-vault-item" data-year="2021">
-              <div class="vault-thumb">2021.11 // PHOTO #02</div>
-              <span class="vault-date">2021.11.08</span>
-              <h4>初のユニフォーム袖通し</h4>
-            </div>
-            <div class="archive-vault-item" data-year="2022">
-              <div class="vault-thumb">2022.05 // PHOTO #03</div>
-              <span class="vault-date">2022.05.14</span>
-              <h4>公式戦初出場・初勝利</h4>
-            </div>
-            <div class="archive-vault-item" data-year="2022">
-              <div class="vault-thumb">2022.10 // PHOTO #04</div>
-              <span class="vault-date">2022.10.19</span>
-              <h4>秋田県内メディア取材風景</h4>
-            </div>
-            <div class="archive-vault-item" data-year="2023">
-              <div class="vault-thumb">2023.08 // PHOTO #05</div>
-              <span class="vault-date">2023.08.06</span>
-              <h4>秋田夏祭りファン交流会</h4>
-            </div>
-            <div class="archive-vault-item" data-year="2023">
-              <div class="vault-thumb">2023.11 // PHOTO #06</div>
-              <span class="vault-date">2023.11.12</span>
-              <h4>戦術ミーティング風景</h4>
-            </div>
-            <div class="archive-vault-item" data-year="2024">
-              <div class="vault-thumb">2024.02 // PHOTO #07</div>
-              <span class="vault-date">2024.02.18</span>
-              <h4>厳冬期ブートキャンプ＆きりたんぽ鍋</h4>
-            </div>
-            <div class="archive-vault-item" data-year="2024">
-              <div class="vault-thumb">2024.09 // PHOTO #08</div>
-              <span class="vault-date">2024.09.23</span>
-              <h4>地元高校eスポーツ部との交流戦</h4>
-            </div>
-            <div class="archive-vault-item" data-year="2025">
-              <div class="vault-thumb">2025.04 // PHOTO #09</div>
-              <span class="vault-date">2025.04.27</span>
-              <h4>東京エキシビション遠征</h4>
-            </div>
-            <div class="archive-vault-item" data-year="2025">
-              <div class="vault-thumb">2025.12 // PHOTO #10</div>
-              <span class="vault-date">2025.12.14</span>
-              <h4>ファンクラブ年末感謝祭</h4>
-            </div>
-            <div class="archive-vault-item" data-year="2026">
-              <div class="vault-thumb">2026.03 // PHOTO #11</div>
-              <span class="vault-date">2026.03.10</span>
-              <h4>5周年記念キービジュアル撮影</h4>
-            </div>
-            <div class="archive-vault-item" data-year="2026">
-              <div class="vault-thumb">2026.09 // PHOTO #12</div>
-              <span class="vault-date">2026.09.21</span>
-              <h4>5th ANNIVERSARY SPECIAL STAGE</h4>
-            </div>
-          </div>
+          <!-- JS가 data.js의 전 연도 실제 활동 사진을 자동 렌더링 -->
+          <div class="full-modal-grid" id="fullModalGrid"></div>
         </div>
       </div>
     </section>
 
-    <!-- [SECTION 07] OFFICIAL PARTNERS // 다크 에디토리얼 공식 파트너 로고 쇼케이스 -->
+    <!-- [SECTION 07] OFFICIAL PARTNERS -->
     <section id="sec-partners" data-theme="dark" class="partners-showcase-section">
       <div class="editorial-bg-watermark wm-partners-hero" aria-hidden="true">PARTNERS</div>
-      <div class="editorial-sector-tag">SECTOR // 07 — OFFICIAL PARTNERS</div>
 
       <div class="partners-showcase-header">
         <div class="section-index-badge badge-center">
           <span class="index-badge-line"></span>
-          <span>07 // OFFICIAL PARTNERS</span>
+          <span>07 · OFFICIAL PARTNERS</span>
           <span class="index-badge-line"></span>
         </div>
-        <h2 class="editorial-section-title">5周年パートナー</h2>
+        <h2 class="editorial-section-title">OFFICIAL PARTNERS</h2>
         <p class="partners-lead-desc">
           秋田から世界へ挑戦するマタギスナイパーズの5周年を支えてくださるパートナー企業の皆様です。
         </p>
@@ -996,27 +881,27 @@
         <!-- [04] 即ノ助 -->
         <div class="partner-tier-row">
           <div class="partner-tier-inner">
-            <a href="#" target="_blank" rel="noopener noreferrer" class="partner-logo-stage">
+            <div class="partner-logo-stage">
               <img src="./img/sokunosuke_logo.svg" alt="即ノ助" class="partner-logo-img partner-logo--sokunosuke" loading="lazy" />
-            </a>
+            </div>
           </div>
         </div>
 
         <!-- [05] Hiraga Co., Ltd. -->
         <div class="partner-tier-row">
           <div class="partner-tier-inner">
-            <a href="#" target="_blank" rel="noopener noreferrer" class="partner-logo-stage">
+            <div class="partner-logo-stage">
               <img src="./img/hiraga_logo.svg" alt="Hiraga Co., Ltd." class="partner-logo-img partner-logo--hiraga" loading="lazy" />
-            </a>
+            </div>
           </div>
         </div>
 
         <!-- [06] KEIGO GROUP / COMPASS WALK -->
         <div class="partner-tier-row">
           <div class="partner-tier-inner">
-            <a href="#" target="_blank" rel="noopener noreferrer" class="partner-logo-stage partner-logo-light-plate">
+            <div class="partner-logo-stage partner-logo-light-plate">
               <img src="./img/keigo-group_color_logo.svg" alt="KEIGO GROUP コンパスウォーク" class="partner-logo-img partner-logo--keigo" loading="lazy" />
-            </a>
+            </div>
           </div>
         </div>
 
@@ -1047,11 +932,11 @@
       <div class="supporters-header-wrap">
         <div class="section-index-badge badge-center">
           <span class="index-badge-line"></span>
-          <span>08 // CROWDFUNDING SUPPORTERS</span>
+          <span>08 · SUPPORTERS</span>
           <span class="index-badge-line"></span>
         </div>
 
-        <h2 class="editorial-section-title">ご支援いただいた皆様へ</h2>
+        <h2 class="editorial-section-title">SUPPORTERS</h2>
         <p class="section-sub-notice">
           5周年記念クラウドファンディングにご協力いただいたサポーターの皆様のお名前を掲載しております（敬称略・順不同）。
         </p>
@@ -1210,6 +1095,7 @@
 
   </main>
 
+  <script src="./data.js"></script>
   <script src="./script.js"></script>
 </body>
 </html>
