@@ -2,49 +2,40 @@
 /* MATAGI SNIPERS 5TH ANNIVERSARY - DESIGN SYSTEM & STYLESHEET               */
 /* Mood: Tactical Sports Editorial (#8B2A7D Signature + Akita Topo Palette)  */
 /* ========================================================================= */
-
 :root {
   --color-primary: #9A1F8B;
   --color-primary-glow: #B829A6;
-  --color-dark: #000000;
   --color-paper: #FFFFFF;
   --color-charcoal: #09090B;
   --color-border: #E4E4E7;
-
   --font-sport: 'Bebas Neue', sans-serif;
   --font-serif: 'Shippori Mincho', 'Noto Sans JP', serif;
   --font-mono: 'Share Tech Mono', monospace;
   --font-sans: 'Noto Sans JP', 'Inter', sans-serif;
 }
-
 /* Reset & Base */
-*, *::before, *::after {
+*,
+*::before,
+*::after {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
-
 html {
   scroll-behavior: smooth;
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
-
 body.site-body {
-  background-color: var(--color-dark);
-  color: #F1F5F9;
-  font-family: var(--font-sans);
   overflow-x: clip;
   line-height: 1.5;
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
-
 body.site-body.is-detail-modal-open {
   overflow: hidden;
 }
-
-/* 우측 스크롤바 숨김 (스크롤 동작은 그대로 유지) */
+/* スクロールバー非表示（スクロール動作は維持） */
 html::-webkit-scrollbar,
 body::-webkit-scrollbar,
 ::-webkit-scrollbar {
@@ -52,40 +43,32 @@ body::-webkit-scrollbar,
   width: 0;
   height: 0;
 }
-
 /* ========================================================================= */
 /* [KEYFRAMES] UI & HERO ENTRANCE FX                                         */
 /* ========================================================================= */
-
 @keyframes heroImageReveal {
   from { opacity: 0; transform: scale(1.05); }
   to { opacity: 1; transform: scale(1); }
 }
-
 @keyframes heroHeaderReveal {
   from { opacity: 0; transform: translateY(-14px); }
   to { opacity: 1; transform: translateY(0); }
 }
-
 @keyframes heroNavReveal {
   from { opacity: 0; transform: translateX(24px); }
   to { opacity: 1; transform: translateX(0); }
 }
-
 @keyframes heroFadeUp {
   from { opacity: 0; transform: translateY(22px); }
   to { opacity: 1; transform: translateY(0); }
 }
-
 /* ========================================================================= */
-/* [HERO] STAGGERED DEPLOYMENT (차분하고 여유 있는 순차 슬라이드 등장)         */
+/* [HERO] STAGGERED DEPLOYMENT（段階的フェード・スライドイン演出）            */
 /* ========================================================================= */
-
 .main-site-content {
   opacity: 1;
 }
-
-/* 1단계: 키비주얼 사진 먼저 서서히 드러남 */
+/* Step 1: キービジュアルのフェードイン */
 .hero-image {
   width: 100%;
   height: 100%;
@@ -94,8 +77,7 @@ body::-webkit-scrollbar,
   user-select: none;
   animation: heroImageReveal 1.65s cubic-bezier(0.22, 1, 0.36, 1) 0s both;
 }
-
-/* 2단계: 상단 헤더 문구 등장 */
+/* Step 2: グローバルヘッダーの表示 */
 .editorial-header {
   position: fixed;
   top: 0;
@@ -108,15 +90,14 @@ body::-webkit-scrollbar,
   align-items: center;
   justify-content: space-between;
   pointer-events: none;
-  background: transparent;
-  transition: color 0.3s ease;
   animation: heroHeaderReveal 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.3s both;
 }
 @media (min-width: 640px) {
-  .editorial-header { padding: 1.75rem 3rem; }
+  .editorial-header {
+    padding: 1.75rem 3rem;
+  }
 }
-
-/* 3단계: 우측 플로팅 네비게이션 등장 */
+/* Step 3: 右サイド・フローティングナビの表示 */
 .editorial-nav-aside {
   position: fixed;
   right: 1.5rem;
@@ -128,9 +109,11 @@ body::-webkit-scrollbar,
   transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease;
 }
 @media (min-width: 1025px) {
-  .editorial-nav-aside { display: block; }
+  .editorial-nav-aside {
+    display: block;
+  }
 }
-/* 03 HISTORY 구간: 우측 // INDEX 네비를 완전히 화면 밖으로 숨기고 전용 < 버튼 클릭 시에만 펼침 */
+/* 03 HISTORY 表示中は右 INDEX ナビを隠し、専用（<）ボタン操作時のみ展開 */
 body.is-history-active .editorial-nav-aside {
   opacity: 0;
   pointer-events: none;
@@ -141,8 +124,7 @@ body.is-history-active.is-history-nav-open .editorial-nav-aside {
   pointer-events: auto;
   transform: translate(0, -50%);
 }
-
-/* 03 HISTORY 전용 우측 < 네비 호출 버튼 (데스크톱 1025px 이상 전용, 태블릿·모바일 숨김) */
+/* 03 HISTORY 専用 右ナビ展開ボタン（1025px 以上のみ表示） */
 .history-nav-reveal-btn {
   display: none;
 }
@@ -197,8 +179,7 @@ body.is-history-active.is-history-nav-open .editorial-nav-aside {
     color: #000000;
   }
 }
-
-/* 4단계: 하단 서브태그 -> 영문 슬로건 -> 일어 카피 -> 스크롤 안내 여유롭게 순차 등장 */
+/* Step 4: 下部サブタグ・英語スローガン・日本語コピー・スクロール案内を順次表示 */
 .hero-subtag {
   display: inline-flex;
   align-items: center;
@@ -206,42 +187,34 @@ body.is-history-active.is-history-nav-open .editorial-nav-aside {
   margin-bottom: 0.5rem;
   animation: heroFadeUp 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.55s both;
 }
-
 .hero-title-white {
-  color: #FFFFFF;
-  font-size: 3.5rem;
-  filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.9));
   animation: heroFadeUp 1.15s cubic-bezier(0.22, 1, 0.36, 1) 0.8s both;
 }
-
 .hero-title-accent {
-  color: var(--color-primary);
-  font-size: 3.5rem;
-  filter: drop-shadow(0 4px 16px rgba(139, 42, 125, 0.65));
   animation: heroFadeUp 1.15s cubic-bezier(0.22, 1, 0.36, 1) 1.06s both;
 }
-
 @media (min-width: 640px) {
-  .hero-title-white, .hero-title-accent { font-size: 5rem; }
+  .hero-title-white,
+  .hero-title-accent {
+    font-size: 5rem;
+  }
 }
 @media (min-width: 1024px) {
-  .hero-title-white, .hero-title-accent { font-size: 6rem; }
+  .hero-title-white,
+  .hero-title-accent {
+    font-size: 6rem;
+  }
 }
-
 .hero-subtitle-jp {
-  font-family: var(--font-serif);
-  font-size: 1rem;
-  color: rgba(255, 255, 255, 0.9);
-  font-weight: 500;
-  letter-spacing: 0.05em;
   margin-top: 0.85rem;
   filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.9));
   animation: heroFadeUp 1.15s cubic-bezier(0.22, 1, 0.36, 1) 1.34s both;
 }
 @media (min-width: 640px) {
-  .hero-subtitle-jp { font-size: 1.15rem; }
+  .hero-subtitle-jp {
+    font-size: 1.15rem;
+  }
 }
-
 @media (prefers-reduced-motion: reduce) {
   .hero-image,
   .editorial-header,
@@ -253,11 +226,9 @@ body.is-history-active.is-history-nav-open .editorial-nav-aside {
     animation: none;
   }
 }
-
 /* ========================================================================= */
 /* [GLOBAL UI] HEADER & FLOATING NAVIGATION DETAILS                          */
 /* ========================================================================= */
-
 .header-logo-group {
   pointer-events: auto;
   display: inline-flex;
@@ -276,7 +247,6 @@ body.is-history-active.is-history-nav-open .editorial-nav-aside {
   outline-offset: 4px;
   border-radius: 4px;
 }
-
 .header-logo-title {
   font-family: var(--font-sport);
   font-size: 1.75rem;
@@ -286,125 +256,81 @@ body.is-history-active.is-history-nav-open .editorial-nav-aside {
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7);
   transition: color 0.3s ease;
 }
-
 .header-dot {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background-color: var(--color-primary);
-  box-shadow: 0 0 8px var(--color-primary);
+  box-shadow: none;
+  background-color: #9A1F8B;
 }
-
 .header-subtext {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
   color: rgba(255, 255, 255, 0.9);
-  letter-spacing: 0.05em;
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
   transition: color 0.3s ease;
 }
-
 .header-right-meta {
   display: none;
   align-items: center;
   gap: 1.25rem;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.85);
-  letter-spacing: 0.05em;
   text-shadow: 0 1px 8px rgba(0, 0, 0, 0.6);
   transition: color 0.3s ease;
 }
 @media (min-width: 768px) {
-  .header-right-meta { display: flex; }
+  .header-right-meta {
+    display: flex;
+  }
 }
-
 .header-meta-dot {
   color: var(--color-primary);
 }
-
 body.theme-light .header-logo-title {
   color: var(--color-charcoal);
   text-shadow: none;
 }
-body.theme-light .header-subtext,
-body.theme-light .header-right-meta {
-  color: #64748B;
-  text-shadow: none;
-}
-
 .editorial-nav-panel {
   position: relative;
   display: flex;
   align-items: stretch;
   padding: 1rem 1.15rem;
-  border-radius: 1rem;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   transition: all 0.3s ease;
-  background-color: rgba(0, 0, 0, 0.4);
-  border: 1px solid rgba(255, 255, 255, 0.12);
   color: #FFFFFF;
   animation: heroNavReveal 1.05s cubic-bezier(0.22, 1, 0.36, 1) 0.52s both;
+  background-color: rgba(0, 0, 0, 0.9);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 0;
+  box-shadow: none;
 }
-
-body.theme-light .editorial-nav-panel {
-  background-color: rgba(255, 255, 255, 0.68);
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
-  color: var(--color-charcoal);
-}
-
 .editorial-nav-list {
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
   text-align: right;
   padding-right: 1rem;
   font-family: var(--font-sport);
   letter-spacing: 0.05em;
-  font-size: 1.05rem;
 }
-
 .nav-index-header {
   font-family: var(--font-mono);
-  font-size: 10px;
-  letter-spacing: 0.15em;
-  color: rgba(255, 255, 255, 0.5);
   margin-bottom: 0.2rem;
   transition: color 0.3s ease;
 }
-body.theme-light .nav-index-header {
-  color: #94A3B8;
-}
-
 .nav-editorial-item {
-  color: rgba(255, 255, 255, 0.65);
   text-decoration: none;
   transition: all 0.2s ease;
   transform-origin: right center;
 }
-body.theme-light .nav-editorial-item {
-  color: #64748B;
-}
-
-.nav-editorial-item:hover {
-  color: var(--color-primary);
-}
-
 .nav-editorial-item.is-active {
-  color: var(--color-primary);
   font-weight: 900;
   transform: scale(1.08);
 }
-
 .nav-num {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
   margin-right: 0.25rem;
   opacity: 0.75;
 }
-
 .nav-separator {
   margin: 0.35rem 0;
   border-bottom: 1px solid rgba(255, 255, 255, 0.15);
@@ -413,27 +339,19 @@ body.theme-light .nav-editorial-item {
 body.theme-light .nav-separator {
   border-bottom-color: rgba(0, 0, 0, 0.1);
 }
-
 .nav-external-portal {
   display: flex;
   align-items: center;
   justify-content: flex-end;
   gap: 0.35rem;
-  font-size: 0.75rem;
   font-family: var(--font-mono);
   font-weight: 700;
-  color: var(--color-primary);
   text-decoration: none;
   transition: color 0.2s ease;
 }
 .nav-external-portal:hover {
   color: var(--color-primary-glow);
 }
-
-.portal-arrow {
-  font-size: 11px;
-}
-
 .nav-progress-track {
   position: relative;
   width: 2px;
@@ -446,24 +364,21 @@ body.theme-light .nav-separator {
 body.theme-light .nav-progress-track {
   background-color: rgba(0, 0, 0, 0.1);
 }
-
 .nav-progress-thumb {
   position: absolute;
   top: 0;
   left: 0;
   width: 100%;
   height: 24px;
-  background-color: var(--color-primary);
-  box-shadow: 0 0 10px var(--color-primary);
   border-radius: 9999px;
   transition: top 0.28s cubic-bezier(0.16, 1, 0.3, 1),
               height 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow: none;
+  background-color: #9A1F8B;
 }
-
 /* ========================================================================= */
 /* [SHARED SECTION ARCHITECTURE] TACTICAL EDITORIAL                          */
 /* ========================================================================= */
-
 .editorial-section {
   position: relative;
   width: 100%;
@@ -477,18 +392,20 @@ body.theme-light .nav-progress-track {
   scroll-snap-align: start;
 }
 @media (min-width: 640px) {
-  .editorial-section { padding: 6rem 3rem; }
+  .editorial-section {
+    padding: 6rem 3rem;
+  }
 }
-
-.bg-paper { background-color: var(--color-paper); color: var(--color-charcoal); }
-
+.bg-paper {
+  background-color: var(--color-paper);
+  color: var(--color-charcoal);
+}
 .section-content-wrap {
   position: relative;
   z-index: 10;
   max-width: 56rem;
   width: 100%;
 }
-
 .editorial-bg-watermark {
   position: absolute;
   font-family: var(--font-sport);
@@ -500,41 +417,18 @@ body.theme-light .nav-progress-track {
   z-index: 0;
   white-space: nowrap;
 }
-
-.editorial-sector-tag {
-  position: absolute;
-  top: 2rem;
-  left: 2rem;
-  font-family: var(--font-mono);
-  font-size: 10px;
-  color: #CBD5E1;
-  letter-spacing: 0.15em;
-  pointer-events: none;
-  z-index: 2;
-}
-
 .section-index-badge {
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
   color: var(--color-primary);
   text-transform: uppercase;
-  letter-spacing: 0.1em;
   margin-bottom: 0.75rem;
 }
 .badge-center {
   justify-content: center;
 }
-
-.index-badge-line {
-  width: 1.5rem;
-  height: 1px;
-  background-color: var(--color-primary);
-}
-
 .editorial-section-title {
   font-family: var(--font-serif);
   font-size: 2rem;
@@ -545,9 +439,10 @@ body.theme-light .nav-progress-track {
   letter-spacing: -0.01em;
 }
 @media (min-width: 640px) {
-  .editorial-section-title { font-size: 2.75rem; }
+  .editorial-section-title {
+    font-size: 2.75rem;
+  }
 }
-
 .section-sub-notice {
   font-family: var(--font-mono);
   font-size: 0.75rem;
@@ -555,23 +450,21 @@ body.theme-light .nav-progress-track {
   margin-top: -1.25rem;
   margin-bottom: 2rem;
 }
-
 /* ========================================================================= */
 /* [SECTION 01] HERO FULLSCREEN LAYOUT                                       */
 /* ========================================================================= */
-
 .hero-section {
   position: relative;
   width: 100%;
   min-height: 112vh;
-  background-color: #000000;
   overflow: hidden;
   display: flex;
   align-items: flex-end;
   justify-content: center;
   scroll-snap-align: start;
+  border-bottom: none;
+  background-color: #000000 !important;
 }
-
 .hero-image-wrap {
   position: absolute;
   top: 0;
@@ -580,17 +473,14 @@ body.theme-light .nav-progress-track {
   height: 100vh;
   z-index: 0;
 }
-
 .hero-bottom-gradient {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(to top, #000000 0%, rgba(0, 0, 0, 0.85) 18%, rgba(0, 0, 0, 0.35) 42%, transparent 68%);
+  z-index: 2;
 }
-
 .hero-slogan-container {
   position: relative;
-  z-index: 20;
   width: 100%;
   max-width: 72rem;
   padding: 0 1.5rem 6.5rem;
@@ -599,9 +489,9 @@ body.theme-light .nav-progress-track {
   align-items: center;
   text-align: center;
   pointer-events: none;
+  z-index: 4;
 }
-
-/* 모바일·세로 태블릿(<= 1023px): 11명 전원이 화면 가로를 꽉 채우도록 크게 노출 + 하단 빈 여백 제거 */
+/* モバイル・縦タブレット（<= 1023px）：全員が横幅いっぱいに収まるフレーミング調整 */
 @media (max-width: 1023px) {
   .hero-section {
     min-height: 100svh;
@@ -640,23 +530,14 @@ body.theme-light .nav-progress-track {
     font-size: clamp(2.55rem, 11vw, 4.4rem);
   }
 }
-
 .subtag-line {
   width: 2rem;
-  height: 1px;
-  background-color: var(--color-primary);
   opacity: 0.8;
 }
-
 .subtag-text {
   font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.2em;
-  color: var(--color-primary);
   text-transform: uppercase;
 }
-
 .hero-title {
   font-family: var(--font-sport);
   line-height: 0.95;
@@ -665,11 +546,9 @@ body.theme-light .nav-progress-track {
   flex-direction: column;
   align-items: center;
 }
-
 /* ========================================================================= */
 /* [SECTION 02] MESSAGE - BORDERLESS SPORTS EDITORIAL                        */
 /* ========================================================================= */
-
 #sec-message {
   min-height: 115vh;
   padding-top: 9rem;
@@ -678,7 +557,6 @@ body.theme-light .nav-progress-track {
   align-items: center;
   justify-content: center;
 }
-
 .wm-message-hero {
   font-family: var(--font-sport);
   font-size: 27vw;
@@ -687,20 +565,9 @@ body.theme-light .nav-progress-track {
   color: rgba(139, 42, 125, 0.045);
   line-height: 0.85;
 }
-
-.wm-thanks-hero {
-  font-family: var(--font-sport);
-  font-size: 27vw;
-  right: -2vw;
-  bottom: -6.5vw;
-  color: rgba(139, 42, 125, 0.045);
-  line-height: 0.85;
-}
-
 .message-editorial-wrap {
   max-width: 50rem;
 }
-
 .message-title-header {
   display: flex;
   flex-direction: column;
@@ -710,7 +577,6 @@ body.theme-light .nav-progress-track {
   padding-bottom: 1.75rem;
   border-bottom: 1px solid rgba(15, 23, 42, 0.1);
 }
-
 @media (min-width: 768px) {
   .message-title-header {
     flex-direction: row;
@@ -719,7 +585,6 @@ body.theme-light .nav-progress-track {
     margin-bottom: 3.75rem;
   }
 }
-
 .message-display-en {
   font-family: var(--font-sport);
   font-size: 4rem;
@@ -728,11 +593,11 @@ body.theme-light .nav-progress-track {
   letter-spacing: 0.03em;
   line-height: 0.9;
 }
-
 @media (min-width: 640px) {
-  .message-display-en { font-size: 5.25rem; }
+  .message-display-en {
+    font-size: 5.25rem;
+  }
 }
-
 .message-display-jp {
   font-family: var(--font-serif);
   font-size: 1.3rem;
@@ -740,11 +605,11 @@ body.theme-light .nav-progress-track {
   color: #0F172A;
   letter-spacing: 0.04em;
 }
-
 @media (min-width: 640px) {
-  .message-display-jp { font-size: 1.65rem; }
+  .message-display-jp {
+    font-size: 1.65rem;
+  }
 }
-
 .message-body-text {
   font-family: var(--font-serif);
   font-size: 1rem;
@@ -756,11 +621,11 @@ body.theme-light .nav-progress-track {
   text-align: left;
   letter-spacing: 0.03em;
 }
-
 @media (min-width: 640px) {
-  .message-body-text { font-size: 1.125rem; }
+  .message-body-text {
+    font-size: 1.125rem;
+  }
 }
-
 .message-title-header,
 .message-body-text p,
 .message-signature-block {
@@ -769,7 +634,6 @@ body.theme-light .nav-progress-track {
   transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1),
               transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
 }
-
 #sec-message.is-inview .message-title-header {
   opacity: 1;
   transform: translateY(0);
@@ -795,7 +659,6 @@ body.theme-light .nav-progress-track {
   transform: translateY(0);
   transition-delay: 0.72s;
 }
-
 .message-signature-block {
   margin-top: 3.75rem;
   text-align: right;
@@ -805,55 +668,48 @@ body.theme-light .nav-progress-track {
   flex-direction: column;
   gap: 0.45rem;
 }
-
 .signature-org {
   font-size: 0.9rem;
   font-weight: 500;
   color: #475569;
   letter-spacing: 0.05em;
 }
-
 .signature-person {
   font-size: 1.1rem;
   font-weight: 500;
   letter-spacing: 0.08em;
 }
-
 .signature-person strong {
   font-size: 1.35rem;
   font-weight: 800;
 }
-
 /* ========================================================================= */
 /* [SECTION 04] INTERVIEW - RAW TORN PAPER DOSSIER (COMMANDERS + 4 PLAYERS)  */
 /* ========================================================================= */
-
 .torn-interview-section {
   position: relative;
   width: 100%;
   min-height: 100vh;
-  background-color: #080A0D;
-  background-image:
-    radial-gradient(circle at 20% 15%, rgba(139, 42, 125, 0.14), transparent 45%),
-    radial-gradient(circle at 80% 85%, rgba(45, 74, 62, 0.12), transparent 50%);
   color: #F8FAFC;
-  padding: 6.5rem 0 7.5rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   overflow: hidden;
   scroll-snap-align: start;
+  background-color: #0B0B0F;
+  background-image: radial-gradient(circle at 82% 54%, rgba(139, 42, 125, 0.1), transparent 44%),
+    radial-gradient(circle at 18% 82%, rgba(97, 28, 87, 0.09), transparent 42%),
+    linear-gradient(180deg, #0B0B0F 0%, #0B0B0F 10%, #110F18 24%, #0F0D16 82%, #0B0B0F 100%);
+  border-top: none;
+  border-bottom: none;
+  padding: 9rem 0 7.5rem;
 }
-
 .torn-section-header {
   max-width: 68rem;
   margin: 0 auto 3rem;
   padding: 0 1.5rem;
   text-align: center;
 }
-
 .torn-section-header .section-index-badge {
   justify-content: center;
 }
-
 .torn-main-title {
   font-family: var(--font-serif);
   font-size: 2rem;
@@ -863,15 +719,13 @@ body.theme-light .nav-progress-track {
   letter-spacing: 0.02em;
 }
 @media (min-width: 640px) {
-  .torn-main-title { font-size: 2.75rem; }
+  .torn-main-title {
+    font-size: 2.75rem;
+  }
 }
-
 .torn-sub-desc {
   font-family: var(--font-serif);
-  font-size: 0.9rem;
-  color: #94A3B8;
 }
-
 .commander-meta-row {
   display: flex;
   align-items: center;
@@ -879,21 +733,14 @@ body.theme-light .nav-progress-track {
   gap: 0.75rem;
   margin-bottom: 0.65rem;
 }
-
 .commander-badge {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
   color: var(--color-primary);
-  letter-spacing: 0.08em;
 }
-
 .commander-year {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
   color: #64748B;
 }
-
 .commander-name {
   font-family: var(--font-serif);
   font-size: 1.5rem;
@@ -904,9 +751,10 @@ body.theme-light .nav-progress-track {
   border-bottom: 2px solid #0F172A;
 }
 @media (min-width: 640px) {
-  .commander-name { font-size: 1.75rem; }
+  .commander-name {
+    font-size: 1.75rem;
+  }
 }
-
 .commander-quote {
   font-family: var(--font-serif);
   font-size: 1.02rem;
@@ -915,7 +763,6 @@ body.theme-light .nav-progress-track {
   color: var(--color-primary);
   margin-bottom: 1.15rem;
 }
-
 .commander-body-copy {
   font-family: var(--font-serif);
   font-size: 0.88rem;
@@ -925,29 +772,19 @@ body.theme-light .nav-progress-track {
   flex-direction: column;
   gap: 0.85rem;
 }
-
 .behind-panel-headline {
-  font-family: var(--font-serif);
-  font-size: 1.45rem;
-  font-weight: 800;
-  color: #0F172A;
   margin-bottom: 2rem;
-  letter-spacing: -0.01em;
 }
 @media (min-width: 768px) {
-  .behind-panel-headline { font-size: 2rem; }
+  .behind-panel-headline {
+    font-size: 2rem;
+  }
 }
-
 .behind-panel-lead {
-  font-family: var(--font-serif);
-  font-size: 0.9rem;
-  color: #475569;
-  line-height: 1.75;
   margin-top: -1rem;
   margin-bottom: 2rem;
 }
-
-/* [PANEL 01] 신·구 로고 비교 스테이지 */
+/* [PANEL 01] 新旧ロゴ比較ステージ */
 .logo-evolution-stage {
   display: grid;
   grid-template-columns: 1fr;
@@ -962,24 +799,19 @@ body.theme-light .nav-progress-track {
     gap: 2.5rem;
   }
 }
-
 .logo-compare-col {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
 }
-
 .logo-era-tag {
   align-self: flex-start;
   font-family: var(--font-mono);
-  font-size: 0.72rem;
   font-weight: 700;
-  color: #475569;
   letter-spacing: 0.06em;
   margin-bottom: 1rem;
 }
-
 .logo-visual-box {
   width: 100%;
   min-height: 10.5rem;
@@ -987,8 +819,12 @@ body.theme-light .nav-progress-track {
   align-items: center;
   justify-content: center;
   margin-bottom: 1rem;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-radius: 0;
+  padding: 1.75rem 1.25rem;
+  background-color: #F4F4F5;
+  border-color: rgba(0, 0, 0, 0.08);
 }
-
 .old-logo-official {
   display: flex;
   align-items: center;
@@ -1001,48 +837,24 @@ body.theme-light .nav-progress-track {
   width: min(14.5rem, 84%);
   height: auto;
 }
-
 .logo-version-title {
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  font-weight: 800;
-  color: #0F172A;
-  letter-spacing: 0.06em;
   margin-bottom: 0.45rem;
 }
-
 .logo-version-desc {
   max-width: 21rem;
-  font-family: var(--font-serif);
-  font-size: 0.78rem;
-  line-height: 1.65;
-  color: #475569;
 }
-
-/* 중앙 연혁 전환 로그 */
+/* 中央リブランディング遷移ログ */
 .logo-transition-center {
   display: flex;
   flex-direction: column;
   align-items: center;
   gap: 0.75rem;
 }
-.trans-axis-line {
-  width: 1px;
-  height: 2.5rem;
-  border-left: 1.5px dotted #94A3B8;
-}
-.trans-badge-box {
-  border-top: 1px dashed #94A3B8;
-  border-bottom: 1px dashed #94A3B8;
-  padding: 0.75rem 1.15rem;
-  text-align: center;
-}
 .trans-meta,
 .trans-caption {
   display: block;
   font-family: var(--font-mono);
   font-size: 0.62rem;
-  color: #64748B;
   letter-spacing: 0.1em;
 }
 .trans-years {
@@ -1051,34 +863,23 @@ body.theme-light .nav-progress-track {
   gap: 0.5rem;
   font-family: var(--font-mono);
   font-size: 1.35rem;
-  color: #0F172A;
   margin: 0.25rem 0;
 }
 .trans-arrow {
-  color: var(--color-primary);
   font-weight: 800;
 }
-
-/* 하단 2단 마타기 문화 해설 */
+/* 下部2カラム・マタギ文化解説 */
 .behind-bottom-editorial {
   padding-top: 1.85rem;
+  border-top-color: rgba(15, 23, 42, 0.12);
 }
 .behind-sub-heading {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 800;
-  color: #0F172A;
-  letter-spacing: 0.05em;
   margin-bottom: 0.9rem;
 }
 .behind-two-col-text {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.5rem;
-  font-family: var(--font-serif);
-  font-size: 0.85rem;
-  line-height: 1.85;
-  color: #334155;
 }
 @media (min-width: 768px) {
   .behind-two-col-text {
@@ -1086,62 +887,38 @@ body.theme-light .nav-progress-track {
     gap: 2.5rem;
   }
 }
-
-/* [PANEL 02] 곰 캐릭터 도감 */
+/* [PANEL 02] クマキャラクター図鑑 */
 .bear-roster-grid {
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.25rem;
 }
 @media (min-width: 768px) {
-  .bear-roster-grid { grid-template-columns: repeat(2, 1fr); }
+  .bear-roster-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
-
 .bear-profile-card {
   display: flex;
   align-items: center;
-  gap: 1.15rem;
-  background-color: #FFFFFF;
-  border: 1px solid rgba(15, 23, 42, 0.1);
-  border-radius: 12px;
-  padding: 1.15rem;
 }
 .bear-sticker-thumb {
   flex-shrink: 0;
-  width: 5.25rem;
-  height: 5.25rem;
-  border-radius: 10px;
-  background-color: #F1F5F9;
-  border: 1.5px dashed #CBD5E1;
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-mono);
-  font-size: 0.7rem;
   font-weight: 700;
-  color: #64748B;
 }
 .bear-player-tag {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
   font-weight: 700;
-  color: var(--color-primary);
 }
 .bear-char-title {
-  font-family: var(--font-serif);
   font-size: 1.05rem;
-  font-weight: 800;
-  color: #0F172A;
   margin: 0.2rem 0 0.35rem;
 }
-.bear-char-desc {
-  font-family: var(--font-serif);
-  font-size: 0.8rem;
-  line-height: 1.6;
-  color: #475569;
-}
-
-/* [PANEL 03] 도몬 씨 콜라보 비화 */
+/* [PANEL 03] 土門氏コラボレーション秘話 */
 .collab-editorial-layout {
   display: grid;
   grid-template-columns: 1fr;
@@ -1157,26 +934,16 @@ body.theme-light .nav-progress-track {
   display: flex;
   flex-direction: column;
   padding-bottom: 0.85rem;
-  margin-bottom: 1.15rem;
   border-bottom: 1.5px solid #0F172A;
 }
 .collab-role {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
   font-weight: 700;
-  color: var(--color-primary);
 }
 .collab-author {
-  font-family: var(--font-serif);
   font-size: 1.2rem;
-  font-weight: 800;
-  color: #0F172A;
 }
 .collab-essay-col p {
-  font-family: var(--font-serif);
-  font-size: 0.88rem;
-  line-height: 1.9;
-  color: #334155;
   margin-bottom: 1rem;
 }
 .collab-highlights-col {
@@ -1184,24 +951,12 @@ body.theme-light .nav-progress-track {
   flex-direction: column;
   gap: 1rem;
 }
-.collab-log-item {
-  background-color: #FFFFFF;
-  border: 1px solid rgba(15, 23, 42, 0.1);
-  border-left: 3px solid var(--color-primary);
-  border-radius: 8px;
-  padding: 1.15rem 1.25rem;
-}
 .collab-log-num {
   font-family: var(--font-mono);
-  font-size: 0.68rem;
   font-weight: 700;
-  color: var(--color-primary);
 }
 .collab-log-item h4 {
-  font-family: var(--font-serif);
   font-size: 0.95rem;
-  font-weight: 800;
-  color: #0F172A;
   margin: 0.25rem 0 0.4rem;
 }
 .collab-log-item p {
@@ -1210,28 +965,20 @@ body.theme-light .nav-progress-track {
   line-height: 1.65;
   color: #475569;
 }
-
 /* ========================================================================= */
 /* [SECTION 06] ARCHIVES - TACTICAL EDITORIAL CONTACT SHEET                  */
 /* ========================================================================= */
-
 .memory-board-section {
   position: relative;
   width: 100%;
   min-height: 100vh;
-  background-color: #0B0B0F;
   color: #F8FAFC;
-  padding: 6.5rem 1.5rem 7.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
   overflow-x: clip;
   scroll-snap-align: start;
 }
-
 .memory-board-container {
   position: relative;
   z-index: 3;
-  max-width: 72rem;
   margin: 0 auto;
 }
 @media (min-width: 1025px) and (max-width: 1580px) {
@@ -1239,48 +986,23 @@ body.theme-light .nav-progress-track {
     padding-right: 13rem;
   }
 }
-
-.memory-board-header {
-  text-align: center;
-  margin-bottom: 3.5rem;
-}
-.memory-board-section .section-index-badge {
-  color: #D87AC8;
-}
-.memory-board-section .index-badge-line {
-  background-color: #8B2A7D;
-}
-.memory-board-title {
-  font-family: var(--font-serif);
-  font-size: 1.9rem;
-  font-weight: 800;
-  color: #FFFFFF;
-  margin-bottom: 0.75rem;
-}
 @media (min-width: 640px) {
-  .memory-board-title { font-size: 2.65rem; }
+  .memory-board-title {
+    font-size: 2.65rem;
+  }
 }
 .memory-board-desc {
   font-family: var(--font-sans);
-  font-size: 0.96rem;
-  color: #94A3B8;
   max-width: 42rem;
-  margin: 0 auto;
-  line-height: 1.8;
 }
-
-/* 모던 택티컬 컨택트 시트 포토 그리드 */
+/* フォトアーカイブ・グリッドレイアウト */
 .polaroid-board-canvas {
   position: relative;
   padding: 0;
 }
-
 .polaroid-grid {
   position: relative;
   z-index: 2;
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
 }
 @media (max-width: 767px) {
   .polaroid-grid .polaroid-card:nth-child(n + 4) {
@@ -1299,57 +1021,29 @@ body.theme-light .nav-progress-track {
     gap: 1.5rem;
   }
 }
-
-/* 개별 아카이브 타일 (직각 샤프 에디토리얼 프레임) */
+/* 個別アーカイブタイル（シャープな直角フレーム） */
 .polaroid-card {
-  position: relative;
   cursor: pointer;
   transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.polaroid-card:hover,
-.polaroid-card:focus-visible {
-  transform: translateY(-4px);
 }
 .polaroid-card:focus-visible {
   outline: 2px solid #D87AC8;
   outline-offset: 4px;
 }
-
 .polaroid-frame {
-  height: 100%;
-  display: flex;
   flex-direction: column;
-  background-color: #111116;
   color: #F8FAFC;
   padding: 0;
   border-radius: 0;
-  border: 1px solid rgba(255, 255, 255, 0.09);
   transition: border-color 0.25s ease, background-color 0.25s ease;
 }
-.polaroid-card:hover .polaroid-frame {
-  border-color: #8B2A7D;
-  background-color: #14141B;
-}
-.is-anniv-card .polaroid-frame {
-  border-color: rgba(139, 42, 125, 0.65);
-  border-top: 2px solid #8B2A7D;
-}
-
 .polaroid-photo-box {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 16 / 10;
-  background-color: #15151D;
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
   background-size: 28px 28px;
   overflow: hidden;
   display: flex;
   align-items: center;
   justify-content: center;
 }
-
 .polaroid-photo-box img,
 .vault-thumb img {
   width: 100%;
@@ -1358,34 +1052,24 @@ body.theme-light .nav-progress-track {
   display: block;
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
-.polaroid-card:hover .polaroid-photo-box img {
-  transform: scale(1.04);
-}
-
 .photo-tag-stamp {
   position: absolute;
   top: 0.75rem;
   left: 0.75rem;
   padding: 0.2rem 0.55rem;
-  background-color: rgba(11, 11, 15, 0.84);
-  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 0;
-  color: #E2E8F0;
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.1em;
 }
 .stamp-anniv {
-  background-color: #8B2A7D;
-  border-color: #8B2A7D;
   color: #FFFFFF;
+  background-color: #9A1F8B;
+  border-color: #9A1F8B;
 }
-
 .polaroid-caption-area {
   flex: 1 1 auto;
-  padding: 1.05rem 1.2rem 1.25rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.07);
   text-align: left;
   display: flex;
   flex-direction: column;
@@ -1394,20 +1078,12 @@ body.theme-light .nav-progress-track {
 .polaroid-date {
   display: block;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
   font-weight: 700;
-  color: #94A3B8;
-  letter-spacing: 0.1em;
 }
 .polaroid-hand-note {
-  font-family: var(--font-sans);
-  font-size: 0.98rem;
-  font-weight: 700;
-  color: #F8FAFC;
   line-height: 1.5;
 }
-
-/* 하단 사각형 CTA 버튼 */
+/* 下部アクション CTA ボタン */
 .archive-more-action {
   margin-top: 3.5rem;
   text-align: center;
@@ -1423,33 +1099,22 @@ body.theme-light .nav-progress-track {
   min-height: 54px;
   padding: 0.9rem 2rem;
   border-radius: 0;
-  background-color: #111116;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  border-left: 3px solid #8B2A7D;
-  color: #FFFFFF;
   font-family: var(--font-sans);
   font-size: 0.96rem;
-  font-weight: 700;
   letter-spacing: 0.04em;
   cursor: pointer;
   transition: background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease;
 }
 .archive-btn-kicker {
   font-family: var(--font-mono);
-  font-size: 0.84rem;
   font-weight: 700;
   letter-spacing: 0.16em;
-  color: #D87AC8;
   transition: color 0.22s ease;
 }
 .archive-btn-divider {
   width: 1px;
   height: 1rem;
-  background-color: rgba(255, 255, 255, 0.22);
   transition: background-color 0.22s ease;
-}
-.archive-btn-label {
-  color: #FFFFFF;
 }
 .archive-btn-arrow {
   display: inline-block;
@@ -1457,16 +1122,9 @@ body.theme-light .nav-progress-track {
   font-size: 1.1rem;
   font-weight: 700;
   line-height: 1;
-  color: #D87AC8;
   transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.22s ease;
 }
 .archive-more-btn:hover {
-  background-color: #8B2A7D;
-  border-color: #8B2A7D;
-  color: #FFFFFF;
-}
-.archive-more-btn:hover .archive-btn-kicker,
-.archive-more-btn:hover .archive-btn-arrow {
   color: #FFFFFF;
 }
 .archive-more-btn:hover .archive-btn-divider {
@@ -1479,8 +1137,7 @@ body.theme-light .nav-progress-track {
   outline: 2px solid #FFFFFF;
   outline-offset: 3px;
 }
-
-/* [MODAL 1] 순수 사진 전용 풀뷰 확대 오버레이 (액자/텍스트 박스 없음) */
+/* [MODAL 1] フルスクリーン・フォトライトボックス */
 .archive-lightbox {
   position: fixed;
   inset: 0;
@@ -1488,28 +1145,22 @@ body.theme-light .nav-progress-track {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 2.5rem;
 }
-.archive-lightbox[hidden] { display: none; }
-
+.archive-lightbox[hidden] {
+  display: none;
+}
 .lightbox-backdrop {
   position: absolute;
   inset: 0;
-  background-color: rgba(4, 6, 10, 0.92);
-  backdrop-filter: blur(8px);
+  background-color: rgba(0, 0, 0, 0.96);
+  backdrop-filter: blur(6px);
 }
-
 .lightbox-close-btn {
   position: fixed;
   top: 1.75rem;
   right: 2rem;
   z-index: 85;
-  width: 48px;
-  height: 48px;
-  border-radius: 4px;
-  background-color: rgba(15, 23, 42, 0.85);
   color: #FFFFFF;
-  border: 1.5px solid rgba(255, 255, 255, 0.35);
   font-size: 1.25rem;
   font-weight: 700;
   cursor: pointer;
@@ -1518,17 +1169,9 @@ body.theme-light .nav-progress-track {
   justify-content: center;
   transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
 }
-.lightbox-close-btn:hover {
-  background-color: var(--color-primary);
-  border-color: #FFFFFF;
-  transform: scale(1.06);
-}
-
 .lightbox-pure-stage {
   position: relative;
   z-index: 82;
-  max-width: 90vw;
-  max-height: 88vh;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -1537,25 +1180,19 @@ body.theme-light .nav-progress-track {
   font-size: 1.25rem;
   letter-spacing: 0.12em;
 }
-
 .lightbox-pure-stage img {
-  max-width: 90vw;
-  max-height: 88vh;
   width: auto;
   height: auto;
   object-fit: contain;
   display: block;
-  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.9);
 }
-
 .lightbox-pure-stage:not(:has(img)) {
   width: 72vw;
   height: 72vh;
   background-color: #161B24;
   border: 1px solid rgba(255, 255, 255, 0.14);
 }
-
-/* [MODAL 2] 2021–2026 전체 아카이브 모달 */
+/* [MODAL 2] 2021–2026 全年度フォトアーカイブモーダル */
 .full-archive-modal {
   position: fixed;
   inset: 0;
@@ -1563,113 +1200,49 @@ body.theme-light .nav-progress-track {
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1.5rem;
 }
-.full-archive-modal[hidden] { display: none; }
+.full-archive-modal[hidden] {
+  display: none;
+}
 .full-modal-backdrop {
   position: absolute;
   inset: 0;
-  background-color: rgba(4, 6, 10, 0.9);
-  backdrop-filter: blur(8px);
+  background-color: #000000;
+  backdrop-filter: none;
 }
 .full-modal-window {
   position: relative;
   z-index: 2;
-  width: 100%;
-  max-width: 72rem;
-  max-height: 86vh;
-  background-color: #0E121A;
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  border-top: 3px solid var(--color-primary);
-  border-radius: 6px;
-  padding: 2rem;
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  box-shadow: 0 30px 70px rgba(0, 0, 0, 0.9);
 }
 .full-modal-header {
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
   gap: 1rem;
-  padding-bottom: 1.25rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 .full-modal-tag {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
-  color: var(--color-primary-glow);
-  letter-spacing: 0.1em;
-}
-.full-modal-title {
-  font-family: var(--font-serif);
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: #FFFFFF;
-  margin-top: 0.25rem;
 }
 .full-modal-close {
-  padding: 0.5rem 1rem;
-  border-radius: 4px;
-  background-color: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: #FFFFFF;
   font-family: var(--font-mono);
-  font-size: 0.75rem;
   cursor: pointer;
 }
-.full-modal-close:hover {
-  background-color: var(--color-primary);
-  border-color: var(--color-primary);
-}
-
-.full-modal-filters {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  margin: 1.25rem 0 1.5rem;
-}
 .year-filter-btn {
-  padding: 0.45rem 1rem;
-  border-radius: 4px;
-  background-color: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: #94A3B8;
-  font-family: var(--font-mono);
-  font-size: 0.75rem;
-  font-weight: 700;
   cursor: pointer;
   transition: all 0.2s ease;
 }
 .year-filter-btn:hover {
-  color: #FFFFFF;
   border-color: rgba(255, 255, 255, 0.4);
 }
-.year-filter-btn.is-active {
-  background-color: var(--color-primary);
-  border-color: var(--color-primary);
-  color: #FFFFFF;
-}
-
 .full-modal-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 1rem;
-  overflow-y: auto;
-  padding-right: 0.4rem;
 }
 @media (min-width: 768px) {
-  .full-modal-grid { grid-template-columns: repeat(4, 1fr); }
-}
-
-.archive-vault-item {
-  background-color: #161B24;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 4px;
-  padding: 0.75rem;
-  cursor: pointer;
-  transition: border-color 0.2s ease, transform 0.2s ease;
+  .full-modal-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
 }
 .archive-vault-item:hover,
 .archive-vault-item:focus-visible {
@@ -1680,50 +1253,40 @@ body.theme-light .nav-progress-track {
   outline: 2px solid #D87AC8;
   outline-offset: 2px;
 }
-.archive-vault-item[hidden] { display: none; }
+.archive-vault-item[hidden] {
+  display: none;
+}
 .vault-thumb {
-  width: 100%;
-  height: 7.5rem;
-  background-color: #0B0E14;
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: var(--font-mono);
   font-size: 0.68rem;
   color: #64748B;
-  margin-bottom: 0.6rem;
-  overflow: hidden;
 }
 .vault-date {
   font-family: var(--font-mono);
-  font-size: 0.65rem;
-  color: var(--color-primary-glow);
 }
 .archive-vault-item h4 {
-  font-family: var(--font-serif);
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: #F1F5F9;
   margin-top: 0.2rem;
 }
-
 /* ========================================================================= */
 /* [SECTION 07] GOODS - SLANTED TOP/BOTTOM EDGE LOOKBOOK BANNER              */
 /* ========================================================================= */
-
 .goods-slanted-section {
   position: relative;
   width: 100%;
   height: 115vh;
   min-height: 52rem;
-  background-color: #0B0E14; /* 위쪽 사선 삼각형은 06 ARCHIVES와 동일한 다크 배경 유지 */
   margin: 0;
-  padding: 2rem 0 0;
   z-index: 2;
   scroll-snap-align: start;
+  background-color: #050507;
+  padding: 1.5rem 0 0;
+  border-top: none;
+  border-bottom: none;
 }
-
-/* 아랫변 사선 아래쪽 삼각형 영역을 흰색(#F8F9FA)으로 채워 08 CROWDFUNDING과 자연스럽게 연결 */
+/* 下部斜線の外側三角形をフッター背景色と繋ぐ疑似要素 */
 .goods-slanted-section::after {
   content: "";
   position: absolute;
@@ -1731,13 +1294,12 @@ body.theme-light .nav-progress-track {
   right: 0;
   bottom: -1px;
   height: 12%;
-  background-color: #F8F9FA;
   clip-path: polygon(100% 25%, 100% 100%, 0 100%);
   pointer-events: none;
   z-index: 5;
+  background-color: #09090D;
 }
-
-/* 윗변과 아랫변이 사선으로 잘린 풀스크린 클릭 영역 + 내부 정중앙 정렬 */
+/* 上下斜線カットのフルスクリーン・クリッカブル領域 */
 .goods-full-trigger {
   position: relative;
   display: flex;
@@ -1751,8 +1313,7 @@ body.theme-light .nav-progress-track {
   overflow: hidden;
   cursor: pointer;
 }
-
-/* 모바일: 상·하 2분할 / 태블릿·PC(>= 768px): 좌·우 50:50 풀블리드 룩북 배경 */
+/* モバイル：上下2分割 ／ タブレット・PC（>= 768px）：左右50:50 フルブリード背景 */
 .goods-split-bg {
   position: absolute;
   inset: 0;
@@ -1773,7 +1334,6 @@ body.theme-light .nav-progress-track {
 .goods-full-trigger:hover .goods-split-bg {
   transform: scale(1.035);
 }
-
 .goods-half-slot {
   position: relative;
   width: 100%;
@@ -1785,29 +1345,27 @@ body.theme-light .nav-progress-track {
 .goods-half-slot:nth-child(2) {
   background: linear-gradient(135deg, #1D1224 0%, #0E131C 100%);
 }
-
 .goods-half-slot img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
 }
-
 .goods-dark-veil {
   position: absolute;
   inset: 0;
+  transition: opacity 0.35s ease;
   background: radial-gradient(
     circle at 50% 50%,
-    rgba(8, 10, 15, 0.42) 0%,
-    rgba(8, 10, 15, 0.65) 100%
+    rgba(11, 11, 15, 0.36) 0%,
+    rgba(139, 42, 125, 0.22) 55%,
+    rgba(11, 11, 15, 0.72) 100%
   );
-  transition: opacity 0.35s ease;
 }
 .goods-full-trigger:hover .goods-dark-veil {
   opacity: 0.72;
 }
-
-/* 리본 바로 아래 상단 굿즈 파트 헤더 (left:0; right:0 으로 정중앙 정렬 — 스크롤 리빌 transform과 충돌 방지) */
+/* グッズセクション上部ヘッダー（transform 競合を避けるため left/right 0 で中央配置） */
 .goods-top-banner-head {
   position: absolute;
   top: 7.5rem;
@@ -1823,20 +1381,17 @@ body.theme-light .nav-progress-track {
     top: 8.5rem;
   }
 }
-
 .goods-kicker-row {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 1rem;
 }
-
 .goods-kicker-line {
   width: 2.5rem;
   height: 2px;
-  background-color: var(--color-primary-glow);
+  background-color: #A83897;
 }
-
 .goods-kicker {
   display: inline-block;
   font-family: var(--font-sport);
@@ -1851,7 +1406,6 @@ body.theme-light .nav-progress-track {
     font-size: 1.85rem !important;
   }
 }
-
 .goods-kicker-jp {
   display: block;
   font-family: var(--font-serif);
@@ -1862,8 +1416,7 @@ body.theme-light .nav-progress-track {
   margin-top: 0.25rem;
   text-shadow: 0 2px 12px rgba(0, 0, 0, 0.9);
 }
-
-/* 화면 정중앙 일본어 메인 카피 */
+/* 中央日本語メインコピー */
 .goods-editorial-header {
   position: relative;
   z-index: 3;
@@ -1874,24 +1427,18 @@ body.theme-light .nav-progress-track {
 .goods-full-trigger:hover .goods-editorial-header {
   transform: translateY(-4px);
 }
-
 .goods-slant-title-row {
   display: inline-flex;
   align-items: center;
   gap: 1.25rem;
 }
-
 .slant-tick {
   display: inline-block;
   width: 16px;
   height: 8px;
-  background-color: var(--color-primary-glow);
   transform: skewX(-28deg);
+  background-color: #A83897;
 }
-.slant-tick.right {
-  background-color: #FFFFFF;
-}
-
 .goods-clean-title {
   font-family: var(--font-serif);
   font-size: 2.5rem;
@@ -1905,7 +1452,6 @@ body.theme-light .nav-progress-track {
     font-size: 3.75rem;
   }
 }
-
 .goods-clean-sub {
   font-family: var(--font-serif);
   font-size: 1.05rem !important;
@@ -1919,11 +1465,9 @@ body.theme-light .nav-progress-track {
 .goods-full-trigger:hover .goods-clean-sub {
   color: #FDE047;
 }
-
 /* ========================================================================= */
 /* [SECTION 09] PARTNERS - SINGLE SHOWCASE (NO TIER BADGES)                  */
 /* ========================================================================= */
-
 .partners-showcase-section {
   position: relative;
   width: 100%;
@@ -1934,7 +1478,6 @@ body.theme-light .nav-progress-track {
   overflow: hidden;
   scroll-snap-align: start;
 }
-
 .wm-partners-hero {
   font-family: var(--font-sport);
   font-size: 23vw;
@@ -1943,7 +1486,6 @@ body.theme-light .nav-progress-track {
   color: rgba(15, 23, 42, 0.035);
   line-height: 0.85;
 }
-
 .partners-showcase-header {
   position: relative;
   z-index: 2;
@@ -1952,7 +1494,6 @@ body.theme-light .nav-progress-track {
   padding: 0 1.5rem;
   text-align: center;
 }
-
 .partners-lead-desc {
   font-family: var(--font-serif);
   font-size: 1rem;
@@ -1960,8 +1501,7 @@ body.theme-light .nav-progress-track {
   line-height: 1.8;
   margin-top: -1rem;
 }
-
-/* 세로 쇼케이스 리스트 (중앙 짧은 구분선 구조) */
+/* 縦積みパートナーショーケースリスト */
 .partner-tier-list {
   position: relative;
   z-index: 2;
@@ -1969,15 +1509,13 @@ body.theme-light .nav-progress-track {
   margin: 0 auto;
   padding: 0 1.5rem;
 }
-
 .partner-tier-row {
   position: relative;
   width: 100%;
   padding: 3rem 0;
   background-color: transparent;
 }
-
-/* 항목 사이 중앙 정렬된 짧은 구분선 */
+/* 各社ロゴ間の中央ディバイダー */
 .partner-tier-row::after {
   content: "";
   position: absolute;
@@ -1989,17 +1527,14 @@ body.theme-light .nav-progress-track {
   height: 1px;
   background-color: #CBD5E1;
 }
-
 .partner-tier-row:last-child::after {
   display: none;
 }
-
 @media (min-width: 768px) {
   .partner-tier-row {
     padding: 3.5rem 0;
   }
 }
-
 .partner-tier-inner {
   max-width: 42rem;
   margin: 0 auto;
@@ -2008,8 +1543,7 @@ body.theme-light .nav-progress-track {
   align-items: center;
   text-align: center;
 }
-
-/* 개별 파트너 대형 로고 영역 (링크가 있는 파트너만 호버 시 부드럽게 확대) */
+/* 個別パートナーロゴエリア（リンク付きのみホバー拡大） */
 .partner-logo-stage {
   display: inline-flex;
   align-items: center;
@@ -2028,8 +1562,7 @@ a.partner-logo-stage:focus-visible {
   outline-offset: 8px;
   border-radius: 4px;
 }
-
-/* 실제 로고 <img> 삽입 시 */
+/* パートナーロゴ画像スタイル */
 .partner-logo-stage img {
   max-width: 100%;
   max-height: 5rem;
@@ -2038,18 +1571,15 @@ a.partner-logo-stage:focus-visible {
   object-fit: contain;
   display: block;
 }
-
 /* ========================================================================= */
 /* [ACCESSIBILITY] BALANCED READABILITY OVERRIDES                            */
-/* (전체 여백은 유지하고, 지나치게 작았던 라벨·배지·캡션만 선별 확대)          */
+/* （全体余白を保ちつつ、視認性向上のためラベル・バッジ・キャプションを最適化） */
 /* ========================================================================= */
-
-/* 1. 루트 폰트 크기는 기본(100%)으로 복구하여 전체 화면 여백 유지 */
+/* 1. ルートフォントサイズは標準（100%）を維持 */
 html {
   font-size: 100%;
 }
-
-/* 2. 너무 작았던 섹션 인덱스 배지 & 상단 메타 라벨만 적정 크기로 확대 */
+/* 2. セクションインデックス・上部メタラベルの可読性調整 */
 .section-index-badge,
 .commander-badge,
 .commander-year {
@@ -2057,45 +1587,24 @@ html {
   letter-spacing: 0.08em;
   font-weight: 700;
 }
-
 .index-badge-line {
+  background-color: var(--color-primary);
   width: 2rem;
   height: 1.5px;
 }
-
-/* 3. 본문 텍스트는 답답하지 않은 적정 크기(0.96rem~1rem)로 조율 */
+/* 3. 本文テキストの標準サイズ調整（0.96rem〜1rem） */
 .memory-board-desc,
 .torn-sub-desc,
 .behind-panel-lead {
   font-size: 1rem;
   line-height: 1.8;
 }
-
 .torn-sub-desc,
 .memory-board-desc {
   color: #E2E8F0;
 }
-.behind-two-col-text,
-.collab-essay-col p,
-.bear-char-desc,
-.logo-version-desc {
-  font-size: 0.94rem;
-  line-height: 1.8;
-  color: #1E293B;
-}
-
-/* 7. 06 ARCHIVES 모달 보조 폰트 크기 */
-.year-filter-btn {
-  font-size: 0.92rem;
-}
-.vault-date {
-  font-size: 0.88rem;
-}
-.archive-vault-item h4 {
-  font-size: 0.98rem;
-}
-
-/* 8. 우측 고정 네비게이션 메뉴 */
+/* 7. 06 ARCHIVES モーダル補助テキスト調整 */
+/* 8. 右固定ナビゲーションメニュー */
 .editorial-nav-list {
   font-size: 1.18rem;
   gap: 0.55rem;
@@ -2104,86 +1613,20 @@ html {
 .nav-external-portal {
   font-size: 0.92rem;
 }
-
 /* ========================================================================= */
 /* HYBRID EDITORIAL SYSTEM — #8B2A7D SIGNATURE BRAND PURPLE                  */
 /* Modern Esports (01, 03, 05, 08) + Restored Editorial (02, 04, 06, 07, 09) */
 /* ========================================================================= */
-
 body.site-body {
-  background-color: #0B0B0F;
-  color: #F4F4F7;
   font-family: 'Noto Sans JP', 'Inter', sans-serif;
 }
-
-/* Global Top Header & Floating Right Index Nav — 라이트/다크 섹션 동적 대응 */
+/* Global Top Header & Floating Right Index Nav — ライト／ダークセクション動的切替 */
 .editorial-header {
-  background: linear-gradient(180deg, rgba(11, 11, 15, 0.86) 0%, rgba(11, 11, 15, 0.52) 72%, transparent 100%);
   backdrop-filter: blur(8px);
   -webkit-backdrop-filter: blur(8px);
   transition: background 0.3s ease, color 0.3s ease;
 }
-body.theme-light .editorial-header {
-  background: linear-gradient(180deg, rgba(248, 249, 250, 0.94) 0%, rgba(248, 249, 250, 0.72) 72%, transparent 100%);
-}
-.header-dot {
-  background-color: #8B2A7D;
-  box-shadow: none;
-}
-.editorial-nav-panel {
-  background-color: rgba(17, 17, 22, 0.88);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 4px;
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45);
-}
-body.theme-light .editorial-nav-panel {
-  background-color: rgba(255, 255, 255, 0.84);
-  border: 1px solid rgba(15, 23, 42, 0.1);
-  box-shadow: 0 10px 28px rgba(15, 23, 42, 0.08);
-  color: #0F172A;
-}
-.nav-index-header {
-  color: #D87AC8;
-}
-body.theme-light .nav-index-header {
-  color: #8B2A7D;
-}
-.nav-editorial-item {
-  color: rgba(255, 255, 255, 0.68);
-}
-body.theme-light .nav-editorial-item {
-  color: #475569;
-}
-.nav-editorial-item:hover,
-.nav-editorial-item.is-active {
-  color: #FFFFFF;
-}
-body.theme-light .nav-editorial-item:hover,
-body.theme-light .nav-editorial-item.is-active {
-  color: #8B2A7D;
-}
-.nav-editorial-item.is-active .nav-num {
-  color: #D87AC8;
-}
-body.theme-light .nav-editorial-item.is-active .nav-num {
-  color: #8B2A7D;
-}
-.nav-progress-thumb {
-  background-color: #8B2A7D;
-  box-shadow: none;
-}
-.nav-external-portal {
-  color: #D87AC8;
-}
-body.theme-light .nav-external-portal {
-  color: #8B2A7D;
-}
-
 /* [SECTION 01] HOME // SENTINELS DUOTONE HERO + #8B2A7D COLOR BLOCK */
-.hero-section {
-  background-color: #0B0B0F !important;
-  border-bottom: none;
-}
 .hero-image-wrap::after {
   content: '';
   position: absolute;
@@ -2193,21 +1636,11 @@ body.theme-light .nav-external-portal {
   pointer-events: none;
   z-index: 1;
 }
-.hero-bottom-gradient {
-  z-index: 2;
-  background: linear-gradient(180deg, rgba(11, 11, 15, 0.28) 0%, rgba(11, 11, 15, 0.14) 42%, #0B0B0F 100%) !important;
-}
-.hero-slogan-container {
-  z-index: 4;
-}
 .subtag-line {
-  background-color: #8B2A7D !important;
   height: 2px !important;
 }
 .subtag-text {
-  color: #D87AC8 !important;
   font-weight: 700 !important;
-  letter-spacing: 0.18em !important;
 }
 .hero-title-white {
   color: #FFFFFF !important;
@@ -2216,28 +1649,18 @@ body.theme-light .nav-external-portal {
 }
 .hero-title-accent {
   display: inline-block;
-  padding: 0.08em 0.32em;
-  background-color: #8B2A7D !important;
   color: #FFFFFF !important;
   filter: none !important;
   text-shadow: none !important;
 }
 .hero-subtitle-jp {
-  color: #E4E4EE !important;
-  font-family: 'Noto Sans JP', sans-serif !important;
   font-size: 1.08rem !important;
-  font-weight: 500 !important;
 }
-
-/* [SECTION 02] MESSAGE // 깔끔한 직선 경계 + 라이트 페이퍼 에디토리얼 */
+/* [SECTION 02] MESSAGE // ライトペーパー・エディトリアル */
 #sec-message.message-clean-section {
   position: relative;
   width: 100%;
   min-height: 92vh;
-  background-color: #F8F9FA;
-  color: #0F172A;
-  padding: 7rem 1.5rem 7.5rem;
-  border-top: none;
   border-bottom: none;
   display: flex;
   align-items: center;
@@ -2255,12 +1678,6 @@ body.theme-light .nav-external-portal {
     padding-right: 14rem;
   }
 }
-#sec-message .editorial-sector-tag {
-  color: #94A3B8;
-}
-#sec-message .wm-message-hero {
-  color: rgba(139, 42, 125, 0.055);
-}
 #sec-message .message-body-text {
   font-size: 1.0625rem;
   line-height: 2.15;
@@ -2271,35 +1688,14 @@ body.theme-light .nav-external-portal {
     font-size: 1.125rem;
   }
 }
-
-/* [SECTION 04] SPECIAL INTERVIEW // 다크 배경(#0B0B0F → 은은한 딥 플럼 다크 #100E16) + 넉넉한 섹션 전환 호흡 + 화이트 인터뷰 박스 */
-.torn-interview-section {
-  background-color: #0B0B0F;
-  background-image:
-    radial-gradient(circle at 82% 54%, rgba(139, 42, 125, 0.1), transparent 44%),
-    radial-gradient(circle at 18% 82%, rgba(97, 28, 87, 0.09), transparent 42%),
-    linear-gradient(180deg, #0B0B0F 0%, #0B0B0F 10%, #110F18 24%, #0F0D16 82%, #0B0B0F 100%);
-  border-top: none;
-  border-bottom: none;
-  padding: 9rem 0 7.5rem;
-}
+/* [SECTION 04] SPECIAL INTERVIEW // ダーク背景・インタビューセクション */
 @media (min-width: 768px) {
   .torn-interview-section {
     padding: 13rem 0 9rem;
   }
 }
-.torn-interview-section .editorial-sector-tag {
-  top: 3.25rem;
-  color: rgba(216, 122, 200, 0.5);
-}
-@media (min-width: 768px) {
-  .torn-interview-section .editorial-sector-tag {
-    top: 4.75rem;
-  }
-}
 .torn-interview-section .torn-section-header {
   position: relative;
-  max-width: 64rem;
   margin: 0 auto 4.25rem;
   padding: 0 1.25rem;
 }
@@ -2313,10 +1709,9 @@ body.theme-light .nav-external-portal {
     padding-right: 13.5rem;
   }
 }
-/* 03 HISTORY → 04 INTERVIEW 챕터 전환을 알리는 수직 리드라인 (가로 절단선 없이 자연스럽게 시선 유도) */
+/* 03 HISTORY → 04 INTERVIEW の視線誘導リードライン */
 .torn-interview-section .torn-section-header::before {
   content: "";
-  display: block;
   width: 1px;
   height: 56px;
   margin: 0 auto 2.25rem;
@@ -2328,27 +1723,12 @@ body.theme-light .nav-external-portal {
     margin-bottom: 2.75rem;
   }
 }
-.torn-interview-section .torn-main-title {
-  font-size: clamp(2.35rem, 4.4vw, 3.45rem);
-  letter-spacing: 0.08em;
-  margin-bottom: 0.9rem;
-}
-.torn-interview-section .torn-sub-desc {
-  font-size: 0.98rem;
-  color: #B4B4C4;
-}
 .torn-interview-section .section-index-badge {
-  color: #D87AC8;
   margin-bottom: 0.9rem;
 }
-.torn-interview-section .index-badge-line {
-  background-color: #8B2A7D;
-}
-
-/* 다크 배경 내부 통합 컨테이너 (PART 01 & PART 02 공통 폭/정렬) */
+/* セクション内部共通コンテナ（PART 01・PART 02 共通幅） */
 .iv-unified-container {
   width: 100%;
-  max-width: 64rem;
   margin: 0 auto;
   padding: 0 1.25rem;
   display: flex;
@@ -2364,7 +1744,6 @@ body.theme-light .nav-external-portal {
     padding-right: 13.5rem;
   }
 }
-
 .iv-part-head {
   display: flex;
   flex-direction: column;
@@ -2372,17 +1751,9 @@ body.theme-light .nav-external-portal {
   margin-bottom: 1.5rem;
 }
 .iv-part-kicker {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
-  color: #D87AC8;
 }
 .iv-part-heading {
-  font-family: var(--font-serif);
-  font-size: 1.45rem;
-  font-weight: 800;
-  color: #FFFFFF;
   line-height: 1.35;
 }
 @media (min-width: 640px) {
@@ -2390,26 +1761,16 @@ body.theme-light .nav-external-portal {
     font-size: 1.85rem;
   }
 }
-
-/* [PART 01] GM 리더십 다크 택티컬 에디토리얼 (초대 GM · 현 GM 대형 세로 스택) */
+/* [PART 01] GM リーダーシップ・インタビュー（初代GM・現GM 縦積み展開） */
 .iv-leadership-stage {
   width: 100%;
 }
-.iv-leadership-stack {
-  display: flex;
-  flex-direction: column;
-  gap: 2.25rem;
-}
 .iv-white-box {
   width: 100%;
-  background-color: #111116;
   color: #F1F5F9;
-  border: 1px solid rgba(255, 255, 255, 0.09);
   border-top: 2px solid #8B2A7D;
   border-radius: 0;
-  padding: 2.25rem 1.5rem 2.5rem;
   box-shadow: none;
-  display: flex;
   flex-direction: column;
 }
 @media (min-width: 640px) {
@@ -2426,72 +1787,29 @@ body.theme-light .nav-external-portal {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 0.5rem;
-  margin-bottom: 0.85rem;
-}
-.iv-white-box .commander-badge {
-  font-size: 0.86rem;
-  color: #D87AC8;
-  letter-spacing: 0.16em;
 }
 .iv-white-box .commander-year {
-  font-size: 0.86rem;
-  color: #64748B;
   letter-spacing: 0.12em;
-}
-.iv-white-box .commander-name {
-  font-family: var(--font-serif);
-  font-size: 1.75rem;
-  font-weight: 800;
-  color: #FFFFFF;
-  margin-bottom: 1.65rem;
-  padding-bottom: 1.05rem;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
 }
 @media (min-width: 640px) {
   .iv-white-box .commander-name {
     font-size: 2.2rem;
   }
-}
-.iv-white-box .commander-quote {
-  font-family: var(--font-serif);
-  font-size: 1.15rem;
-  font-weight: 700;
-  line-height: 1.82;
-  color: #F8FAFC;
-  padding: 0.35rem 0 0.35rem 1.4rem;
-  background-color: transparent;
-  border-left: 3px solid #8B2A7D;
-  margin-bottom: 1.85rem;
-}
-@media (min-width: 640px) {
   .iv-white-box .commander-quote {
     font-size: 1.32rem;
   }
 }
-.iv-white-box .commander-body-copy p {
-  font-size: 1.02rem;
-  line-height: 2;
-  color: #CBD5E1;
-}
-.iv-white-box .commander-body-copy p + p {
-  margin-top: 1.15rem;
-}
-
 .iv-section-part-divider {
   width: 100%;
   height: 1px;
   margin: 4rem 0 3.75rem;
   background: linear-gradient(90deg, rgba(139, 42, 125, 0.75) 0%, rgba(255, 255, 255, 0.14) 42%, rgba(255, 255, 255, 0.04) 100%);
 }
-
-/* [PART 02] 4인 대각선 슬랜트 선수 슬라이더(그레이→컬러 활성화+확대) + 말풍선(▲) 화이트 인터뷰 박스 */
+/* [PART 02] ロスター選手スライダー＆インタビューパネル */
 .iv-roster-stage {
   width: 100%;
   display: flex;
   flex-direction: column;
-  gap: 1.4rem;
 }
 .iv-roster-head {
   display: flex;
@@ -2517,7 +1835,6 @@ body.theme-light .nav-external-portal {
   align-items: center;
   gap: 0.85rem;
 }
-
 .iv-division-filters {
   display: flex;
   flex-wrap: wrap;
@@ -2533,7 +1850,6 @@ body.theme-light .nav-external-portal {
   border-radius: 2px;
   color: #CBD5E1;
   font-family: var(--font-mono);
-  font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   cursor: pointer;
@@ -2548,19 +1864,16 @@ body.theme-light .nav-external-portal {
   border-color: #8B2A7D;
   color: #FFFFFF;
 }
-
-/* 슬라이드 인덱스 카운터 */
+/* スライドインデックスカウンター */
 .iv-carousel-counter {
   min-width: 3.6rem;
   text-align: right;
   font-family: var(--font-mono);
-  font-size: 0.84rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   color: #CBD5E1;
 }
-
-/* 상단 중앙 스포트라이트 5인 스테이지 (중앙 대형 활성 선수 + 좌/우 2인씩 사선 백드롭 띠 + 양옆 슬라이드 버튼) */
+/* 5選手スポットライトステージ（中央アクティブ＋左右控え＋前後ボタン） */
 .iv-slanted-carousel {
   position: relative;
   width: 100%;
@@ -2578,8 +1891,7 @@ body.theme-light .nav-external-portal {
     gap: 0.75rem;
   }
 }
-
-/* 프로필 스테이지 양옆 좌/우 슬라이드 버튼 (샤프 택티컬 스퀘어) */
+/* 選手切り替え 左右ナビゲーションボタン */
 .iv-carousel-side-btn {
   flex: 0 0 auto;
   width: 42px;
@@ -2587,10 +1899,7 @@ body.theme-light .nav-external-portal {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background-color: #111116;
-  border: 1px solid rgba(255, 255, 255, 0.16);
   border-radius: 0;
-  color: #E2E8F0;
   cursor: pointer;
   margin-bottom: 5.2rem;
   z-index: 12;
@@ -2603,11 +1912,6 @@ body.theme-light .nav-external-portal {
     margin-bottom: 5.5rem;
   }
 }
-.iv-carousel-side-btn:hover:not(:disabled) {
-  background-color: #8B2A7D;
-  border-color: #8B2A7D;
-  color: #FFFFFF;
-}
 .iv-carousel-side-btn:disabled {
   opacity: 0.25;
   cursor: default;
@@ -2616,12 +1920,10 @@ body.theme-light .nav-external-portal {
   outline: 2px solid #D87AC8;
   outline-offset: 2px;
 }
-
 .iv-slanted-viewport {
   position: relative;
   flex: 1 1 auto;
   min-width: 0;
-  max-width: 22rem;
   height: 360px;
   overflow: hidden;
   padding: 0;
@@ -2638,8 +1940,7 @@ body.theme-light .nav-external-portal {
     height: 418px;
   }
 }
-
-/* [BACKDROP 1] 좌·우 대기 선수들 뒤를 가로지르는 매트 다크 백드롭 레일 */
+/* [BACKDROP 1] 控え選手背面のマットダーク・バックドロップレール */
 .iv-spotlight-band {
   display: none;
 }
@@ -2658,18 +1959,13 @@ body.theme-light .nav-external-portal {
     pointer-events: none;
   }
 }
-
-/* [BACKDROP 2] 중앙 활성 선수 전용 택티컬 다크-플럼 스포트라이트 프레임 */
+/* [BACKDROP 2] 中央アクティブ選手用バックドロップフレーム */
 .iv-spotlight-center-prism {
   position: absolute;
   left: 50%;
-  bottom: 1.5rem;
   width: min(94%, 272px);
-  height: 224px;
   z-index: 2;
   transform: translateX(-50%);
-  background: linear-gradient(180deg, rgba(139, 42, 125, 0.34) 0%, rgba(17, 17, 22, 0.94) 100%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
   border-top: 2px solid #8B2A7D;
   border-radius: 0;
   pointer-events: none;
@@ -2690,15 +1986,13 @@ body.theme-light .nav-external-portal {
     width: 372px;
   }
 }
-
 .iv-slanted-track {
   position: relative;
   width: 100%;
   height: 100%;
   z-index: 3;
 }
-
-/* 개별 선수 스포트라이트 슬롯 (GPU transform 기반 중앙 대형 ↔ 좌우 소형 부드러운 이동) */
+/* 個別選手スロット（transform による滑らかなサイズ・位置遷移） */
 .iv-slanted-card {
   --iv-x: 0px;
   --iv-visual-scale: 0.48;
@@ -2721,8 +2015,7 @@ body.theme-light .nav-external-portal {
   opacity: 0;
   pointer-events: none;
   transform: translate3d(calc(-50% + var(--iv-x)), 0, 0);
-  transition:
-    transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
     opacity 0.36s ease;
 }
 .iv-slanted-card.is-instant,
@@ -2733,8 +2026,7 @@ body.theme-light .nav-external-portal {
 .iv-slanted-card:focus-visible .iv-slant-nameplate {
   box-shadow: 0 0 0 2px #FFFFFF, 0 8px 20px rgba(139, 42, 125, 0.6);
 }
-
-/* 중앙 활성 슬롯 (0): 모바일·태블릿·PC 공통 대형 히어로 */
+/* 中央アクティブスロット（slot 0） */
 .iv-slanted-card[data-slot="0"] {
   --iv-x: 0px;
   --iv-visual-scale: 0.86;
@@ -2762,8 +2054,7 @@ body.theme-light .nav-external-portal {
   opacity: 0;
   pointer-events: none;
 }
-
-/* 태블릿(768px~959px): 좌 1명 + 중앙 대형 1명 + 우 1명 = 3인 스포트라이트 */
+/* タブレット（768px〜959px）：3名表示 */
 @media (min-width: 768px) {
   .iv-slanted-card[data-slot="0"] {
     --iv-x: 0px;
@@ -2802,8 +2093,7 @@ body.theme-light .nav-external-portal {
     pointer-events: none;
   }
 }
-
-/* 데스크톱(960px+): 좌 2명 + 중앙 와이드 대형 1명 + 우 2명 = 5인 풀 스포트라이트 */
+/* デスクトップ（960px〜）：5名フル表示 */
 @media (min-width: 960px) {
   .iv-slanted-card[data-slot="0"] {
     width: 344px;
@@ -2862,10 +2152,7 @@ body.theme-light .nav-external-portal {
     --iv-x: 400px;
   }
 }
-
-/* [LAYER 2 — 앞쪽] 직사각형 클리핑 마스크:
-   중앙 활성 선수(data-slot="0")는 보라 직사각형 좌·우·하단 경계에 깔끔하게 맞추고 머리만 상단 위로 돌출,
-   좌·우 대기 선수들은 하단 밑변에 빈틈없이 밀착 */
+/* [LAYER 2] 選手カットアウトのクリッピングマスク（下部ライン揃え・上部ヘッド突き出し） */
 .iv-slant-cutout-mask {
   position: absolute;
   left: 50%;
@@ -2896,7 +2183,6 @@ body.theme-light .nav-external-portal {
 .iv-slanted-card[data-slot="0"] .iv-slant-cutout-mask {
   clip-path: inset(-120% 1px 0px 1px);
 }
-
 .iv-slant-unskew {
   position: absolute;
   inset: 0;
@@ -2904,7 +2190,6 @@ body.theme-light .nav-external-portal {
   align-items: flex-end;
   justify-content: center;
 }
-
 .iv-slant-visual {
   position: relative;
   flex: 0 0 auto;
@@ -2916,8 +2201,7 @@ body.theme-light .nav-external-portal {
   transform-origin: bottom center;
   transform: scale(var(--iv-visual-scale));
   filter: grayscale(100%) contrast(1.08) brightness(0.84) drop-shadow(0 10px 18px rgba(0, 0, 0, 0.55));
-  transition:
-    transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+  transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1),
     filter 0.38s ease;
 }
 .iv-slanted-card:not([data-slot="0"]):hover .iv-slant-visual {
@@ -2927,8 +2211,7 @@ body.theme-light .nav-external-portal {
 .iv-slanted-card[data-slot="0"] .iv-slant-visual {
   filter: grayscale(0%) contrast(1.04) brightness(1.05) drop-shadow(0 20px 34px rgba(10, 6, 16, 0.72));
 }
-
-/* 전신 누끼 사진을 상반신(머리~가슴/팔짱)만 정밀 크롭해 하단 밑변에 빈틈없이 밀착 컷팅 */
+/* 全身切り抜き画像の上半身クロップ調整 */
 .iv-slant-img {
   width: 100%;
   height: 100%;
@@ -2955,8 +2238,7 @@ body.theme-light .nav-external-portal {
   object-fit: contain;
   object-position: bottom center;
 }
-
-/* 카드 하단 미니 선수명 라벨 (플랫 택티컬 플레이트) */
+/* カード下部の選手ネームプレート */
 .iv-slant-nameplate {
   position: absolute;
   left: 50%;
@@ -2964,13 +2246,8 @@ body.theme-light .nav-external-portal {
   z-index: 4;
   transform: translateX(-50%);
   padding: 0.28rem 0.78rem;
-  background-color: #0D0D12;
-  border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 0;
   font-family: var(--font-sans);
-  font-size: 0.82rem;
-  font-weight: 700;
-  color: #94A3B8;
   white-space: nowrap;
   letter-spacing: 0.04em;
   transition: background-color 0.24s ease, border-color 0.24s ease, color 0.24s ease, padding 0.24s ease;
@@ -2981,21 +2258,11 @@ body.theme-light .nav-external-portal {
 }
 .iv-slanted-card[data-slot="0"] .iv-slant-nameplate {
   padding: 0.36rem 1.15rem;
-  background-color: #111116;
-  border-color: rgba(255, 255, 255, 0.2);
-  border-bottom: 2px solid #8B2A7D;
-  color: #FFFFFF;
-  font-size: 0.96rem;
 }
-
-/* 하단 다크 택티컬 에이전트 도시에 패널 (2컬럼 발로란트 에디토리얼 스타일) */
+/* 下部ロスターインタビュー詳細パネル（2カラム・エディトリアル構成） */
 .iv-speech-box {
   position: relative;
-  margin-top: 1rem;
-  background-color: #111116;
   color: #F1F5F9;
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  border-top: 2px solid #8B2A7D;
   border-radius: 0;
   overflow: hidden;
 }
@@ -3012,9 +2279,7 @@ body.theme-light .nav-external-portal {
     transform: translateY(0);
   }
 }
-
 .iv-speech-inner {
-  padding: 2rem 1.5rem 2.25rem;
   display: grid;
   grid-template-columns: 1fr;
   gap: 1.75rem;
@@ -3050,38 +2315,21 @@ body.theme-light .nav-external-portal {
 }
 .iv-showcase-badge {
   font-family: var(--font-mono);
-  font-size: 0.84rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
-  color: #D87AC8;
 }
 .iv-speech-tag {
   font-family: var(--font-mono);
-  font-size: 0.76rem;
   font-weight: 700;
   letter-spacing: 0.12em;
-  color: #64748B;
 }
 .iv-showcase-name {
-  font-family: var(--font-serif);
-  font-size: clamp(1.9rem, 3.2vw, 2.6rem);
-  font-weight: 800;
   line-height: 1.18;
-  color: #FFFFFF;
-  letter-spacing: 0.02em;
 }
 .iv-speech-rule {
-  width: 3rem;
-  height: 2px;
-  background-color: #8B2A7D;
   margin: 0.2rem 0 0.35rem;
 }
 .iv-speech-box .iv-showcase-catch {
-  font-family: var(--font-serif);
-  font-size: 1.08rem;
-  font-weight: 700;
   line-height: 1.75;
-  color: #E2E8F0;
   padding: 0;
   background: transparent;
   border: none;
@@ -3105,18 +2353,13 @@ body.theme-light .nav-external-portal {
 }
 .iv-speech-box .iv-showcase-q {
   font-family: var(--font-sans);
-  font-size: 0.96rem;
-  font-weight: 800;
   line-height: 1.55;
-  color: #D87AC8;
 }
 .iv-speech-box .iv-showcase-a {
   font-family: var(--font-sans);
   font-size: 0.98rem;
   line-height: 1.88;
-  color: #CBD5E1;
 }
-
 @media (prefers-reduced-motion: reduce) {
   .iv-slanted-track,
   .iv-slant-visual,
@@ -3126,25 +2369,13 @@ body.theme-light .nav-external-portal {
     animation: none;
   }
 }
-
-/* [SECTION 05] UNSORTED NOTES — 보더리스 오프화이트 페이퍼 에디토리얼 (02 MESSAGE 통일 톤) */
-.behind-panel-headline,
-.logo-version-title,
-.behind-sub-heading,
-.bear-char-title,
-.collab-author,
-.collab-log-item h4 {
-  color: #0F172A;
-  font-family: var(--font-serif);
-}
+/* [SECTION 05] UNSORTED NOTES — ボーダーレス・ライトエディトリアル */
 .unsorted-note-block p,
 .behind-two-col-text,
 .collab-essay-col p,
 .bear-char-desc,
 .logo-version-desc,
 .behind-panel-lead {
-  color: #334155;
-  font-family: var(--font-sans);
   font-size: 0.98rem;
   line-height: 1.88;
 }
@@ -3153,12 +2384,6 @@ body.theme-light .nav-external-portal {
 .collab-role,
 .collab-log-num {
   color: #8B2A7D;
-}
-.logo-visual-box {
-  background-color: #FFFFFF;
-  border: 1px solid rgba(15, 23, 42, 0.1);
-  border-radius: 0;
-  padding: 1.75rem 1.25rem;
 }
 .new-logo-mock {
   display: flex;
@@ -3178,12 +2403,14 @@ body.theme-light .nav-external-portal {
   color: #64748B;
 }
 .trans-axis-line {
+  border-left: 1.5px dotted #94A3B8;
   width: 1px;
   height: 2.25rem;
   border: none;
   background-color: rgba(15, 23, 42, 0.18);
 }
 .trans-badge-box {
+  text-align: center;
   background-color: transparent;
   border: none;
   border-top: 1px solid rgba(15, 23, 42, 0.16);
@@ -3204,7 +2431,6 @@ body.theme-light .nav-external-portal {
   color: #8B2A7D;
 }
 .bear-profile-card {
-  background-color: #FFFFFF;
   border: 1px solid rgba(15, 23, 42, 0.1);
   border-radius: 0;
   padding: 1.35rem;
@@ -3218,55 +2444,39 @@ body.theme-light .nav-external-portal {
   width: 5.5rem;
   height: 5.5rem;
   border-radius: 0;
-  background-color: #0F1117;
   border: none;
-  border-bottom: 2px solid #8B2A7D;
-  color: rgba(255, 255, 255, 0.72);
   letter-spacing: 0.12em;
 }
 .collab-author-box {
   background-color: transparent;
   border: none;
-  border-left: 2px solid #8B2A7D;
   padding: 0.15rem 0 0.15rem 1rem;
   margin-bottom: 1.4rem;
 }
 .collab-log-item {
-  background-color: #FFFFFF;
   border: 1px solid rgba(15, 23, 42, 0.1);
-  border-left: 2px solid #8B2A7D;
   border-radius: 0;
   padding: 1.4rem 1.5rem;
+  background-color: #FAFAFA;
+  border-color: rgba(0, 0, 0, 0.1);
+  border-left: 3px solid #9A1F8B;
 }
-.behind-bottom-editorial {
-  border-top-color: rgba(15, 23, 42, 0.12);
-}
-
-/* [SECTION 06] ARCHIVES 모달 보강 */
-.full-modal-window {
-  background-color: #0E0E14;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 0;
-}
-.year-filter-btn {
-  border-radius: 0;
-}
+/* [SECTION 06] ARCHIVES モーダル調整 */
 .year-filter-btn.is-active {
-  background-color: #8B2A7D;
   border-color: #8B2A7D;
-  color: #FFFFFF;
 }
 .archive-vault-item {
+  cursor: pointer;
+  transition: border-color 0.2s ease, transform 0.2s ease;
   border-radius: 0;
 }
-
-/* [SECTION 07] PARTNERS // 딥 블랙(#09090D) 공식 파트너 로고 쇼케이스 (타 다크 섹션과 통일된 톤 + 로고 대비 극대화) */
+/* [SECTION 07] PARTNERS // ブラック背景・公式パートナーロゴショーケース */
 #sec-partners.partners-showcase-section {
-  background-color: #09090D;
   color: #F8FAFC;
   padding: 5.5rem 0 5.5rem;
   border-top: none;
   border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background-color: #000000;
 }
 @media (min-width: 1025px) and (max-width: 1580px) {
   #sec-partners.partners-showcase-section {
@@ -3275,18 +2485,6 @@ body.theme-light .nav-external-portal {
 }
 #sec-partners .editorial-bg-watermark {
   color: rgba(255, 255, 255, 0.03);
-}
-#sec-partners .editorial-sector-tag {
-  color: rgba(255, 255, 255, 0.42);
-}
-#sec-partners .section-index-badge {
-  color: #D87AC8;
-}
-#sec-partners .index-badge-line {
-  background-color: #8B2A7D;
-}
-#sec-partners .editorial-section-title {
-  color: #FFFFFF;
 }
 #sec-partners .partners-lead-desc {
   color: #CBD5E1;
@@ -3305,7 +2503,7 @@ body.theme-light .nav-external-portal {
   max-height: none;
   object-fit: contain;
 }
-/* 개별 로고 종횡비에 맞춘 광학 면적 균형 사이징 */
+/* 各ロゴのアスペクト比に合わせた視覚バランス調整 */
 #sec-partners .partner-logo--gigacrysta {
   height: 2.85rem;
 }
@@ -3356,86 +2554,43 @@ body.theme-light .nav-external-portal {
     height: 5.2rem;
   }
 }
-/* 컬러+다크텍스트 전용 파트너(KEIGO GROUP / COMPASS WALK) 화이트 마운트 플레이트 */
+/* 暗色文字ロゴ用ホワイトマウントプレート（KEIGO GROUP / COMPASS WALK） */
 #sec-partners .partner-logo-light-plate {
   background-color: #FFFFFF;
   padding: 0.85rem 1.75rem;
   border-radius: 6px;
   box-shadow: 0 10px 28px rgba(0, 0, 0, 0.36);
 }
-
-/* [SECTION 08] SUPPORTERS // 다크 3단 마키 헤더 텍스트 대비 보장 */
+/* [SECTION 08] SUPPORTERS // ダーク3段マーキー・ヘッダーコントラスト調整 */
 #sec-crowdfunding .editorial-bg-watermark {
   color: rgba(255, 255, 255, 0.03);
 }
-#sec-crowdfunding .section-index-badge {
-  color: #D87AC8;
-}
-#sec-crowdfunding .index-badge-line {
-  background-color: #8B2A7D;
-}
-#sec-crowdfunding .editorial-section-title {
-  color: #FFFFFF;
-  font-family: 'Noto Sans JP', sans-serif;
-  font-weight: 900;
-}
 #sec-crowdfunding .section-sub-notice {
-  color: #D9D9E3;
   font-family: 'Noto Sans JP', sans-serif;
-  font-size: 1.04rem;
 }
-
-/* [SECTION 09] GOODS // 이전 풀블리드 사선 2분할 룩북 복원 (08 다크 ↔ 심플 푸터 자연 연결) */
-.goods-slanted-section {
-  background-color: #0E0E14;
-  padding: 1.5rem 0 0;
-  border-top: none;
-  border-bottom: none;
-}
-.goods-slanted-section::after {
-  background-color: #09090D;
-}
-.goods-dark-veil {
-  background: radial-gradient(
-    circle at 50% 50%,
-    rgba(11, 11, 15, 0.36) 0%,
-    rgba(139, 42, 125, 0.22) 55%,
-    rgba(11, 11, 15, 0.72) 100%
-  );
-}
-.goods-kicker-line {
-  background-color: #A83897;
-}
-.slant-tick {
-  background-color: #A83897;
-}
+/* [SECTION 09] GOODS // フルブリード斜線2分割ルックブック */
 .slant-tick.right {
   background-color: #FFFFFF;
 }
-
 /* ========================================================================= */
 /* REVIEW FEEDBACK (#3–#13): HISTORY OVERVIEW, UNIFIED INTERVIEW,            */
 /* UNSORTED NOTES VERTICAL STACK, PARTNER LOGO SLOTS, SUPPORTERS MARQUEE,    */
 /* COMPACT GOODS BANNER & SIMPLE FOOTER                                      */
 /* ========================================================================= */
-
 /* ========================================================================= */
 /* [SECTION 03] HISTORY — STICKY SCROLL-DRIVEN WIDE VISUAL + LEFT YEAR DIAL  */
 /* ========================================================================= */
-
-/* 외곽 스크롤 트랙 래퍼: 모바일(< 960px)은 일반 높이(클릭 전환), PC(>= 960px)는 경쾌한 1노치=1칸 스티키 트랙 */
+/* スクロールトラックラッパー（モバイル：通常高さ ／ PC >= 960px：スティッキートラック） */
 .history-wide-section {
   position: relative;
   width: 100%;
   height: auto;
-  background-color: #0B0B0F;
   color: #FFFFFF;
   overflow: visible;
   border-bottom: none;
+  background-color: #000000;
 }
-
-/* 모바일(< 960px): 연도 탭 → 풀폭 대표 이미지 → 하단 텍스트 세로 분리(텍스트가 인물 사진 가림 원천 차단)
-   PC(>= 960px): 100vh 풀블리드 스티키 뷰포트 */
+/* モバイル（< 960px）：年度タブ・写真・本文を縦分離 ／ PC（>= 960px）：100vh フルブリード・スティッキー */
 .history-sticky-viewport {
   position: relative;
   top: auto;
@@ -3448,8 +2603,7 @@ body.theme-light .nav-external-portal {
   justify-content: flex-start;
   background-color: #0B0B0F;
 }
-
-/* 모바일(< 960px): 전용 풀폭 이미지 슬롯 (하단 텍스트와 영역 분리) */
+/* モバイル（< 960px）：独立フル幅画像スロット */
 .history-wide-bg-layer {
   order: 2;
   position: relative;
@@ -3462,7 +2616,7 @@ body.theme-light .nav-external-portal {
   background-color: #0B0B0F;
   contain: layout paint;
 }
-/* 6개 연도 이미지를 미리 GPU 레이어로 디코딩해 두고, 연도 전환 시 src 교체·리플로우 없이 컴포지터 스레드에서만 슬라이드 전환 */
+/* 全6年度ビジュアルを GPU レイヤーに事前配置し、リフローなしでスライド遷移 */
 .history-wide-bg-layer img,
 .history-wide-slide {
   position: absolute;
@@ -3477,8 +2631,7 @@ body.theme-light .nav-external-portal {
   transform: translate3d(0, 32px, 0);
   will-change: transform, opacity;
   pointer-events: none;
-  transition:
-    opacity 0.46s cubic-bezier(0.22, 1, 0.36, 1),
+  transition: opacity 0.46s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .history-wide-slide.is-above {
@@ -3499,9 +2652,7 @@ body.theme-light .nav-external-portal {
 .history-wide-bg-layer.is-no-anim .history-wide-slide {
   transition: none;
 }
-/* 세로 포스터형 이미지(2025 2-1 스코어 + 5인 라인업):
-   모바일은 원본 비율 그대로 풀폭(양옆 여백 0 · 텍스트 겹침 0),
-   PC는 좌우 여백 없이 100% 풀블리드 cover + 선수 5인 얼굴 중심(center 78%) 프레이밍 */
+/* 縦長ポスター画像（2025）のレスポンシブ・フレーミング調整 */
 .history-wide-bg-layer.is-contain-fit {
   aspect-ratio: 1035 / 1190;
   max-height: 520px;
@@ -3512,10 +2663,9 @@ body.theme-light .nav-external-portal {
   object-position: center center;
   padding: 0;
 }
-
 @media (min-width: 960px) {
   .history-wide-section {
-    height: calc(100vh + 1500px);
+    height: calc(100vh + 2500px);
   }
   .history-sticky-viewport {
     position: sticky;
@@ -3555,28 +2705,24 @@ body.theme-light .nav-external-portal {
   gap: 0.35rem;
   padding: 2rem;
   text-align: center;
-  background:
-    radial-gradient(circle at 64% 40%, rgba(139, 42, 125, 0.28) 0%, rgba(18, 15, 24, 0.85) 52%, #0B0B0F 100%);
+  background: radial-gradient(circle at 64% 40%, rgba(139, 42, 125, 0.28) 0%, rgba(18, 15, 24, 0.85) 52%, #0B0B0F 100%);
   transition: filter 0.38s ease;
 }
 .history-wide-fallback.is-shown {
   display: flex;
 }
-
-/* 사진 파일이 없는 연도(2022) 전용 에디토리얼 타이포그래피·팀 심볼 풀블리드 비주얼 슬라이드 */
+/* 写真未設定年度（2022）専用 タイポグラフィ＆シンボルビジュアルスライド */
 .history-wide-typo-slide {
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 1.5rem 1.75rem;
   background-color: #09080E;
-  background-image:
-    radial-gradient(ellipse 68% 62% at 62% 38%, rgba(139, 42, 125, 0.38) 0%, rgba(97, 28, 87, 0.14) 45%, rgba(9, 8, 14, 0) 78%),
+  background-image: radial-gradient(ellipse 68% 62% at 62% 38%, rgba(139, 42, 125, 0.38) 0%, rgba(97, 28, 87, 0.14) 45%, rgba(9, 8, 14, 0) 78%),
     linear-gradient(132deg, #09080E 0%, #160B18 48%, #0B0A10 100%);
   overflow: hidden;
   user-select: none;
 }
-
 .history-typo-stage {
   position: relative;
   z-index: 2;
@@ -3587,7 +2733,6 @@ body.theme-light .nav-external-portal {
   gap: 0.9rem;
   max-width: min(90%, 54rem);
 }
-
 .history-typo-symbol {
   width: clamp(96px, 12vw, 140px);
   height: auto;
@@ -3595,7 +2740,6 @@ body.theme-light .nav-external-portal {
   opacity: 0.96;
   filter: none;
 }
-
 .history-typo-kicker {
   display: inline-flex;
   align-items: center;
@@ -3607,7 +2751,6 @@ body.theme-light .nav-external-portal {
   color: #A1A1AA;
   text-transform: uppercase;
 }
-
 .history-typo-kicker::before,
 .history-typo-kicker::after {
   content: '';
@@ -3615,7 +2758,6 @@ body.theme-light .nav-external-portal {
   height: 1px;
   background: rgba(255, 255, 255, 0.28);
 }
-
 .history-typo-headline {
   display: flex;
   flex-direction: column;
@@ -3627,14 +2769,12 @@ body.theme-light .nav-external-portal {
   text-transform: uppercase;
   line-height: 0.92;
 }
-
 .history-typo-prefix {
   font-size: clamp(1rem, 2.2vw, 1.65rem);
   letter-spacing: 0.42em;
   color: rgba(255, 255, 255, 0.72);
   padding-left: 0.42em;
 }
-
 .history-typo-main {
   font-size: clamp(3.4rem, 9.5vw, 7.8rem);
   letter-spacing: 0.08em;
@@ -3642,21 +2782,18 @@ body.theme-light .nav-external-portal {
   color: #FFFFFF;
   text-shadow: none;
 }
-
 .history-typo-rule {
   width: 4.5rem;
   height: 3px;
   background: #9A1F8B;
   margin-top: 0.25rem;
 }
-
 .history-typo-sub {
   font-family: var(--font-mono);
   font-size: clamp(0.68rem, 0.95vw, 0.8rem);
   letter-spacing: 0.22em;
   color: #71717A;
 }
-
 @media (min-width: 960px) {
   .history-wide-typo-slide {
     padding: 5.5rem 5rem 14.5rem 8rem;
@@ -3686,33 +2823,28 @@ body.theme-light .nav-external-portal {
   letter-spacing: 0.18em;
   color: rgba(255, 255, 255, 0.38);
 }
-
-/* 상·좌·하 시네마틱 다크 스크림 (밝은 사진 위에서도 헤더·레일·카피 가독성 보장) */
+/* 上・左・下のシネマティック・ダークスクリム（明背景写真での可読性確保） */
 .history-wide-scrim {
   position: absolute;
   inset: 0;
   z-index: 2;
   pointer-events: none;
-  background:
-    linear-gradient(180deg, rgba(11, 11, 15, 0.72) 0%, rgba(11, 11, 15, 0.18) 20%, transparent 34%),
+  background: linear-gradient(180deg, rgba(11, 11, 15, 0.72) 0%, rgba(11, 11, 15, 0.18) 20%, transparent 34%),
     linear-gradient(0deg, #0B0B0F 0%, rgba(11, 11, 15, 0.35) 18%, transparent 40%);
 }
 @media (min-width: 960px) {
   .history-wide-scrim {
-    background:
-      linear-gradient(180deg, rgba(11, 11, 15, 0.76) 0%, rgba(11, 11, 15, 0.24) 18%, transparent 32%),
+    background: linear-gradient(180deg, rgba(11, 11, 15, 0.76) 0%, rgba(11, 11, 15, 0.24) 18%, transparent 32%),
       linear-gradient(90deg, rgba(11, 11, 15, 0.74) 0%, rgba(11, 11, 15, 0.26) 16%, transparent 28%),
       linear-gradient(0deg, #0B0B0F 0%, rgba(11, 11, 15, 0.88) 14%, rgba(11, 11, 15, 0.36) 28%, transparent 46%);
   }
   .history-sticky-viewport.is-light-hero .history-wide-scrim {
-    background:
-      linear-gradient(180deg, rgba(11, 11, 15, 0.82) 0%, rgba(11, 11, 15, 0.34) 18%, transparent 32%),
+    background: linear-gradient(180deg, rgba(11, 11, 15, 0.82) 0%, rgba(11, 11, 15, 0.34) 18%, transparent 32%),
       linear-gradient(90deg, rgba(11, 11, 15, 0.8) 0%, rgba(11, 11, 15, 0.36) 17%, transparent 30%),
       linear-gradient(0deg, #0B0B0F 0%, rgba(11, 11, 15, 0.92) 16%, rgba(11, 11, 15, 0.5) 32%, transparent 48%);
   }
 }
-
-/* 03 HISTORY 하단 좌측 텍스트 + 우측 상세보기 CTA 버튼 바 */
+/* 03 HISTORY 下部コンテンツバー（左：見出し・要約 ／ 右：詳細 CTA） */
 .history-bottom-bar {
   width: 100%;
   padding-top: 1.15rem;
@@ -3730,8 +2862,7 @@ body.theme-light .nav-external-portal {
     gap: 2rem;
   }
 }
-
-/* 샤프 택티컬 상세보기 CTA 버튼 */
+/* 詳細年表モーダルを開く CTA ボタン */
 .history-detail-cta {
   pointer-events: auto;
   flex-shrink: 0;
@@ -3741,17 +2872,11 @@ body.theme-light .nav-external-portal {
   gap: 0.65rem;
   min-height: 48px;
   padding: 0.78rem 1.35rem;
-  background-color: rgba(11, 11, 15, 0.82);
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  border-left: 3px solid #8B2A7D;
   border-radius: 0;
-  color: #FFFFFF;
   font-family: var(--font-sans);
   font-size: 0.88rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
   line-height: 1.2;
   white-space: nowrap;
   cursor: pointer;
@@ -3781,14 +2906,12 @@ body.theme-light .nav-external-portal {
   font-family: var(--font-mono);
   font-size: 1.1rem;
   line-height: 1;
-  color: #D87AC8;
   transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), color 0.22s ease;
 }
 .history-detail-cta:focus-visible {
   outline: 2px solid #D87AC8;
   outline-offset: 3px;
 }
-
 @media (hover: hover) and (pointer: fine) and (min-width: 1024px) {
   .history-detail-cta:hover {
     background-color: #8B2A7D;
@@ -3799,8 +2922,7 @@ body.theme-light .nav-external-portal {
     transform: translateX(4px);
   }
 }
-
-/* 좌측 미니멀 수직 연도 인덱스 레일 (모바일: 상단 가로 탭 / PC >= 960px: 직선 버티컬 인덱스) */
+/* 左サイド垂直年度インデックス（モバイル：上部横タブ ／ PC >= 960px：縦レール） */
 .history-arc-rail-aside {
   order: 1;
   position: relative;
@@ -3846,15 +2968,10 @@ body.theme-light .nav-external-portal {
 }
 .history-arc-idx {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   color: #94A3B8;
 }
-.history-arc-item.is-active .history-arc-idx {
-  color: #D87AC8;
-}
-
 @media (min-width: 960px) {
   .history-arc-rail-aside {
     position: absolute;
@@ -3905,8 +3022,7 @@ body.theme-light .nav-external-portal {
     color: #D87AC8;
   }
 }
-
-/* 전경 에디토리얼 콘텐츠 (모바일: 사진 아래 독립 배치 / PC >= 960px: 하단 콤팩트 오버레이) */
+/* 前景エディトリアルコンテンツ（モバイル：写真下に配置 ／ PC >= 960px：下部オーバーレイ） */
 .history-wide-foreground {
   order: 3;
   position: relative;
@@ -3935,17 +3051,11 @@ body.theme-light .nav-external-portal {
     padding: 6.1rem 3.5rem 2.15rem 14.5rem;
   }
 }
-
 .history-wide-top-kicker {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
   font-family: var(--font-mono);
-  font-size: 0.86rem;
-  font-weight: 700;
-  letter-spacing: 0.14em;
-  color: #D87AC8;
-  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.75);
 }
 .scope-kicker-num {
   color: #FFFFFF;
@@ -3953,9 +3063,8 @@ body.theme-light .nav-external-portal {
 .scope-kicker-line {
   width: 2rem;
   height: 1.5px;
-  background-color: #8B2A7D;
+  background-color: #9A1F8B;
 }
-
 .history-wide-copy {
   width: 100%;
   max-width: 52rem;
@@ -3964,13 +3073,11 @@ body.theme-light .nav-external-portal {
   gap: 0.48rem;
   pointer-events: none;
 }
-
-/* [GLOBAL SCROLL REVEAL] 각 섹션 진입 시 메시지·헤더·카드가 위로 살짝 슬라이드하며 등장 */
+/* [GLOBAL SCROLL REVEAL] 各セクション表示時のフェード＆スライドアップ演出 */
 .sr-reveal {
   opacity: 0;
   transform: translateY(22px);
-  transition:
-    opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
+  transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1),
     transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
   will-change: opacity, transform;
 }
@@ -3980,9 +3087,9 @@ body.theme-light .nav-external-portal {
 }
 @media (prefers-reduced-motion: reduce) {
   .sr-reveal {
-  opacity: 1;
-  transform: none;
-  transition: none;
+    opacity: 1;
+    transform: none;
+    transition: none;
   }
 }
 .history-wide-meta {
@@ -3996,33 +3103,24 @@ body.theme-light .nav-external-portal {
   display: inline-block;
   padding: 0 0 0 0.75rem;
   background-color: transparent;
-  border-left: 2px solid #8B2A7D;
-  color: #D87AC8;
-  font-size: 0.8rem;
   font-weight: 700;
-  letter-spacing: 0.16em;
   border-radius: 0;
 }
 .history-wide-period {
-  font-size: 0.8rem;
   font-weight: 700;
   letter-spacing: 0.1em;
   color: #E2E2F0;
 }
 .history-wide-events-count {
-  font-size: 0.76rem;
   letter-spacing: 0.14em;
-  color: #D87AC8;
 }
 .history-year-counter {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   color: rgba(255, 255, 255, 0.65);
 }
-
-/* 헤드라인 텍스트 영역 (하단 1줄 중심 컴팩트 배치로 인물 사진 노출 극대화) */
+/* 見出しテキストエリア（写真の視認性を高めるコンパクト配置） */
 .history-headline-row {
   display: flex;
   flex-direction: column;
@@ -4030,30 +3128,18 @@ body.theme-light .nav-external-portal {
   justify-content: flex-start;
   gap: 0.5rem;
 }
-
 .history-wide-title {
   flex: 0 1 auto;
   min-width: 0;
   max-width: 56rem;
-  font-family: var(--font-sans);
-  font-size: clamp(1.3rem, 2.2vw, 1.85rem);
-  font-weight: 900;
-  line-height: 1.28;
-  color: #FFFFFF;
-  letter-spacing: 0.01em;
-  word-break: auto-phrase;
-  text-wrap: balance;
   text-shadow: 0 3px 16px rgba(0, 0, 0, 0.82);
 }
-
-/* 하단 컴팩트 요약문 */
+/* 下部要約コピー */
 .history-wide-summary {
   padding-top: 0.5rem;
   border-top: 1px solid rgba(255, 255, 255, 0.16);
   font-family: var(--font-sans);
-  font-size: 0.9rem;
   line-height: 1.58;
-  color: #E4E4EE;
   max-width: 46rem;
   text-shadow: 0 2px 10px rgba(0, 0, 0, 0.78);
   display: -webkit-box;
@@ -4061,8 +3147,7 @@ body.theme-light .nav-external-portal {
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
-
-/* 태블릿·모바일(<= 1023px 또는 터치 기기) 호버 효과 전면 비활성화 (스티키 호버 방지) */
+/* タブレット・モバイル（タッチデバイス）でのスティッキーホバー防止 */
 @media (hover: none), (pointer: coarse), (max-width: 1023px) {
   .history-detail-cta:hover {
     background-color: rgba(11, 11, 15, 0.82);
@@ -4106,11 +3191,9 @@ body.theme-light .nav-external-portal {
     padding-right: 0;
   }
 }
-
 /* ========================================================================= */
-/* [STAGE 2] 수직 에디토리얼 포스터 연혁 모달 (순백 #FFFFFF + 중앙 #8B2A7D 굵은 스파인) */
+/* [STAGE 2] 詳細年表モーダル 基本構造（テーマカラーは下部統合セクションで定義） */
 /* ========================================================================= */
-
 .zz-modal-overlay {
   position: fixed;
   inset: 0;
@@ -4131,41 +3214,27 @@ body.theme-light .nav-external-portal {
 .zz-modal-backdrop {
   position: absolute;
   inset: 0;
-  background-color: rgba(8, 8, 12, 0.88);
-  backdrop-filter: blur(8px);
+  background-color: #000000;
+  backdrop-filter: none;
 }
 .zz-modal-shell {
   position: relative;
   z-index: 2;
-  width: 100%;
-  max-width: 1080px;
-  height: 100%;
-  background-color: #FFFFFF;
-  color: #111115;
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
   transform: translateY(16px);
   transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
 }
 .zz-modal-overlay.is-open .zz-modal-shell {
   transform: translateY(0);
 }
-
-/* 모달 상단 화이트 에디토리얼 헤더 (CSS Grid + 고정 높이 기준 — 2021~2026 전환 시 헤더 높이 0px 변동) */
+/* モーダル上部ヘッダー基本構造 */
 .zz-modal-header {
   flex-shrink: 0;
-  display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
-  grid-template-areas:
-    "title close"
+  grid-template-areas: "title close"
     "tabs tabs";
-  align-items: start;
-  gap: 0.75rem 1rem;
-  padding: 1rem 1.2rem;
-  background-color: #FFFFFF;
-  border-bottom: 1px solid #E2E8F0;
   z-index: 10;
 }
 @media (min-width: 960px) {
@@ -4177,122 +3246,48 @@ body.theme-light .nav-external-portal {
     min-height: 112px;
     padding: 1rem 2rem;
   }
-}
-.zz-head-title-group {
-  grid-area: title;
-  min-width: 0;
-  min-height: 6.4rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 0.2rem;
-}
-@media (min-width: 960px) {
   .zz-head-title-group {
     min-height: 4.8rem;
   }
-}
-.zz-head-kicker {
-  font-family: var(--font-mono);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.16em;
-  color: #8B2A7D;
-}
-.zz-head-title {
-  font-family: var(--font-sport);
-  font-size: clamp(1.18rem, 3.4vw, 1.44rem);
-  letter-spacing: 0.03em;
-  color: #111115;
-  line-height: 1.2;
-}
-@media (min-width: 960px) {
   .zz-head-title {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
-}
-.zz-head-sub {
-  font-family: var(--font-sans);
-  font-size: 0.84rem;
-  font-weight: 600;
-  line-height: 1.4;
-  color: #475569;
-}
-@media (min-width: 960px) {
   .zz-head-sub {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
   }
-}
-
-.zz-year-tabs {
-  grid-area: tabs;
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.35rem;
-}
-@media (min-width: 960px) {
   .zz-year-tabs {
     flex-wrap: nowrap;
   }
 }
 .zz-year-tab {
-  min-height: 36px;
-  padding: 0.3rem 0.68rem;
-  background-color: #F1F5F9;
-  border: 1px solid #CBD5E1;
-  border-radius: 2px;
-  color: #334155;
-  font-family: var(--font-mono);
-  font-size: 0.82rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
   cursor: pointer;
   white-space: nowrap;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 .zz-year-tab:hover {
   border-color: #8B2A7D;
-  color: #8B2A7D;
 }
 .zz-year-tab.is-active {
-  background-color: #8B2A7D;
   border-color: #8B2A7D;
-  color: #FFFFFF;
 }
-
 .zz-close-btn {
   grid-area: close;
   justify-self: end;
-  width: 40px;
-  height: 40px;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background-color: #FFFFFF;
-  border: 1.5px solid #111115;
-  border-radius: 2px;
-  color: #111115;
-  font-size: 1.55rem;
   line-height: 1;
   cursor: pointer;
-  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
-}
-.zz-close-btn:hover {
-  background-color: #8B2A7D;
-  border-color: #8B2A7D;
-  color: #FFFFFF;
 }
 .zz-close-btn:focus-visible {
   outline: 2px solid #8B2A7D;
   outline-offset: 2px;
 }
-
-/* 중앙 수직 포스터 타임라인 스테이지 */
+/* 縦スクロール・タイムラインステージ */
 .zz-timeline-stage {
   position: relative;
   flex: 1 1 auto;
@@ -4300,41 +3295,32 @@ body.theme-light .nav-external-portal {
   display: flex;
   align-items: stretch;
   overflow: hidden;
-  background-color: #FFFFFF;
 }
 .zz-scroll-viewport {
   width: 100%;
   height: 100%;
   overflow-y: auto;
   overflow-x: hidden;
-  background-color: #FFFFFF;
   padding: 0;
   scrollbar-width: none;
   -ms-overflow-style: none;
 }
-
-/* 중앙 굵은 #8B2A7D 수직 스파인 띠가 처음부터 끝까지 관통하는 트랙 */
+/* 中央スパインが貫通するタイムライントラック */
 .zz-scroll-track {
   position: relative;
   width: 100%;
   min-height: 100%;
-  padding: 2.75rem 0 5rem;
   display: flex;
   flex-direction: column;
-  gap: 4.25rem;
 }
 .zz-scroll-track::before {
   content: '';
   position: absolute;
   top: 0;
   bottom: 0;
-  left: 0;
-  width: 64px;
-  background-color: #8B2A7D;
   z-index: 1;
 }
-
-/* 모바일(<720px): 좌측 64px #8B2A7D 스파인 + 우측 여유 있는 사진/텍스트 스택 */
+/* モバイル（< 720px）：左スパイン＋右写真・テキスト縦積み */
 .zz-item {
   position: relative;
   z-index: 2;
@@ -4351,47 +3337,32 @@ body.theme-light .nav-external-portal {
   z-index: 4;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
   justify-content: flex-start;
-  padding-top: 0.25rem;
-  padding-left: 6px;
 }
 .zz-stacked-num {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
-  font-family: var(--font-sport);
-  font-weight: 900;
-  font-size: 2.45rem;
-  line-height: 0.86;
-  letter-spacing: 0.01em;
-  color: #FFFFFF;
   user-select: none;
 }
 .zz-stacked-num span {
   display: block;
 }
-
 .zz-photo-col {
   grid-column: 2;
   grid-row: 1;
   position: relative;
   z-index: 3;
-  padding: 0 1.25rem 0 0;
-  margin-left: -10px;
 }
 .zz-text-col {
   grid-column: 2;
   grid-row: 2;
   position: relative;
   z-index: 3;
-  padding: 0.25rem 1.35rem 0 1.15rem;
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
 }
-
-/* 희미한 초대형 에디토리얼 워터마크 타이포 (레퍼런스의 배경 한자/영문 그래픽 감성) */
+/* 背景用ウォーターマークタイポグラフィ */
 .zz-row-watermark {
   position: absolute;
   right: 0.75rem;
@@ -4402,20 +3373,16 @@ body.theme-light .nav-external-portal {
   font-weight: 900;
   line-height: 0.86;
   letter-spacing: 0.04em;
-  color: rgba(17, 17, 21, 0.045);
   white-space: nowrap;
   pointer-events: none;
   user-select: none;
 }
-
-/* 에디토리얼 사진 카드 */
+/* タイムライン写真カード */
 .zz-photo-card {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 10;
   overflow: hidden;
-  background-color: #0F172A;
-  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.14);
 }
 .zz-photo-card img {
   width: 100%;
@@ -4423,22 +3390,17 @@ body.theme-light .nav-external-portal {
   object-fit: cover;
   display: block;
 }
-.zz-photo-card.is-contain-photo {
-  background-color: #F8FAFC;
-}
 .zz-photo-card.is-contain-photo img {
   object-fit: contain;
 }
-
-/* 다중 사진(2장) 세로 스택 갤러리 */
+/* 複数写真（2枚）縦積みギャラリー */
 .zz-photo-multi {
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
   width: 100%;
 }
-
-/* 가로(16:9) + 세로(9:16) 포스터 겹침 콜라주 (양옆 검은 여백 0 · 글자 잘림 0) */
+/* 横長（16:9）＋縦長（9:16）ポスター重ねコラージュ */
 .zz-photo-collage {
   position: relative;
   display: flex;
@@ -4458,11 +3420,8 @@ body.theme-light .nav-external-portal {
   aspect-ratio: 3 / 4;
   align-self: flex-end;
   margin-top: -28%;
-  border: 4px solid #FFFFFF;
-  box-shadow: 0 18px 38px rgba(15, 23, 42, 0.24);
 }
-
-/* 이미지 없는 신문·잡지 게재 전용 미니 프레스 카드 (깨진 이미지 없이 에디토리얼 톤 유지) */
+/* 写真なし記事掲載トピック専用 プレスカード */
 .zz-press-plaque {
   display: flex;
   flex-direction: column;
@@ -4472,29 +3431,25 @@ body.theme-light .nav-external-portal {
   width: 100%;
   min-height: 8.5rem;
   padding: 1.4rem 1.6rem;
-  background-color: #F8FAFC;
-  border: 1px solid #E2E8F0;
-  border-left: 4px solid #8B2A7D;
-  box-shadow: 0 8px 22px rgba(15, 23, 42, 0.06);
+  background-color: #0A0A0D;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-left: 3px solid #9A1F8B;
+  box-shadow: none;
 }
 .zz-item.is-even .zz-press-plaque {
-  border-left: 1px solid #E2E8F0;
-  border-right: 4px solid #8B2A7D;
   align-items: flex-end;
   text-align: right;
+  border-left: 1px solid rgba(255, 255, 255, 0.12);
+  border-right: 3px solid #9A1F8B;
 }
 .zz-press-meta {
   font-family: var(--font-mono);
   font-size: 0.82rem;
   font-weight: 700;
   letter-spacing: 0.1em;
-  color: #64748B;
 }
 .zz-press-outlet {
-  font-family: var(--font-serif);
   font-size: 1.55rem;
-  font-weight: 800;
-  color: #111115;
   letter-spacing: 0.04em;
   line-height: 1.25;
 }
@@ -4502,14 +3457,11 @@ body.theme-light .nav-external-portal {
   display: inline-block;
   margin-top: 0.15rem;
   padding: 0.2rem 0.6rem;
-  background-color: rgba(139, 42, 125, 0.1);
-  color: #8B2A7D;
   font-family: var(--font-sans);
   font-size: 0.84rem;
   font-weight: 700;
   border-radius: 2px;
 }
-
 .zz-item.is-press-only .zz-photo-col {
   margin-left: 0;
   margin-right: 0;
@@ -4525,18 +3477,13 @@ body.theme-light .nav-external-portal {
     padding: 0.35rem 2.5rem 0 2rem;
   }
 }
-
-/* YouTube 등 외부 링크 버튼 */
+/* YouTube 等の外部リンクボタン */
 .zz-ext-link {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
   margin-top: 0.65rem;
   padding: 0.55rem 1.05rem;
-  background-color: #FFFFFF;
-  border: 1.5px solid #8B2A7D;
-  border-radius: 2px;
-  color: #8B2A7D;
   font-family: var(--font-sans);
   font-size: 0.92rem;
   font-weight: 800;
@@ -4545,8 +3492,6 @@ body.theme-light .nav-external-portal {
   transition: background-color 0.22s ease, color 0.22s ease, transform 0.22s ease;
 }
 .zz-ext-link:hover {
-  background-color: #8B2A7D;
-  color: #FFFFFF;
   transform: translateY(-1px);
 }
 .zz-ext-link:focus-visible {
@@ -4563,17 +3508,16 @@ body.theme-light .nav-external-portal {
   gap: 0.35rem;
   padding: 1.25rem;
   text-align: center;
-  background:
-    repeating-linear-gradient(
+  font-family: var(--font-mono);
+  background: repeating-linear-gradient(
       -45deg,
-      rgba(15, 23, 42, 0.03) 0px,
-      rgba(15, 23, 42, 0.03) 1px,
+      rgba(255, 255, 255, 0.03) 0px,
+      rgba(255, 255, 255, 0.03) 1px,
       transparent 1px,
       transparent 12px
     ),
-    linear-gradient(145deg, #EEF2F6 0%, #DCE2EA 100%);
-  border: 1px solid #CBD5E1;
-  font-family: var(--font-mono);
+    #0A0A0D;
+  border: 1px solid rgba(255, 255, 255, 0.12);
 }
 .zz-photo-pending.is-shown {
   display: flex;
@@ -4582,155 +3526,137 @@ body.theme-light .nav-external-portal {
   font-size: 0.86rem;
   font-weight: 800;
   letter-spacing: 0.14em;
-  color: #111115;
 }
 .zz-photo-pending span {
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.12em;
-  color: #64748B;
 }
-
-/* 텍스트 스타일: 블랙 카테고리 키커 + 굵은 #8B2A7D 타이틀 + 차콜 본문 */
+/* タイムライン記事テキスト基本スタイル */
 .zz-kicker {
   font-family: var(--font-mono);
-  font-size: 0.78rem;
   font-weight: 800;
-  letter-spacing: 0.12em;
-  color: #111115;
   text-transform: uppercase;
 }
 .zz-text-col h4 {
   font-family: var(--font-sans);
-  font-size: 1.2rem;
-  font-weight: 900;
-  line-height: 1.44;
-  color: #8B2A7D;
-  letter-spacing: -0.01em;
 }
 .zz-text-col p {
   margin-top: 0.3rem;
   font-family: var(--font-sans);
   font-size: 0.96rem;
   line-height: 1.88;
-  color: #272730;
-  max-width: 24rem;
 }
-
-/* 데스크톱(>=720px): 정중앙 106px #8B2A7D 스파인 + 충분한 좌우·상하 여백으로 여유로운 에디토리얼 구도 */
+/* デスクトップ（>= 720px）：中央スパイン＋左右交互2カラム構成 */
 @media (min-width: 720px) {
   .zz-scroll-track {
-  padding: 4.5rem 0 7rem;
-  gap: 6.75rem;
+    padding: 4.5rem 0 7rem;
+    gap: 6.75rem;
   }
   .zz-scroll-track::before {
-  left: 50%;
-  transform: translateX(-50%);
-  width: 106px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 106px;
   }
   .zz-item {
-  grid-template-columns: minmax(0, 1fr) 106px minmax(0, 1fr);
-  grid-template-rows: auto;
-  gap: 0;
-  align-items: start;
+    grid-template-columns: minmax(0, 1fr) 106px minmax(0, 1fr);
+    grid-template-rows: auto;
+    gap: 0;
+    align-items: start;
   }
   .zz-spine-cell {
-  grid-column: 2;
-  grid-row: 1;
-  padding-top: 0.2rem;
-  padding-left: 0;
-  padding-right: 0;
-  margin: 0;
+    grid-column: 2;
+    grid-row: 1;
+    padding-top: 0.2rem;
+    padding-left: 0;
+    padding-right: 0;
+    margin: 0;
   }
   .zz-stacked-num {
-  font-size: 4.1rem;
-  line-height: 0.84;
+    font-size: 4.1rem;
+    line-height: 0.84;
   }
-  /* 홀수 행: [좌측 대형 사진(보라 스파인 경계에 자연스럽게 걸침)] | [중앙 숫자(우측 안쪽 정렬)] | [우측 여유 있는 좌정렬 텍스트] */
+  /* 奇数行：左＝写真 ／ 中央＝日付バッジ ／ 右＝左揃えテキスト */
   .zz-item.is-odd .zz-photo-col {
-  grid-column: 1;
-  grid-row: 1;
-  padding: 0 0 0 2.25rem;
-  margin-left: 0;
-  margin-right: -18px;
+    grid-column: 1;
+    grid-row: 1;
+    padding: 0 0 0 2.25rem;
+    margin-left: 0;
+    margin-right: -18px;
   }
   .zz-item.is-odd .zz-spine-cell {
-  align-items: flex-end;
-  padding-right: 6px;
-  padding-left: 0;
+    align-items: flex-end;
+    padding-right: 6px;
+    padding-left: 0;
   }
   .zz-item.is-odd .zz-stacked-num {
-  align-items: flex-end;
+    align-items: flex-end;
   }
   .zz-item.is-odd .zz-text-col {
-  grid-column: 3;
-  grid-row: 1;
-  text-align: left;
-  align-items: flex-start;
-  gap: 0.75rem;
-  padding: 0.45rem 3rem 0 2.25rem;
+    grid-column: 3;
+    grid-row: 1;
+    text-align: left;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 0.45rem 3rem 0 2.25rem;
   }
   .zz-item.is-odd .zz-row-watermark {
-  right: 2.5rem;
-  left: auto;
-  bottom: -3.2rem;
+    right: 2.5rem;
+    left: auto;
+    bottom: -3.2rem;
   }
-  /* 짝수 행: [좌측 여유 있는 우정렬 텍스트] | [중앙 숫자(좌측 안쪽 정렬)] | [우측 대형 사진(보라 스파인 경계에 자연스럽게 걸침)] */
+  /* 偶数行：左＝右揃えテキスト ／ 中央＝日付バッジ ／ 右＝写真 */
   .zz-item.is-even .zz-text-col {
-  grid-column: 1;
-  grid-row: 1;
-  text-align: right;
-  align-items: flex-end;
-  gap: 0.75rem;
-  padding: 0.45rem 2.25rem 0 3rem;
+    grid-column: 1;
+    grid-row: 1;
+    text-align: right;
+    align-items: flex-end;
+    gap: 0.75rem;
+    padding: 0.45rem 2.25rem 0 3rem;
   }
   .zz-item.is-even .zz-text-col p {
-  margin-left: auto;
+    margin-left: auto;
   }
   .zz-item.is-even .zz-spine-cell {
-  align-items: flex-start;
-  padding-left: 6px;
-  padding-right: 0;
+    align-items: flex-start;
+    padding-left: 6px;
+    padding-right: 0;
   }
   .zz-item.is-even .zz-stacked-num {
-  align-items: flex-start;
+    align-items: flex-start;
   }
   .zz-item.is-even .zz-photo-col {
-  grid-column: 3;
-  grid-row: 1;
-  padding: 0 2.25rem 0 0;
-  margin-left: -18px;
-  margin-right: 0;
+    grid-column: 3;
+    grid-row: 1;
+    padding: 0 2.25rem 0 0;
+    margin-left: -18px;
+    margin-right: 0;
   }
   .zz-item.is-even .zz-row-watermark {
-  left: 2.5rem;
-  right: auto;
-  bottom: -3.2rem;
+    left: 2.5rem;
+    right: auto;
+    bottom: -3.2rem;
   }
   .zz-text-col h4 {
-  font-size: 1.38rem;
-  line-height: 1.44;
+    font-size: 1.38rem;
+    line-height: 1.44;
   }
   .zz-text-col p {
-  font-size: 0.94rem;
+    font-size: 0.94rem;
   }
 }
-
 @media (prefers-reduced-motion: reduce) {
   .history-arc-item,
   .history-wide-bg-layer.is-switching,
   .zz-modal-overlay,
   .zz-modal-shell {
-  transition: none;
-  animation: none;
+    transition: none;
+    animation: none;
   }
 }
-
-/* [#6, #8] 05 UNSORTED NOTES (보더리스 오프화이트 페이퍼 에디토리얼) */
+/* 05 UNSORTED NOTES（ボーダーレス・オフホワイトエディトリアル） */
 .unsorted-notes-section {
   position: relative;
-  background-color: #F8F9FA;
-  color: #0F172A;
   padding: 6.5rem 1.5rem 7rem;
   border-top: 1px solid rgba(15, 23, 42, 0.08);
   border-bottom: none;
@@ -4746,7 +3672,6 @@ body.theme-light .nav-external-portal {
   }
 }
 .unsorted-notes-inner {
-  max-width: 68rem;
   margin: 0 auto;
   display: flex;
   flex-direction: column;
@@ -4757,18 +3682,9 @@ body.theme-light .nav-external-portal {
   flex-direction: column;
   gap: 0.65rem;
 }
-.unsorted-header .section-index-badge {
-  color: #8B2A7D;
-}
-.unsorted-header .index-badge-line {
-  background-color: #8B2A7D;
-}
 .unsorted-main-title {
   font-family: var(--font-sport);
-  font-size: 2.5rem;
   letter-spacing: 0.04em;
-  color: #0F172A;
-  line-height: 1.1;
 }
 @media (min-width: 640px) {
   .unsorted-main-title {
@@ -4778,16 +3694,13 @@ body.theme-light .nav-external-portal {
 .unsorted-kana {
   display: inline-block;
   font-family: var(--font-sans);
-  font-size: 0.96rem;
   font-weight: 700;
-  color: #8B2A7D;
   margin-left: 0.6rem;
   vertical-align: middle;
 }
 .unsorted-subtitle {
   font-size: 1.02rem;
   font-weight: 500;
-  color: #475569;
 }
 .unsorted-notes-stack {
   display: flex;
@@ -4804,6 +3717,7 @@ body.theme-light .nav-external-portal {
   display: flex;
   flex-direction: column;
   gap: 1.75rem;
+  border-top-color: rgba(0, 0, 0, 0.14);
 }
 .unsorted-note-block:last-child {
   padding-bottom: 0;
@@ -4824,9 +3738,7 @@ body.theme-light .nav-external-portal {
   padding: 0 0 0 0.75rem;
   background-color: transparent;
   border-left: 2px solid #8B2A7D;
-  color: #8B2A7D;
   font-family: var(--font-mono);
-  font-size: 0.86rem;
   font-weight: 700;
   letter-spacing: 0.14em;
 }
@@ -4837,8 +3749,7 @@ body.theme-light .nav-external-portal {
   color: #64748B;
   letter-spacing: 0.04em;
 }
-
-/* [#11] 08 CROWDFUNDING SUPPORTERS — 위트 있는 3단 교차 무한 마키 헌터 태그 월 */
+/* 08 CROWDFUNDING SUPPORTERS — 3段交差無限マーキー・サポーターウォール */
 .supporters-stream-section {
   position: relative;
   background-color: #0E0E14;
@@ -4906,9 +3817,6 @@ body.theme-light .nav-external-portal {
   white-space: nowrap;
 }
 .patron-tag-chip.is-accent {
-  background-color: #8B2A7D;
-  border-color: #8B2A7D;
-  color: #FFFFFF;
   font-family: var(--font-mono);
   letter-spacing: 0.08em;
 }
@@ -4920,8 +3828,7 @@ body.theme-light .nav-external-portal {
   font-size: 0.92rem;
   letter-spacing: 0.12em;
 }
-
-/* [#13] 3컬럼 비대칭 에디토리얼 푸터 (상단 선 제거 · 좌 1줄 고정 · 중 2줄 · 우 3줄급 공식 사이트 링크) */
+/* 3カラム・アシンメトリーエディトリアルフッター */
 .simple-editorial-footer {
   background-color: #09090D;
   border-top: none;
@@ -4955,8 +3862,7 @@ body.theme-light .nav-external-portal {
     align-items: end;
   }
 }
-
-/* 좌측 컬럼 (1줄 고정, 줄바꿈 금지) */
+/* 左カラム（1行固定・折り返し禁止） */
 .footer-col-left {
   display: flex;
   flex-direction: column;
@@ -4964,11 +3870,8 @@ body.theme-light .nav-external-portal {
 }
 .footer-copy-line {
   font-family: var(--font-mono);
-  font-size: clamp(0.64rem, 2.6vw, 0.78rem);
   line-height: 1.5;
-  color: #8E8E9E;
   letter-spacing: 0.04em;
-  white-space: nowrap;
 }
 @media (min-width: 960px) {
   .footer-copy-line {
@@ -4976,8 +3879,7 @@ body.theme-light .nav-external-portal {
     letter-spacing: 0.05em;
   }
 }
-
-/* 중앙 컬럼 (2줄 분량: 슬로건 + 운영사 표기) */
+/* 中央カラム（スローガン＋運営会社表記） */
 .footer-col-center {
   display: flex;
   flex-direction: column;
@@ -4998,15 +3900,7 @@ body.theme-light .nav-external-portal {
   line-height: 1.5;
   color: #E6E6F0;
 }
-.footer-operator-line {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  line-height: 1.5;
-  color: #A2A2B2;
-  letter-spacing: 0.05em;
-}
-
-/* 우측 컬럼 (좌 1줄 + 중 2줄 = 3줄급 초대형 MATAGI SNIPERS 공식 사이트 링크) */
+/* 右カラム（大型 MATAGI SNIPERS 公式サイトリンク） */
 .footer-col-right {
   display: flex;
   justify-content: flex-start;
@@ -5058,10 +3952,9 @@ body.theme-light .nav-external-portal {
   outline: 2px solid #8B2A7D;
   outline-offset: 4px;
 }
-
 /* ========================================================================= */
 /* [SENIOR ACCESSIBILITY] GLOBAL MINIMUM TYPOGRAPHY & CONTRAST FLOOR         */
-/* 시니어 관객 가독성을 위해 헤더 메타·섹션 배지·키커·캡션 전반을 여유 있게 상향 */
+/* 視認性向上のためヘッダーメタ・セクションバッジ・キャプションの最小サイズを引き上げ */
 /* ========================================================================= */
 .header-subtext {
   font-size: 0.88rem;
@@ -5076,6 +3969,7 @@ body.theme-light .nav-external-portal {
 }
 body.theme-light .header-subtext,
 body.theme-light .header-right-meta {
+  text-shadow: none;
   color: #334155;
 }
 @media (min-width: 640px) {
@@ -5083,7 +3977,6 @@ body.theme-light .header-right-meta {
     font-size: 0.95rem;
   }
 }
-
 .subtag-text {
   font-size: 0.92rem;
   font-weight: 700;
@@ -5096,18 +3989,12 @@ body.theme-light .header-right-meta {
 .portal-arrow {
   font-size: 0.92rem;
 }
-.editorial-sector-tag {
-  font-size: 0.88rem;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-}
 @media (min-width: 768px) {
   .section-index-badge {
     font-size: 1.06rem;
   }
 }
-
-/* 03 HISTORY 스테이지 & 상세 모달 메타·키커 확대 */
+/* 03 HISTORY ステージ＆詳細モーダル メタ文字サイズ調整 */
 .history-wide-top-kicker {
   font-size: 0.96rem;
   font-weight: 700;
@@ -5142,20 +4029,10 @@ body.theme-light .header-right-meta {
     font-size: 0.96rem;
   }
 }
-.zz-head-kicker {
-  font-size: 0.92rem;
-}
-.zz-head-sub {
-  font-size: 0.98rem;
-}
-.zz-year-tab {
-  font-size: 0.95rem;
-}
 .zz-kicker {
   font-size: 0.94rem;
 }
-
-/* 04 INTERVIEW 배지·태그·네임플레이트 확대 */
+/* 04 INTERVIEW バッジ・タグ・ネームプレート文字サイズ調整 */
 .iv-part-kicker,
 .iv-white-box .commander-badge,
 .iv-white-box .commander-year,
@@ -5178,8 +4055,7 @@ body.theme-light .header-right-meta {
     font-size: 0.94rem;
   }
 }
-
-/* 05 UNSORTED NOTES 라벨·태그 확대 */
+/* 05 UNSORTED NOTES ラベル・タグ文字サイズ調整 */
 .note-index-pill,
 .logo-era-tag,
 .behind-sub-heading,
@@ -5195,8 +4071,7 @@ body.theme-light .header-right-meta {
 .bear-sticker-thumb {
   font-size: 0.88rem;
 }
-
-/* 06 ARCHIVES / 09 GOODS / FOOTER 보조 텍스트 확대 */
+/* 06 ARCHIVES / 09 GOODS / FOOTER 補助テキスト調整 */
 .archive-btn-kicker,
 .full-modal-tag,
 .full-modal-close {
@@ -5208,6 +4083,9 @@ body.theme-light .header-right-meta {
   color: #A2A2B2;
 }
 .footer-operator-line {
+  font-family: var(--font-mono);
+  line-height: 1.5;
+  letter-spacing: 0.05em;
   font-size: 0.92rem;
   color: #B4B4C4;
 }
@@ -5217,34 +4095,22 @@ body.theme-light .header-right-meta {
     white-space: nowrap;
   }
 }
-
 /* ========================================================================= */
-/* [PRO ESPORTS CLUB SYSTEM — T1 / GEN.G / HLE DIRECTION]                    */
+/* [PRO ESPORTS CLUB VISUAL SYSTEM — UNIFIED EDITORIAL OVERRIDES]            */
 /* Pure Black (#000) / Pure White (#FFF) / Royal Matagi Purple (#9A1F8B)     */
 /* Ultra-bold Sans + Massive Condensed Display + Full-Bleed Asymmetric Grids */
 /* (09 GOODS & FOOTER intentionally preserved unchanged)                     */
 /* ========================================================================= */
-
 body.site-body {
   background-color: #000000;
   color: #FFFFFF;
 }
-
 /* Global Header & Right Index Nav — Pure Black/White High Contrast */
 .editorial-header {
   background: linear-gradient(180deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.55) 70%, transparent 100%);
 }
 body.theme-light .editorial-header {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(255, 255, 255, 0.78) 70%, transparent 100%);
-}
-.header-dot {
-  background-color: #9A1F8B;
-}
-.editorial-nav-panel {
-  background-color: rgba(0, 0, 0, 0.9);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 0;
-  box-shadow: none;
 }
 body.theme-light .editorial-nav-panel {
   background-color: rgba(255, 255, 255, 0.94);
@@ -5276,18 +4142,11 @@ body.theme-light .nav-editorial-item.is-active {
 body.theme-light .nav-editorial-item.is-active .nav-num {
   color: #9A1F8B;
 }
-.nav-progress-thumb {
-  background-color: #9A1F8B;
-}
 .nav-external-portal,
 body.theme-light .nav-external-portal {
   color: #9A1F8B;
 }
-
 /* [SECTION 01] HERO — Championship Club Poster Scale */
-.hero-section {
-  background-color: #000000 !important;
-}
 .hero-bottom-gradient {
   background: linear-gradient(180deg, rgba(0, 0, 0, 0.36) 0%, rgba(0, 0, 0, 0.12) 40%, #000000 100%) !important;
 }
@@ -5314,7 +4173,6 @@ body.theme-light .nav-external-portal {
   color: #E4E4E7 !important;
   letter-spacing: 0.02em;
 }
-
 /* [SECTION 02] MESSAGE — Pure White High-Impact Athletic Editorial */
 #sec-message.message-clean-section {
   background-color: #FFFFFF;
@@ -5398,11 +4256,7 @@ body.theme-light .nav-external-portal {
   font-weight: 800;
   color: #000000;
 }
-
 /* [SECTION 03] HISTORY — Full-Bleed Pro Chronicle */
-.history-wide-section {
-  background-color: #000000;
-}
 .history-top-bar {
   width: 100%;
   display: flex;
@@ -5420,14 +4274,12 @@ body.theme-light .nav-external-portal {
 }
 @media (min-width: 960px) {
   .history-wide-scrim {
-    background:
-      linear-gradient(180deg, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.24) 18%, transparent 32%),
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.24) 18%, transparent 32%),
       linear-gradient(90deg, rgba(0, 0, 0, 0.86) 0%, rgba(0, 0, 0, 0.44) 17%, transparent 34%),
       linear-gradient(0deg, #000000 0%, rgba(0, 0, 0, 0.88) 14%, rgba(0, 0, 0, 0.36) 28%, transparent 46%);
   }
   .history-sticky-viewport.is-light-hero .history-wide-scrim {
-    background:
-      linear-gradient(180deg, rgba(0, 0, 0, 0.84) 0%, rgba(0, 0, 0, 0.34) 18%, transparent 32%),
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.84) 0%, rgba(0, 0, 0, 0.34) 18%, transparent 32%),
       linear-gradient(90deg, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.5) 18%, transparent 36%),
       linear-gradient(0deg, #000000 0%, rgba(0, 0, 0, 0.92) 16%, rgba(0, 0, 0, 0.5) 32%, transparent 48%);
   }
@@ -5439,9 +4291,6 @@ body.theme-light .nav-external-portal {
   color: #FFFFFF;
   letter-spacing: 0.2em;
 }
-.scope-kicker-line {
-  background-color: #9A1F8B;
-}
 .history-wide-badge {
   border-left: 3px solid #9A1F8B;
   color: #FFFFFF;
@@ -5451,23 +4300,44 @@ body.theme-light .nav-external-portal {
 .history-wide-events-count {
   color: #A1A1AA;
 }
+.title-chunk {
+  display: inline;
+  word-break: auto-phrase;
+}
+.title-chunk.is-atomic {
+  display: inline-block;
+  max-width: 100%;
+}
 .history-wide-title {
   font-family: var(--font-sans);
-  font-size: clamp(1.5rem, 2.8vw, 2.35rem);
+  font-size: clamp(1.35rem, 2.15vw, 1.95rem);
   font-weight: 900;
-  letter-spacing: -0.025em;
-  line-height: 1.24;
+  letter-spacing: -0.02em;
+  line-height: 1.32;
   color: #FFFFFF;
+  word-break: auto-phrase;
+  text-wrap: balance;
 }
 .history-wide-summary {
   color: #D4D4D8;
   border-top-color: rgba(255, 255, 255, 0.18);
 }
 .history-arc-item.is-active {
-  border-left-color: #9A1F8B;
+  background-color: #9A1F8B;
+  border-color: #9A1F8B;
 }
 .history-arc-item.is-active .history-arc-idx {
-  color: #9A1F8B;
+  color: rgba(255, 255, 255, 0.88);
+}
+@media (min-width: 960px) {
+  .history-arc-item.is-active {
+    background-color: transparent;
+    border-color: transparent;
+    border-left-color: #9A1F8B;
+  }
+  .history-arc-item.is-active .history-arc-idx {
+    color: #9A1F8B;
+  }
 }
 .history-detail-cta {
   background-color: #FFFFFF;
@@ -5490,7 +4360,6 @@ body.theme-light .nav-external-portal {
     color: #FFFFFF;
   }
 }
-
 /* [SECTION 04] SPECIAL INTERVIEW — Pure Black Full-Width Pro Club Editorial */
 #sec-interview.torn-interview-section {
   background: #000000;
@@ -5526,7 +4395,6 @@ body.theme-light .nav-external-portal {
   max-width: 38rem;
   margin: 0;
 }
-
 .iv-unified-container {
   max-width: 80rem;
 }
@@ -5543,8 +4411,7 @@ body.theme-light .nav-external-portal {
   letter-spacing: -0.025em;
   color: #FFFFFF;
 }
-
-/* [PART 01] 초대 GM · 현 GM 위아래 풀폭 대형 매거진 스프레드 (네모 카드 탈피) */
+/* [PART 01] 初代GM・現GM フルワイド縦積みマガジンスプレッド */
 .iv-leadership-stack {
   display: flex;
   flex-direction: column;
@@ -5613,6 +4480,7 @@ body.theme-light .nav-external-portal {
   gap: 1.85rem;
 }
 .iv-white-box .commander-quote {
+  background-color: transparent;
   font-family: var(--font-sans);
   font-size: clamp(1.3rem, 2.15vw, 1.82rem);
   font-weight: 900;
@@ -5633,7 +4501,6 @@ body.theme-light .nav-external-portal {
 .iv-white-box .commander-body-copy p + p {
   margin-top: 1.15rem;
 }
-
 .iv-section-part-divider {
   display: none;
 }
@@ -5641,8 +4508,7 @@ body.theme-light .nav-external-portal {
   margin-top: 5.5rem;
   gap: 2rem;
 }
-
-/* [PART 02] 프로 구단 로스터 스테이지 (순흑 스튜디오 + 초대형 워터마크 + 1px 호라이즌 라인) */
+/* [PART 02] ロスター選手ステージ（ピュアブラック＋大型ウォーターマーク＋1px ライン） */
 .iv-stage-watermark {
   position: absolute;
   inset: 0;
@@ -5701,8 +4567,7 @@ body.theme-light .nav-external-portal {
   border-bottom: 3px solid #9A1F8B;
   color: #000000;
 }
-
-/* 보더리스 풀와이드 로스터 도시에 */
+/* ボーダーレス・フルワイド ロスターインタビュー領域 */
 .iv-speech-box {
   margin-top: 1.5rem;
   background-color: transparent;
@@ -5757,7 +4622,6 @@ body.theme-light .nav-external-portal {
   color: #D4D4D8;
   padding-left: 0.95rem;
 }
-
 /* [SECTION 05] UNSORTED NOTES — Pure White Pro Brand Archive */
 .unsorted-notes-section {
   background-color: #FFFFFF;
@@ -5783,9 +4647,6 @@ body.theme-light .nav-external-portal {
 }
 .unsorted-subtitle {
   color: #52525B;
-}
-.unsorted-note-block {
-  border-top-color: rgba(0, 0, 0, 0.14);
 }
 .note-index-pill {
   border-left-color: #9A1F8B;
@@ -5814,10 +4675,6 @@ body.theme-light .nav-external-portal {
   font-family: var(--font-sans);
   color: #3F3F46;
 }
-.logo-visual-box {
-  background-color: #F4F4F5;
-  border-color: rgba(0, 0, 0, 0.08);
-}
 .bear-profile-card {
   background-color: #FAFAFA;
   border-color: rgba(0, 0, 0, 0.1);
@@ -5830,12 +4687,6 @@ body.theme-light .nav-external-portal {
 .collab-author-box {
   border-left: 3px solid #9A1F8B;
 }
-.collab-log-item {
-  background-color: #FAFAFA;
-  border-color: rgba(0, 0, 0, 0.1);
-  border-left: 3px solid #9A1F8B;
-}
-
 /* [SECTION 06] PHOTO ARCHIVES — Full-Bleed 12-Col Asymmetric Bento Wall */
 .memory-board-section {
   background-color: #000000;
@@ -5870,7 +4721,6 @@ body.theme-light .nav-external-portal {
   margin: 0;
   color: #A1A1AA;
 }
-
 .polaroid-grid {
   display: grid;
   grid-template-columns: 1fr;
@@ -5887,13 +4737,22 @@ body.theme-light .nav-external-portal {
     grid-template-columns: repeat(12, minmax(0, 1fr));
     gap: 0.9rem;
   }
-  .polaroid-card.is-span-4 { grid-column: span 4; }
-  .polaroid-card.is-span-5 { grid-column: span 5; }
-  .polaroid-card.is-span-6 { grid-column: span 6; }
-  .polaroid-card.is-span-7 { grid-column: span 7; }
-  .polaroid-card.is-span-8 { grid-column: span 8; }
+  .polaroid-card.is-span-4 {
+    grid-column: span 4;
+  }
+  .polaroid-card.is-span-5 {
+    grid-column: span 5;
+  }
+  .polaroid-card.is-span-6 {
+    grid-column: span 6;
+  }
+  .polaroid-card.is-span-7 {
+    grid-column: span 7;
+  }
+  .polaroid-card.is-span-8 {
+    grid-column: span 8;
+  }
 }
-
 .polaroid-card {
   position: relative;
   overflow: hidden;
@@ -5957,10 +4816,6 @@ body.theme-light .nav-external-portal {
   border: 1px solid rgba(255, 255, 255, 0.2);
   color: #FFFFFF;
 }
-.stamp-anniv {
-  background-color: #9A1F8B;
-  border-color: #9A1F8B;
-}
 .polaroid-caption-area {
   position: absolute;
   left: 0;
@@ -5989,7 +4844,6 @@ body.theme-light .nav-external-portal {
     font-size: 1.32rem;
   }
 }
-
 .archive-more-btn {
   background-color: #FFFFFF;
   border: 1px solid #FFFFFF;
@@ -6014,117 +4868,310 @@ body.theme-light .nav-external-portal {
 .archive-more-btn:hover .archive-btn-arrow {
   color: #FFFFFF;
 }
-
-/* [MODAL] 03 HISTORY 상세 연혁 모달 — 미니멀 에디토리얼 북 정제 */
+/* [MODAL] 03 HISTORY 詳細年表モーダル — 06 ARCHIVES 共通フルスクリーン・ブラックシアター */
 .zz-modal-shell {
-  max-width: 1220px;
+  width: 100%;
+  max-width: 100%;
+  height: 100%;
+  background-color: #000000;
+  color: #FFFFFF;
+  border: none;
+  border-top: 3px solid #9A1F8B;
   border-radius: 0;
-  box-shadow: 0 32px 96px rgba(0, 0, 0, 0.78);
+  padding: 1.75rem clamp(1.25rem, 4vw, 3.5rem) 0;
+  box-shadow: none;
 }
 .zz-modal-header {
-  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  min-height: 0;
+  padding: 0 0 1.25rem;
+  background-color: #000000;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.zz-head-title-group {
+  grid-area: title;
+  min-width: 0;
+  justify-content: center;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
 }
 .zz-head-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
   color: #9A1F8B;
 }
+.zz-head-title-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.35rem 1.25rem;
+}
 .zz-head-title {
-  color: #000000;
-  font-size: clamp(1.35rem, 3vw, 1.75rem);
+  font-family: var(--font-sport);
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 400;
+  letter-spacing: 0.04em;
+  line-height: 0.95;
+  color: #FFFFFF;
 }
 .zz-head-sub {
-  color: #52525B;
+  font-family: var(--font-sans);
+  font-size: clamp(0.84rem, 1.3vw, 0.96rem);
+  font-weight: 600;
+  color: #A1A1AA;
+  line-height: 1.4;
+}
+.zz-close-btn {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 0;
+  color: #FFFFFF;
+  font-size: 1.15rem;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.zz-close-btn:hover {
+  background-color: #FFFFFF;
+  border-color: #FFFFFF;
+  color: #000000;
 }
 .zz-year-tabs {
-  gap: 0.25rem 1.25rem;
+  grid-area: tabs;
+  flex: 0 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 1.75rem;
+  margin: 1rem 0 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 .zz-year-tab {
-  min-height: 38px;
-  padding: 0.35rem 0.15rem;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.45rem;
+  min-height: 0;
+  padding: 0.65rem 0.15rem;
   background-color: transparent;
   border: none;
   border-bottom: 2px solid transparent;
   border-radius: 0;
   color: #71717A;
   font-family: var(--font-sport);
-  font-size: 1.25rem;
+  font-size: 1.35rem;
   font-weight: 400;
   letter-spacing: 0.06em;
+  margin-bottom: -1px;
 }
 .zz-year-tab:hover {
-  border-bottom-color: rgba(0, 0, 0, 0.3);
-  color: #000000;
+  border-bottom-color: rgba(255, 255, 255, 0.35);
+  color: #FFFFFF;
 }
 .zz-year-tab.is-active {
   background-color: transparent;
   border-bottom-color: #9A1F8B;
-  color: #000000;
-}
-.zz-close-btn {
-  width: 42px;
-  height: 42px;
-  background-color: transparent;
-  border: 1px solid rgba(0, 0, 0, 0.16);
-  border-radius: 0;
-  color: #000000;
-  font-size: 1.45rem;
-}
-.zz-close-btn:hover {
-  background-color: #000000;
-  border-color: #000000;
   color: #FFFFFF;
 }
+.zz-year-count {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: #71717A;
+  letter-spacing: 0.06em;
+}
+.zz-year-tab.is-active .zz-year-count {
+  color: #9A1F8B;
+}
+/* タイムライン・ダークシアターステージ */
+.zz-timeline-stage,
+.zz-scroll-viewport {
+  background-color: #000000;
+}
+.zz-scroll-track {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2.5rem 0 5rem;
+  gap: 4rem;
+}
 .zz-scroll-track::before {
-  background-color: #9A1F8B;
+  left: 30px;
+  width: 1px;
+  background-color: rgba(255, 255, 255, 0.14);
+}
+.zz-spine-cell {
+  padding-top: 0;
+  padding-left: 0;
+  align-items: center;
+}
+.zz-stacked-num {
+  align-items: center;
+  background-color: #000000;
+  border-top: 2px solid #9A1F8B;
+  padding: 0.45rem 0.5rem 0.35rem;
+  font-family: var(--font-sport);
+  font-weight: 400;
+  font-size: 2.2rem;
+  line-height: 0.88;
+  letter-spacing: 0.04em;
+  color: #FFFFFF;
+}
+.zz-stacked-num span:last-child {
+  font-size: 0.58em;
+  color: #71717A;
+  margin-top: 0.18rem;
+}
+.zz-photo-col {
+  margin-left: 0;
+  padding: 0 0 0 1.25rem;
+}
+.zz-text-col {
+  padding: 0.25rem 0 0 1.25rem;
+}
+.zz-row-watermark {
+  color: rgba(255, 255, 255, 0.032);
+}
+.zz-photo-card {
+  background-color: #0A0A0D;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: none;
+  transition: border-color 0.24s ease;
+}
+.zz-photo-card:hover {
+  border-color: #9A1F8B;
+}
+.zz-photo-card img {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.zz-photo-card:hover img {
+  transform: scale(1.03);
+}
+.zz-photo-card.is-contain-photo {
+  background-color: #0A0A0D;
+}
+.zz-photo-card.is-collage-portrait {
+  border: 4px solid #000000;
+  outline: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.75);
+}
+.zz-photo-pending strong {
+  color: #F4F4F5;
+}
+.zz-photo-pending span {
+  color: #71717A;
 }
 .zz-kicker {
   color: #9A1F8B;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
 }
 .zz-text-col h4 {
-  color: #000000;
+  color: #FFFFFF;
+  font-size: clamp(1.12rem, 1.45vw, 1.24rem);
   font-weight: 900;
-  letter-spacing: -0.02em;
+  line-height: 1.5;
+  letter-spacing: -0.015em;
+  word-break: auto-phrase;
+  text-wrap: balance;
 }
 .zz-text-col p {
-  color: #3F3F46;
+  color: #A1A1AA;
+  max-width: 28rem;
 }
-.zz-press-plaque {
-  background-color: #FAFAFA;
-  border: 1px solid rgba(0, 0, 0, 0.1);
-  border-left: 3px solid #000000;
-  box-shadow: none;
-}
-.zz-item.is-even .zz-press-plaque {
-  border-left: 1px solid rgba(0, 0, 0, 0.1);
-  border-right: 3px solid #000000;
+.zz-press-meta {
+  color: #71717A;
 }
 .zz-press-outlet {
   font-family: var(--font-sans);
   font-weight: 900;
-  color: #000000;
+  color: #FFFFFF;
 }
 .zz-press-note {
-  background-color: rgba(154, 31, 139, 0.09);
-  color: #9A1F8B;
+  background-color: rgba(154, 31, 139, 0.18);
+  border: 1px solid rgba(154, 31, 139, 0.45);
+  color: #E295D6;
 }
 .zz-ext-link {
-  border: 1px solid #000000;
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.28);
   border-radius: 0;
-  color: #000000;
+  color: #FFFFFF;
 }
 .zz-ext-link:hover {
   background-color: #9A1F8B;
   border-color: #9A1F8B;
   color: #FFFFFF;
 }
-
-/* [MODAL] 06 ARCHIVES 풀스크린 블랙 갤러리 시어터 */
+@media (min-width: 720px) {
+  .zz-scroll-track {
+    padding: 3.25rem 0 6rem;
+    gap: 5.5rem;
+  }
+  .zz-scroll-track::before {
+    left: 50%;
+    transform: translateX(-50%);
+    width: 1px;
+  }
+  .zz-item {
+    grid-template-columns: minmax(0, 1fr) 96px minmax(0, 1fr);
+  }
+  .zz-item.is-odd .zz-spine-cell,
+  .zz-item.is-even .zz-spine-cell {
+    align-items: center;
+    padding: 0;
+  }
+  .zz-item.is-odd .zz-stacked-num,
+  .zz-item.is-even .zz-stacked-num {
+    align-items: center;
+    font-size: 3.1rem;
+    padding: 0.55rem 0.7rem 0.45rem;
+  }
+  .zz-item.is-odd .zz-photo-col {
+    margin: 0;
+    padding: 0 2rem 0 0;
+  }
+  .zz-item.is-even .zz-photo-col {
+    margin: 0;
+    padding: 0 0 0 2rem;
+  }
+  .zz-item.is-odd .zz-text-col {
+    padding: 0.35rem 0 0 2rem;
+  }
+  .zz-item.is-even .zz-text-col {
+    padding: 0.35rem 2rem 0 0;
+  }
+  .zz-item.is-press-only.is-odd .zz-photo-col {
+    padding: 0.35rem 2rem 0 0;
+  }
+  .zz-item.is-press-only.is-even .zz-photo-col {
+    padding: 0.35rem 0 0 2rem;
+  }
+}
+@media (min-width: 960px) {
+  .zz-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 0;
+    padding: 0 0 1.25rem;
+  }
+  .zz-head-title-group {
+    min-height: 0;
+  }
+  .zz-year-tabs {
+    flex-wrap: wrap;
+  }
+}
+/* [MODAL] 06 ARCHIVES フルスクリーン・ブラックギャラリーシアター */
 .full-archive-modal {
   padding: 0;
-}
-.full-modal-backdrop {
-  background-color: #000000;
-  backdrop-filter: none;
 }
 .full-modal-window {
   width: 100%;
@@ -6285,8 +5332,7 @@ body.theme-light .nav-external-portal {
   color: #F4F4F5;
   line-height: 1.48;
 }
-
-/* [MODAL] 포토 라이트박스 — 좌/우 슬라이드 + 미니멀 하단 캡션 바 */
+/* [MODAL] フォトライトボックス — 前後スライド＋ミニマルキャプションバー */
 .archive-lightbox {
   padding: 4.5rem 1.25rem 5.5rem;
 }
@@ -6294,10 +5340,6 @@ body.theme-light .nav-external-portal {
   .archive-lightbox {
     padding: 4.5rem 5.5rem 5.5rem;
   }
-}
-.lightbox-backdrop {
-  background-color: rgba(0, 0, 0, 0.96);
-  backdrop-filter: blur(6px);
 }
 .lightbox-close-btn {
   border-radius: 0;
@@ -6408,15 +5450,10 @@ body.theme-light .nav-external-portal {
   letter-spacing: 0.14em;
   color: #A1A1AA;
 }
-
 /* [SECTION 07] PARTNERS & [SECTION 08] SUPPORTERS — Pure Black Club Cohesion */
-#sec-partners.partners-showcase-section {
-  background-color: #000000;
-}
-@media (min-width: 1025px) and (max-width: 1580px) {
-  #sec-crowdfunding .supporters-header-wrap {
-    padding-right: 13rem;
-  }
+#sec-crowdfunding .supporters-header-wrap {
+  max-width: 58rem;
+  padding: 0 1.5rem;
 }
 #sec-partners .section-index-badge,
 #sec-crowdfunding .section-index-badge {
@@ -6438,12 +5475,52 @@ body.theme-light .nav-external-portal {
 #sec-crowdfunding.supporters-stream-section {
   background-color: #050507;
 }
+.supporters-thanks-lead {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  margin: 1rem 0 1.35rem;
+}
+.supporters-thanks-en {
+  font-family: var(--font-sport);
+  font-size: clamp(1.65rem, 2.8vw, 2.15rem);
+  font-weight: 400;
+  letter-spacing: 0.16em;
+  color: #9A1F8B;
+  line-height: 1;
+}
+.supporters-thanks-jp {
+  font-family: var(--font-sans);
+  font-size: clamp(1.05rem, 1.8vw, 1.28rem);
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: #FFFFFF;
+  line-height: 1.4;
+}
+#sec-crowdfunding .section-sub-notice {
+  margin: 0 auto;
+  max-width: 44rem;
+  font-size: clamp(0.9rem, 1.2vw, 0.98rem);
+  line-height: 1.9;
+  color: rgba(255, 255, 255, 0.78);
+  text-wrap: balance;
+  word-break: auto-phrase;
+}
+.supporters-notice-br {
+  display: none;
+}
+@media (min-width: 640px) {
+  .supporters-notice-br {
+    display: inline;
+  }
+}
 .patron-tag-chip.is-accent {
   background-color: #9A1F8B;
   border-color: #9A1F8B;
   color: #FFFFFF;
 }
-
 @media (prefers-reduced-motion: reduce) {
   .patron-marquee-track.track-left,
   .patron-marquee-track.track-right,

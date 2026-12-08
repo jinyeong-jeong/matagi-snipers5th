@@ -41,7 +41,54 @@ const bindActivateKey = (el, handler) => {
   });
 };
 
-// 프로 e스포츠 상반신 컷아웃 실루엣 SVG (임시 슬롯용)
+// 日本語見出しの括弧（「」/『』/（）/[]）途中改行と1〜3文字の孤立改行を防ぐフォーマッター
+const renderFormattedTitle = (el, text) => {
+  if (!el) return;
+  const str = String(text || '').trim();
+  el.textContent = '';
+  if (!str) return;
+
+  const pattern = /([「『\[][^」』\]]+[」』\]](?:[^「『\[・＆、]{1,3}$)?|（[^）]+）|[^「『\[（、＆・]+(?:、|＆|・)?)/g;
+  const raw = str.match(pattern) || [str];
+
+  // 短い接続句（6文字以下・末尾が「・」または「＆」）は後続句と結合して不自然な改行を防止
+  const step1 = [];
+  for (let i = 0; i < raw.length; i += 1) {
+    const cur = raw[i];
+    const next = raw[i + 1];
+    if (next && cur.length <= 6 && /[・＆]$/.test(cur) && !/^[「『\[]/.test(next)) {
+      step1.push(cur + next);
+      i += 1;
+    } else {
+      step1.push(cur);
+    }
+  }
+
+  // 末尾1〜3文字（出演・開催・講演など）の孤立改行を防止
+  const chunks = [];
+  step1.forEach((part) => {
+    if (chunks.length && part.length <= 3) {
+      chunks[chunks.length - 1] += part;
+    } else {
+      chunks.push(part);
+    }
+  });
+
+  if (chunks.length <= 1) {
+    el.textContent = str;
+    return;
+  }
+
+  chunks.forEach((chunk) => {
+    const span = document.createElement('span');
+    const isBracketed = /[「『\[（]/.test(chunk);
+    span.className = (isBracketed || chunk.length <= 18) ? 'title-chunk is-atomic' : 'title-chunk';
+    span.textContent = chunk;
+    el.appendChild(span);
+  });
+};
+
+// 選手写真未設定時のフォールバック用シルエット SVG
 const buildProBustSvg = (variantIdx, uniqueKey = variantIdx) => {
   const uid = `ivBust${variantIdx}_${uniqueKey}`;
   const variants = [
@@ -291,7 +338,7 @@ class MatagiApp {
 
       document.body.classList.toggle('theme-light', theme !== 'dark');
 
-      // 03 HISTORY 구간에서는 우측 플로팅 // INDEX 네비를 숨기고 전용 < 버튼으로 호출
+      // 03 HISTORY 表示中は右サイドの INDEX ナビを非表示にし、専用トグル（<）で開閉
       const isHistoryNow = id === 'sec-history';
       document.body.classList.toggle('is-history-active', isHistoryNow);
       if (!isHistoryNow && document.body.classList.contains('is-history-nav-open')) {
@@ -356,7 +403,7 @@ class MatagiApp {
     const ctaLabelSp = document.getElementById('historyCtaLabelSp');
     const navRevealBtn = document.getElementById('historyNavRevealBtn');
 
-    // Stage 2: 상세 연혁 모달 요소
+    // Stage 2: 詳細年表モーダル要素
     const modal = document.getElementById('historyZigzagModal');
     const modalBackdrop = document.getElementById('zzModalBackdrop');
     const modalCloseBtn = document.getElementById('zzModalCloseBtn');
@@ -375,21 +422,67 @@ class MatagiApp {
     let activeYearIdx = 0;
     let modalOpenedYearIdx = 0;
     let scrollTicking = false;
-    let waitingForGestureEnd = false;
+    let gestureLocked = false;
+    let wheelControlActive = false;
+    let wheelIdleTimer = null;
+    let wheelControlClearTimer = null;
     let lastStepTime = 0;
-    let entryGraceUntil = 0;
-    let lastWheelEventTime = 0;
+    let lastStepDir = 0;
     let prevAbsDelta = 0;
+    let troughDeltaSinceStep = Infinity;
+    let consecutiveRising = 0;
     let wheelAccum = 0;
     let suppressScrollSyncUntil = 0;
     let navAnchorJumpingUntil = 0;
+    let navAnchorClickTime = 0;
     let wasPinned = false;
     let lastSectionTop = section.getBoundingClientRect().top;
+
+    const clearWheelTimers = () => {
+      if (wheelIdleTimer) {
+        window.clearTimeout(wheelIdleTimer);
+        wheelIdleTimer = null;
+      }
+      if (wheelControlClearTimer) {
+        window.clearTimeout(wheelControlClearTimer);
+        wheelControlClearTimer = null;
+      }
+    };
+
+    const touchWheelSession = () => {
+      wheelControlActive = true;
+      if (wheelIdleTimer) window.clearTimeout(wheelIdleTimer);
+      if (wheelControlClearTimer) window.clearTimeout(wheelControlClearTimer);
+
+      // トラックパッド慣性スクロールの完全停止（200ms 無入力）後にのみ次ジェスチャーを許可
+      wheelIdleTimer = window.setTimeout(() => {
+        wheelIdleTimer = null;
+        gestureLocked = false;
+        wheelAccum = 0;
+        troughDeltaSinceStep = Infinity;
+        consecutiveRising = 0;
+      }, 200);
+
+      wheelControlClearTimer = window.setTimeout(() => {
+        wheelControlClearTimer = null;
+        wheelControlActive = false;
+      }, 360);
+    };
+
+    const lockGesture = (now, dir, initialAbsDelta = 0) => {
+      gestureLocked = true;
+      wheelAccum = 0;
+      lastStepTime = now;
+      lastStepDir = dir;
+      troughDeltaSinceStep = initialAbsDelta > 0 ? initialAbsDelta : Infinity;
+      consecutiveRising = 0;
+      touchWheelSession();
+    };
 
     const heroSlideImgs = [];
     const heroSlideFailed = new Array(totalYears).fill(false);
 
-    // 6개 연도 대표 이미지를 초기 로드 시점에 미리 GPU 레이어로 준비
+    // 全6年度のメインビジュアルを初期ロード時にプリロード・GPU レイヤー化
     if (bgLayer && wideImg) {
       HISTORY_ARCHIVE_DATA.forEach((item, idx) => {
         if (!item.heroImageUrl && item.heroTypoVisual) {
@@ -499,14 +592,14 @@ class MatagiApp {
     const syncWindowScrollToYear = (idx, smooth = false) => {
       if (!isDesktopSticky()) return;
       const targetY = getScrollYForYear(idx);
-      suppressScrollSyncUntil = performance.now() + (smooth ? 420 : 80);
+      suppressScrollSyncUntil = performance.now() + (smooth ? 480 : 240);
       window.scrollTo({
         top: targetY,
         behavior: smooth && !this.prefersReducedMotion ? 'smooth' : 'instant'
       });
     };
 
-    // 좌측 곡선 연도 다이얼 / 모바일 가로 탭 버튼 생성
+    // 左サイド年度インデックス／モバイル横タブボタンを生成
     arcItemsWrap.innerHTML = '';
     const yearDialButtons = HISTORY_ARCHIVE_DATA.map((item, idx) => {
       const btn = document.createElement('button');
@@ -523,6 +616,10 @@ class MatagiApp {
       btn.append(idxSpan, yearSpan);
 
       btn.addEventListener('click', () => {
+        clearWheelTimers();
+        gestureLocked = false;
+        wheelControlActive = false;
+        wheelAccum = 0;
         selectYear(idx, true);
         if (isDesktopSticky()) {
           syncWindowScrollToYear(idx, true);
@@ -552,7 +649,7 @@ class MatagiApp {
       if (badgeEl) badgeEl.textContent = data.badge;
       if (periodEl) periodEl.textContent = data.period;
       if (eventsCountEl) eventsCountEl.textContent = `${pad2(data.events.length)} EVENTS`;
-      if (titleEl) titleEl.textContent = data.headline;
+      if (titleEl) renderFormattedTitle(titleEl, data.headline);
       if (summaryEl) summaryEl.textContent = data.summary;
       if (yearCounterEl) yearCounterEl.textContent = `${pad2(clamped + 1)} / ${pad2(totalYears)}`;
       if (ctaLabelPc) ctaLabelPc.textContent = `${data.year}年の活動記録を見る（全${data.events.length}件）`;
@@ -605,25 +702,26 @@ class MatagiApp {
         if (enteredFromAbove) {
           wasPinned = true;
           lastSectionTop = 0;
-          wheelAccum = 0;
-          waitingForGestureEnd = true;
-          lastStepTime = now;
-          entryGraceUntil = now + 260;
           selectYear(0, false);
           syncWindowScrollToYear(0, false);
+          lockGesture(now, 1, Math.max(prevAbsDelta, 24));
           return;
         }
         if (enteredFromBelow) {
           wasPinned = true;
           lastSectionTop = -scrollable;
-          wheelAccum = 0;
-          waitingForGestureEnd = true;
-          lastStepTime = now;
-          entryGraceUntil = now + 260;
           selectYear(totalYears - 1, false);
           syncWindowScrollToYear(totalYears - 1, false);
+          lockGesture(now, -1, Math.max(prevAbsDelta, 24));
           return;
         }
+      }
+
+      // ホイール／トラックパッド制御中は scroll リスナーによる年度上書きをブロック
+      if (isPinned && (wheelControlActive || gestureLocked)) {
+        wasPinned = true;
+        lastSectionTop = rect.top;
+        return;
       }
 
       wasPinned = isPinned;
@@ -646,7 +744,7 @@ class MatagiApp {
 
     window.addEventListener('scroll', onWindowScroll, { passive: true });
 
-    // PC 전용: 트랙패드 관성 감쇠 감지 및 브라우저별 deltaMode 보정
+    // PC 専用：トラックパッド慣性（1〜2.5秒）を吸収し、1スワイプあたり最大1年度のみ移動
     window.addEventListener('wheel', (e) => {
       if (!isDesktopSticky()) return;
       if (modal.classList.contains('is-open')) return;
@@ -655,83 +753,120 @@ class MatagiApp {
 
       const deltaY = normalizeWheelDeltaY(e);
       const absDelta = Math.abs(deltaY);
-      if (absDelta < 2) return;
+      if (absDelta === 0) return;
 
       const now = performance.now();
-      if (now < navAnchorJumpingUntil) return;
+      // アンカー移動直後に手動ホイール操作があれば即座にホイール制御を復帰
+      if (now < navAnchorJumpingUntil) {
+        if (now - navAnchorClickTime > 150 && absDelta >= 4) {
+          navAnchorJumpingUntil = 0;
+        } else {
+          return;
+        }
+      }
 
       const rect = section.getBoundingClientRect();
+      const scrollable = Math.max(1, section.offsetHeight - window.innerHeight);
       const isPinned = rect.top <= 1 && rect.bottom >= window.innerHeight - 1;
+      const dir = deltaY > 0 ? 1 : -1;
 
       if (!isPinned) {
+        // 上下セクションから境界を跨ぐ際、慣性による複数年度スキップを防ぐため先頭／末尾年度へスナップ固定
+        const entryBuffer = absDelta * 1.5 + 8;
+        const aboutToEnterFromAbove = dir === 1 && rect.top > 1 && rect.top <= entryBuffer;
+        const aboutToEnterFromBelow = dir === -1 && rect.bottom < window.innerHeight - 1 && (window.innerHeight - rect.bottom) <= entryBuffer;
+
+        if (aboutToEnterFromAbove) {
+          e.preventDefault();
+          wasPinned = true;
+          lastSectionTop = 0;
+          prevAbsDelta = absDelta;
+          selectYear(0, false);
+          syncWindowScrollToYear(0, false);
+          lockGesture(now, 1, absDelta);
+          return;
+        }
+        if (aboutToEnterFromBelow) {
+          e.preventDefault();
+          wasPinned = true;
+          lastSectionTop = -scrollable;
+          prevAbsDelta = absDelta;
+          selectYear(totalYears - 1, false);
+          syncWindowScrollToYear(totalYears - 1, false);
+          lockGesture(now, -1, absDelta);
+          return;
+        }
+
+        wasPinned = false;
+        lastSectionTop = rect.top;
         wheelAccum = 0;
         prevAbsDelta = absDelta;
-        lastWheelEventTime = now;
         return;
       }
 
       if (!wasPinned) {
-        const scrollable = Math.max(1, section.offsetHeight - window.innerHeight);
         wasPinned = true;
-        wheelAccum = 0;
-        waitingForGestureEnd = true;
-        lastStepTime = now;
-        entryGraceUntil = now + 260;
-        lastWheelEventTime = now;
         prevAbsDelta = absDelta;
         if (lastSectionTop > 1) {
+          e.preventDefault();
           lastSectionTop = 0;
           selectYear(0, false);
           syncWindowScrollToYear(0, false);
-          e.preventDefault();
+          lockGesture(now, 1, absDelta);
           return;
         }
         if (lastSectionTop < -scrollable - 1) {
+          e.preventDefault();
           lastSectionTop = -scrollable;
           selectYear(totalYears - 1, false);
           syncWindowScrollToYear(totalYears - 1, false);
-          e.preventDefault();
+          lockGesture(now, -1, absDelta);
           return;
         }
       }
 
-      const gap = now - lastWheelEventTime;
-      lastWheelEventTime = now;
-
-      if (now < entryGraceUntil) {
+      if (gestureLocked) {
+        // 微小な慣性テール（deltaY = 1px 含む）も preventDefault して無入力タイマーを延長
         e.preventDefault();
-        wheelAccum = 0;
-        prevAbsDelta = absDelta;
-        return;
-      }
+        touchWheelSession();
 
-      if (waitingForGestureEnd) {
         const elapsed = now - lastStepTime;
-        const isDistinctPause = gap >= 75 && elapsed >= 200;
-        const isFreshSwipeSpike = elapsed >= 260 && absDelta >= 22 && absDelta > prevAbsDelta * 1.55;
-        const isSafetyExpired = elapsed >= 1100;
-
-        if (isDistinctPause || isFreshSwipeSpike || isSafetyExpired) {
-          waitingForGestureEnd = false;
-          wheelAccum = 0;
+        if (absDelta < troughDeltaSinceStep) troughDeltaSinceStep = absDelta;
+        if (absDelta > prevAbsDelta * 1.15 && absDelta >= 12) {
+          consecutiveRising += 1;
         } else {
-          e.preventDefault();
+          consecutiveRising = 0;
+        }
+
+        // 例外的な早期ロック解除条件（慣性中の誤動作を防止）：
+        // 1) 逆方向への意図的なスワイプ（慣性スクロールは自動で方向反転しない）
+        // 2) 慣性がほぼ収束（<=6）した後に2フレーム連続で急加速（>=36 かつ最小値の4倍以上）する新規スワイプ
+        // 通常の1回フリックやフレーム落ちは200ms無入力タイマーでのみ解除し、1操作=1年度を保証
+        const isOppositeIntent = elapsed >= 280 && dir !== lastStepDir && absDelta >= 12;
+        const isFreshSecondFlick = elapsed >= 520 && dir === lastStepDir && troughDeltaSinceStep <= 6 && absDelta >= 36 && absDelta >= troughDeltaSinceStep * 4.0 && consecutiveRising >= 2;
+
+        if (!isOppositeIntent && !isFreshSecondFlick) {
           wheelAccum = 0;
           prevAbsDelta = absDelta;
           return;
         }
+
+        gestureLocked = false;
+        wheelAccum = 0;
       }
 
-      const dir = deltaY > 0 ? 1 : -1;
       const nextIdx = activeYearIdx + dir;
-
       if (nextIdx < 0 || nextIdx >= totalYears) {
+        // 先頭（2021）上向き・末尾（2026）下向きでロック解除済みの新規操作なら隣接セクションへ自然に抜ける
+        clearWheelTimers();
+        wheelControlActive = false;
         wheelAccum = 0;
         prevAbsDelta = absDelta;
         return;
       }
 
       e.preventDefault();
+      touchWheelSession();
       prevAbsDelta = absDelta;
 
       if ((wheelAccum > 0 && deltaY < 0) || (wheelAccum < 0 && deltaY > 0)) {
@@ -739,26 +874,34 @@ class MatagiApp {
       }
       wheelAccum += deltaY;
 
-      if (Math.abs(wheelAccum) < 56) return;
+      if (Math.abs(wheelAccum) < 36) return;
 
-      wheelAccum = 0;
-      waitingForGestureEnd = true;
-      lastStepTime = now;
       selectYear(nextIdx, true);
       syncWindowScrollToYear(nextIdx, false);
+      lockGesture(now, dir, absDelta);
     }, { passive: false });
 
-    // Stage 2: 수직 에디토리얼 포스터 연혁 모달 렌더링
+    // Stage 2: 詳細クロニクル・タイムラインモーダルを描画
     const renderZigzagModalYear = (yearIdx) => {
       const clampedYear = Math.max(0, Math.min(totalYears - 1, yearIdx));
       const yearData = HISTORY_ARCHIVE_DATA[clampedYear];
       if (!yearData) return;
 
-      if (modalTitle) modalTitle.textContent = yearData.archiveLabel;
-      if (modalSubtitle) modalSubtitle.textContent = yearData.headline;
+      if (modalTitle) modalTitle.textContent = `${yearData.year} CHRONICLE`;
+      if (modalSubtitle) renderFormattedTitle(modalSubtitle, yearData.headline);
 
       modalYearTabs.forEach((tab, idx) => {
         const isActive = idx === clampedYear;
+        const tabData = HISTORY_ARCHIVE_DATA[idx];
+        if (tabData && !tab.querySelector('.zz-year-count')) {
+          tab.textContent = '';
+          const yearSpan = document.createElement('span');
+          yearSpan.textContent = tabData.year;
+          const countSpan = document.createElement('span');
+          countSpan.className = 'zz-year-count';
+          countSpan.textContent = pad2(tabData.events.length);
+          tab.append(yearSpan, countSpan);
+        }
         tab.classList.toggle('is-active', isActive);
         tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
       });
@@ -777,7 +920,7 @@ class MatagiApp {
         item.className = `zz-item ${isOdd ? 'is-odd' : 'is-even'}${isPressOnly ? ' is-press-only' : ''}`;
         item.dataset.eventIndex = String(idx);
 
-        // 중앙 스파인 2단 대형 숫자
+        // 中央スパインの2段日付バッジ
         const numParts = String(ev.monthNum).split('.');
         const topDigits = numParts[0].slice(0, 2);
         const bottomDigits = numParts[1] ? numParts[1].slice(0, 2) : yearShort;
@@ -794,7 +937,7 @@ class MatagiApp {
         stackedNum.append(topSpan, bottomSpan);
         spineCell.appendChild(stackedNum);
 
-        // 사진 또는 프레스 카드 컬럼
+        // 写真またはプレスカードカラム
         const photoCol = document.createElement('div');
         photoCol.className = 'zz-photo-col';
 
@@ -853,7 +996,7 @@ class MatagiApp {
           });
         }
 
-        // 텍스트 컬럼
+        // テキストカラム
         const textCol = document.createElement('div');
         textCol.className = 'zz-text-col';
 
@@ -862,7 +1005,7 @@ class MatagiApp {
         kickerEl.textContent = `${yearData.year}.${ev.monthNum} // ${ev.tag}`;
 
         const headingEl = document.createElement('h4');
-        headingEl.textContent = ev.title;
+        renderFormattedTitle(headingEl, ev.title);
 
         const descEl = document.createElement('p');
         descEl.textContent = ev.description;
@@ -918,7 +1061,7 @@ class MatagiApp {
       }
     };
 
-    // 03 HISTORY 전용 우측 < 네비 호출/닫기 토글
+    // 03 HISTORY 専用 右ナビ（<）の開閉トグル
     const setHistoryNavOpen = (open) => {
       document.body.classList.toggle('is-history-nav-open', open);
       if (navRevealBtn) {
@@ -939,11 +1082,17 @@ class MatagiApp {
     document.querySelectorAll('a[href^="#"]').forEach((anchorLink) => {
       anchorLink.addEventListener('click', (e) => {
         const href = anchorLink.getAttribute('href');
-        navAnchorJumpingUntil = performance.now() + 2500;
+        const clickNow = performance.now();
+        navAnchorClickTime = clickNow;
+        navAnchorJumpingUntil = clickNow + 1800;
+        clearWheelTimers();
+        gestureLocked = false;
+        wheelControlActive = false;
+        wheelAccum = 0;
         setHistoryNavOpen(false);
         if (href === '#') {
           e.preventDefault();
-          suppressScrollSyncUntil = performance.now() + 2500;
+          suppressScrollSyncUntil = clickNow + 1800;
           if (isModalOpen()) closeZigzagModal();
           window.scrollTo({
             top: 0,
@@ -1361,7 +1510,7 @@ class MatagiApp {
       });
     }
 
-    // data.js의 전 연도 실제 활동 사진을 전체 아카이브 풀스크린 갤러리에 자동 렌더링
+    // data.js の全年度活動写真をフルスクリーン・フォトアーカイブへ自動レンダリング
     const vaultItems = [];
     const yearCounts = {};
     if (fullModalGrid && this.data.history.length) {
@@ -1421,7 +1570,7 @@ class MatagiApp {
           dateSpan.textContent = entry.date;
 
           const titleEl = document.createElement('h4');
-          titleEl.textContent = entry.title;
+          renderFormattedTitle(titleEl, entry.title);
 
           item.append(thumb, dateSpan, titleEl);
 
@@ -1441,7 +1590,7 @@ class MatagiApp {
         });
       });
 
-      // 필터 탭에 각 연도 사진 수 표시
+      // 各年度フィルタータブに写真枚数バッジを表示
       filterBtns.forEach((btn) => {
         const y = btn.getAttribute('data-filter-year');
         const count = y === 'all' ? vaultItems.length : (yearCounts[y] || 0);
