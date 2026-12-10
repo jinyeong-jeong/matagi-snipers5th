@@ -204,6 +204,7 @@ class MatagiApp {
   constructor() {
     this.navProgressBar = document.getElementById('navProgressBar');
     this.navEditorialItems = document.querySelectorAll('.nav-editorial-item');
+    this.spNavItems = document.querySelectorAll('.sp-nav-item');
     this.prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.data = window.MATAGI_DATA || { history: [], roster: [] };
 
@@ -211,24 +212,84 @@ class MatagiApp {
   }
 
   init() {
+    this.setupMobileMenu();
     this.setupSectionObserver();
     this.setupScrollReveal();
     this.setupHistoryScopeDial();
     this.setupRosterInterviewSelector();
     this.setupArchiveBoard();
+    this.setupSupportersExpand();
   }
 
   updateBodyScrollLock() {
     const historyModal = document.getElementById('historyZigzagModal');
     const lightbox = document.getElementById('archiveLightbox');
     const fullModal = document.getElementById('fullArchiveModal');
+    const spDrawer = document.getElementById('spNavDrawer');
     const anyModalOpen = Boolean(
       (historyModal && historyModal.classList.contains('is-open')) ||
       (lightbox && !lightbox.hasAttribute('hidden')) ||
-      (fullModal && !fullModal.hasAttribute('hidden'))
+      (fullModal && !fullModal.hasAttribute('hidden')) ||
+      (spDrawer && !spDrawer.hasAttribute('hidden'))
     );
     document.body.classList.toggle('is-detail-modal-open', anyModalOpen);
     document.documentElement.style.overflow = anyModalOpen ? 'hidden' : '';
+  }
+
+  setupMobileMenu() {
+    const menuBtn = document.getElementById('spMenuBtn');
+    const drawer = document.getElementById('spNavDrawer');
+    const closeBtn = document.getElementById('spNavCloseBtn');
+    if (!menuBtn || !drawer) return;
+
+    const openDrawer = () => {
+      drawer.removeAttribute('hidden');
+      menuBtn.setAttribute('aria-expanded', 'true');
+      menuBtn.setAttribute('aria-label', 'メニューを閉じる');
+      this.updateBodyScrollLock();
+      window.requestAnimationFrame(() => {
+        drawer.classList.add('is-open');
+        if (closeBtn) closeBtn.focus();
+      });
+    };
+
+    const closeDrawer = (restoreFocus = false) => {
+      if (drawer.hasAttribute('hidden')) return;
+      drawer.classList.remove('is-open');
+      drawer.setAttribute('hidden', '');
+      menuBtn.setAttribute('aria-expanded', 'false');
+      menuBtn.setAttribute('aria-label', 'メニューを開く');
+      this.updateBodyScrollLock();
+      if (restoreFocus) menuBtn.focus();
+    };
+
+    menuBtn.addEventListener('click', () => {
+      if (drawer.hasAttribute('hidden')) {
+        openDrawer();
+      } else {
+        closeDrawer(true);
+      }
+    });
+
+    if (closeBtn) {
+      closeBtn.addEventListener('click', () => closeDrawer(true));
+    }
+
+    drawer.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener('click', () => closeDrawer(false));
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !drawer.hasAttribute('hidden')) {
+        closeDrawer(true);
+      }
+    });
+
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 1025 && !drawer.hasAttribute('hidden')) {
+        closeDrawer(false);
+      }
+    }, { passive: true });
   }
 
   setupScrollReveal() {
@@ -251,7 +312,7 @@ class MatagiApp {
       },
       {
         section: '#sec-crowdfunding',
-        selectors: ['.supporters-header-wrap', '.patron-marquee-stage']
+        selectors: ['.supporters-header-wrap']
       },
       {
         section: '#sec-goods',
@@ -356,6 +417,9 @@ class MatagiApp {
         const isCurrent = item.getAttribute('data-target') === id;
         item.classList.toggle('is-active', isCurrent);
         if (isCurrent) activeItem = item;
+      });
+      this.spNavItems.forEach((item) => {
+        item.classList.toggle('is-active', item.getAttribute('data-target') === id);
       });
 
       if (this.navProgressBar && activeItem && navTrack) {
@@ -566,7 +630,7 @@ class MatagiApp {
 
         const encodedHeroUrl = encodeURI(item.heroImageUrl);
         if (idx > 0) {
-          imgEl.src = encodedHeroUrl;
+          imgEl.dataset.lazySrc = encodedHeroUrl;
           bgLayer.insertBefore(imgEl, wideFallback || null);
         } else {
           const currentAttrSrc = imgEl.getAttribute('src') || '';
@@ -579,6 +643,30 @@ class MatagiApp {
         }
         heroSlideImgs.push(imgEl);
       });
+    }
+
+    // 2022〜2026 の背景ビジュアルは 03 HISTORY 付近に近づいた時点で一括プリロード（初回表示を軽量化）
+    let heroSlidesHydrated = false;
+    const hydrateHeroSlides = () => {
+      if (heroSlidesHydrated) return;
+      heroSlidesHydrated = true;
+      heroSlideImgs.forEach((slideEl) => {
+        if (slideEl && slideEl.tagName === 'IMG' && slideEl.dataset.lazySrc) {
+          slideEl.src = slideEl.dataset.lazySrc;
+          delete slideEl.dataset.lazySrc;
+        }
+      });
+    };
+    if ('IntersectionObserver' in window) {
+      const heroPreloadObserver = new IntersectionObserver((entries, obs) => {
+        if (entries.some((entry) => entry.isIntersecting)) {
+          hydrateHeroSlides();
+          obs.disconnect();
+        }
+      }, { rootMargin: '800px 0px' });
+      heroPreloadObserver.observe(section);
+    } else {
+      hydrateHeroSlides();
     }
 
     const getScrollYForYear = (idx) => {
@@ -599,7 +687,37 @@ class MatagiApp {
       });
     };
 
-    // 左サイド年度インデックス／モバイル横タブボタンを生成
+    // 左サイド年度インデックス／モバイル6等分プログレスタイムラインを生成
+    const MOBILE_AUTO_MS = 4200;
+    let mobileAutoTimer = null;
+    let isMobileInView = false;
+
+    const stopMobileAutoSlide = () => {
+      if (mobileAutoTimer) {
+        window.clearTimeout(mobileAutoTimer);
+        mobileAutoTimer = null;
+      }
+      section.classList.add('is-auto-paused');
+    };
+
+    const scheduleMobileAutoSlide = () => {
+      if (mobileAutoTimer) {
+        window.clearTimeout(mobileAutoTimer);
+        mobileAutoTimer = null;
+      }
+      if (isDesktopSticky() || !isMobileInView || isModalOpen() || this.prefersReducedMotion || document.hidden) {
+        section.classList.add('is-auto-paused');
+        return;
+      }
+      section.classList.remove('is-auto-paused');
+      mobileAutoTimer = window.setTimeout(() => {
+        mobileAutoTimer = null;
+        if (isDesktopSticky() || !isMobileInView || isModalOpen() || document.hidden) return;
+        selectYear((activeYearIdx + 1) % totalYears, true);
+        scheduleMobileAutoSlide();
+      }, MOBILE_AUTO_MS);
+    };
+
     arcItemsWrap.innerHTML = '';
     const yearDialButtons = HISTORY_ARCHIVE_DATA.map((item, idx) => {
       const btn = document.createElement('button');
@@ -612,8 +730,16 @@ class MatagiApp {
       idxSpan.className = 'history-arc-idx';
       idxSpan.textContent = pad2(idx + 1);
       const yearSpan = document.createElement('span');
+      yearSpan.className = 'history-arc-year';
       yearSpan.textContent = item.year;
-      btn.append(idxSpan, yearSpan);
+      const barSpan = document.createElement('span');
+      barSpan.className = 'history-arc-bar';
+      barSpan.setAttribute('aria-hidden', 'true');
+      const barFill = document.createElement('span');
+      barFill.className = 'history-arc-bar-fill';
+      barSpan.appendChild(barFill);
+
+      btn.append(idxSpan, yearSpan, barSpan);
 
       btn.addEventListener('click', () => {
         clearWheelTimers();
@@ -623,6 +749,8 @@ class MatagiApp {
         selectYear(idx, true);
         if (isDesktopSticky()) {
           syncWindowScrollToYear(idx, true);
+        } else {
+          scheduleMobileAutoSlide();
         }
       });
       arcItemsWrap.appendChild(btn);
@@ -632,14 +760,24 @@ class MatagiApp {
     const updateYearRailState = () => {
       yearDialButtons.forEach((btn, idx) => {
         const isActive = idx === activeYearIdx;
+        btn.classList.toggle('is-passed', idx < activeYearIdx);
         btn.classList.toggle('is-active', isActive);
         btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
         btn.tabIndex = 0;
+
+        // SP 自動スライド用プログレスアニメーションを先頭から再始動
+        const fill = btn.querySelector('.history-arc-bar-fill');
+        if (fill && isActive && !isDesktopSticky()) {
+          fill.style.animation = 'none';
+          void fill.offsetWidth;
+          fill.style.animation = '';
+        }
       });
     };
 
     const selectYear = (yearIdx, animate = true) => {
       const clamped = Math.max(0, Math.min(totalYears - 1, yearIdx));
+      if (clamped > 0) hydrateHeroSlides();
       if (animate && clamped === activeYearIdx) return;
       activeYearIdx = clamped;
 
@@ -653,7 +791,7 @@ class MatagiApp {
       if (summaryEl) summaryEl.textContent = data.summary;
       if (yearCounterEl) yearCounterEl.textContent = `${pad2(clamped + 1)} / ${pad2(totalYears)}`;
       if (ctaLabelPc) ctaLabelPc.textContent = `${data.year}年の活動記録を見る（全${data.events.length}件）`;
-      if (ctaLabelSp) ctaLabelSp.textContent = `活動詳細を見る（全${data.events.length}件）`;
+      if (ctaLabelSp) ctaLabelSp.textContent = `${data.year}年の活動記録を見る（全${data.events.length}件）`;
       if (fallbackKicker) fallbackKicker.textContent = data.badge;
       if (fallbackYear) fallbackYear.textContent = data.year;
 
@@ -904,6 +1042,9 @@ class MatagiApp {
         }
         tab.classList.toggle('is-active', isActive);
         tab.setAttribute('aria-selected', isActive ? 'true' : 'false');
+        if (isActive && typeof tab.scrollIntoView === 'function') {
+          tab.scrollIntoView({ inline: 'center', block: 'nearest' });
+        }
       });
 
       scrollTrack.innerHTML = '';
@@ -946,7 +1087,7 @@ class MatagiApp {
           pressCard.className = 'zz-press-plaque';
           const metaEl = document.createElement('span');
           metaEl.className = 'zz-press-meta';
-          metaEl.textContent = ev.pressCategory || 'MEDIA COVERAGE // PRINT';
+          metaEl.textContent = ev.pressCategory || 'MEDIA COVERAGE · PRINT';
           const outletEl = document.createElement('strong');
           outletEl.className = 'zz-press-outlet';
           outletEl.textContent = ev.pressOutlet || ev.tag;
@@ -979,7 +1120,7 @@ class MatagiApp {
             const pendingEl = document.createElement('div');
             pendingEl.className = 'zz-photo-pending';
             const pendingTitle = document.createElement('strong');
-            pendingTitle.textContent = `${yearData.year}.${ev.monthNum} // ${ev.tag}`;
+            pendingTitle.textContent = `${yearData.year}.${ev.monthNum} · ${ev.tag}`;
             const pendingSub = document.createElement('span');
             pendingSub.textContent = 'OFFICIAL ARCHIVE — PHOTO SLOT';
             pendingEl.append(pendingTitle, pendingSub);
@@ -1002,7 +1143,7 @@ class MatagiApp {
 
         const kickerEl = document.createElement('span');
         kickerEl.className = 'zz-kicker';
-        kickerEl.textContent = `${yearData.year}.${ev.monthNum} // ${ev.tag}`;
+        kickerEl.textContent = `${yearData.year}.${ev.monthNum} · ${ev.tag}`;
 
         const headingEl = document.createElement('h4');
         renderFormattedTitle(headingEl, ev.title);
@@ -1045,6 +1186,7 @@ class MatagiApp {
     const isModalOpen = () => modal.classList.contains('is-open');
 
     const openZigzagModal = () => {
+      stopMobileAutoSlide();
       modalOpenedYearIdx = activeYearIdx;
       renderZigzagModalYear(activeYearIdx);
       modal.classList.add('is-open');
@@ -1058,8 +1200,55 @@ class MatagiApp {
       this.updateBodyScrollLock();
       if (activeYearIdx !== modalOpenedYearIdx && isDesktopSticky()) {
         syncWindowScrollToYear(activeYearIdx, false);
+      } else if (!isDesktopSticky()) {
+        scheduleMobileAutoSlide();
       }
     };
+
+    // SP 専用：03 HISTORY 表示中のみ自動スライド＆写真スワイプ／タップ詳細表示
+    if ('IntersectionObserver' in window) {
+      const mobileAutoObserver = new IntersectionObserver((entries) => {
+        isMobileInView = entries.some((entry) => entry.isIntersecting);
+        if (isMobileInView && !isDesktopSticky()) {
+          hydrateHeroSlides();
+          scheduleMobileAutoSlide();
+        } else {
+          stopMobileAutoSlide();
+        }
+      }, { threshold: 0.25 });
+      mobileAutoObserver.observe(section);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) {
+        stopMobileAutoSlide();
+      } else if (!isDesktopSticky() && isMobileInView) {
+        scheduleMobileAutoSlide();
+      }
+    });
+
+    if (bgLayer) {
+      let spTouchStartX = 0;
+      let spTouchStartY = 0;
+      bgLayer.addEventListener('touchstart', (e) => {
+        if (isDesktopSticky() || e.touches.length !== 1) return;
+        spTouchStartX = e.touches[0].clientX;
+        spTouchStartY = e.touches[0].clientY;
+      }, { passive: true });
+
+      bgLayer.addEventListener('touchend', (e) => {
+        if (isDesktopSticky() || !e.changedTouches.length) return;
+        const dx = e.changedTouches[0].clientX - spTouchStartX;
+        const dy = e.changedTouches[0].clientY - spTouchStartY;
+        if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) {
+          const nextIdx = (activeYearIdx + (dx < 0 ? 1 : -1) + totalYears) % totalYears;
+          selectYear(nextIdx, true);
+          scheduleMobileAutoSlide();
+        } else if (Math.abs(dx) < 12 && Math.abs(dy) < 12) {
+          openZigzagModal();
+        }
+      }, { passive: true });
+    }
 
     // 03 HISTORY 専用 右ナビ（<）の開閉トグル
     const setHistoryNavOpen = (open) => {
@@ -1491,30 +1680,24 @@ class MatagiApp {
         if (Math.abs(dx) >= 44) stepLightbox(dx < 0 ? 1 : -1);
       }, { passive: true });
 
-      const bentoEntries = allCards.map((card) => {
-        const imgEl = card.querySelector('.polaroid-photo-box img');
-        const dateText = card.querySelector('.polaroid-date')?.textContent?.trim() || '';
-        const titleText = card.querySelector('.polaroid-hand-note')?.textContent?.trim()
-          || card.getAttribute('data-photo-title') || '';
-        return {
-          url: imgEl ? imgEl.src : '',
-          date: dateText,
-          title: titleText
+      // 06 ARCHIVES の各写真カード自体をクリック／タップで全年度フォトアーカイブを開く
+      allCards.forEach((card) => {
+        const openArchiveFromCard = () => {
+          if (openFullBtn) openFullBtn.click();
         };
-      });
-
-      allCards.forEach((card, idx) => {
-        const openCard = () => openPhotoGallery(bentoEntries, idx);
-        card.addEventListener('click', openCard);
-        bindActivateKey(card, openCard);
+        card.addEventListener('click', openArchiveFromCard);
+        bindActivateKey(card, openArchiveFromCard);
       });
     }
 
-    // data.js の全年度活動写真をフルスクリーン・フォトアーカイブへ自動レンダリング
+    // data.js の全年度活動写真データを集計（DOM 生成はモーダル初回オープン時に遅延実行）
+    const archiveEntries = [];
     const vaultItems = [];
     const yearCounts = {};
+    let isVaultRendered = false;
+    let activeFilterYear = 'all';
+
     if (fullModalGrid && this.data.history.length) {
-      fullModalGrid.innerHTML = '';
       const seenUrls = new Set();
 
       this.data.history.forEach((yearBlock) => {
@@ -1537,7 +1720,8 @@ class MatagiApp {
           });
         });
 
-        if (yearBlock.heroImageUrl && !seenUrls.has(yearBlock.heroImageUrl)) {
+        // イベント一覧に含まれない独立ヒーロー写真のみ先頭に追加（重複掲載を防止）
+        if (yearBlock.includeHeroInArchive && yearBlock.heroImageUrl && !seenUrls.has(yearBlock.heroImageUrl)) {
           seenUrls.add(yearBlock.heroImageUrl);
           entries.unshift({
             year: yearBlock.year,
@@ -1548,52 +1732,33 @@ class MatagiApp {
         }
 
         yearCounts[yearBlock.year] = entries.length;
-
-        entries.forEach((entry) => {
-          const item = document.createElement('div');
-          item.className = 'archive-vault-item';
-          item.tabIndex = 0;
-          item.setAttribute('role', 'button');
-          item.dataset.year = entry.year;
-
-          const thumb = document.createElement('div');
-          thumb.className = 'vault-thumb';
-          const img = document.createElement('img');
-          img.src = encodeURI(entry.url);
-          img.alt = `${entry.date} ${entry.title}`;
-          img.loading = 'lazy';
-          img.decoding = 'async';
-          thumb.appendChild(img);
-
-          const dateSpan = document.createElement('span');
-          dateSpan.className = 'vault-date';
-          dateSpan.textContent = entry.date;
-
-          const titleEl = document.createElement('h4');
-          renderFormattedTitle(titleEl, entry.title);
-
-          item.append(thumb, dateSpan, titleEl);
-
-          const vaultEntry = { ...entry, url: encodeURI(entry.url) };
-          const openVaultItem = () => {
-            const visibleEntries = vaultItems
-              .filter((v) => !v.el.hasAttribute('hidden'))
-              .map((v) => v.entry);
-            const targetIdx = visibleEntries.indexOf(vaultEntry);
-            openPhotoGallery(visibleEntries, Math.max(0, targetIdx));
-          };
-          item.addEventListener('click', openVaultItem);
-          bindActivateKey(item, openVaultItem);
-
-          fullModalGrid.appendChild(item);
-          vaultItems.push({ el: item, entry: vaultEntry });
-        });
+        archiveEntries.push(...entries);
       });
+
+      // SP 2×2 プレビューの4枚目カードに残り枚数オーバーレイ（+N / ALL PHOTOS）を動的挿入
+      const fourthPhotoBox = allCards[3] && allCards[3].querySelector('.polaroid-photo-box');
+      if (fourthPhotoBox && archiveEntries.length > 3 && !fourthPhotoBox.querySelector('.sp-archive-more-overlay')) {
+        const moreCount = archiveEntries.length - 3;
+        const overlay = document.createElement('div');
+        overlay.className = 'sp-archive-more-overlay';
+        overlay.setAttribute('aria-hidden', 'true');
+
+        const countEl = document.createElement('span');
+        countEl.className = 'sp-archive-more-count';
+        countEl.textContent = `+${moreCount}`;
+
+        const labelEl = document.createElement('span');
+        labelEl.className = 'sp-archive-more-label';
+        labelEl.textContent = 'ALL PHOTOS →';
+
+        overlay.append(countEl, labelEl);
+        fourthPhotoBox.appendChild(overlay);
+      }
 
       // 各年度フィルタータブに写真枚数バッジを表示
       filterBtns.forEach((btn) => {
         const y = btn.getAttribute('data-filter-year');
-        const count = y === 'all' ? vaultItems.length : (yearCounts[y] || 0);
+        const count = y === 'all' ? archiveEntries.length : (yearCounts[y] || 0);
         const label = y === 'all' ? 'ALL' : y;
         btn.innerHTML = '';
         const labelSpan = document.createElement('span');
@@ -1605,8 +1770,70 @@ class MatagiApp {
       });
     }
 
+    const applyVaultFilter = (year) => {
+      activeFilterYear = year;
+      vaultItems.forEach(({ el }) => {
+        if (year === 'all' || el.getAttribute('data-year') === year) {
+          el.removeAttribute('hidden');
+        } else {
+          el.setAttribute('hidden', '');
+        }
+      });
+    };
+
+    const ensureVaultRendered = () => {
+      if (isVaultRendered || !fullModalGrid) return;
+      isVaultRendered = true;
+      fullModalGrid.innerHTML = '';
+      const frag = document.createDocumentFragment();
+
+      archiveEntries.forEach((entry) => {
+        const item = document.createElement('div');
+        item.className = 'archive-vault-item';
+        item.tabIndex = 0;
+        item.setAttribute('role', 'button');
+        item.dataset.year = entry.year;
+
+        const thumb = document.createElement('div');
+        thumb.className = 'vault-thumb';
+        const img = document.createElement('img');
+        img.src = encodeURI(entry.url);
+        img.alt = `${entry.date} ${entry.title}`;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        thumb.appendChild(img);
+
+        const dateSpan = document.createElement('span');
+        dateSpan.className = 'vault-date';
+        dateSpan.textContent = entry.date;
+
+        const titleEl = document.createElement('h4');
+        renderFormattedTitle(titleEl, entry.title);
+
+        item.append(thumb, dateSpan, titleEl);
+
+        const vaultEntry = { ...entry, url: encodeURI(entry.url) };
+        const openVaultItem = () => {
+          const visibleEntries = vaultItems
+            .filter((v) => !v.el.hasAttribute('hidden'))
+            .map((v) => v.entry);
+          const targetIdx = visibleEntries.indexOf(vaultEntry);
+          openPhotoGallery(visibleEntries, Math.max(0, targetIdx));
+        };
+        item.addEventListener('click', openVaultItem);
+        bindActivateKey(item, openVaultItem);
+
+        frag.appendChild(item);
+        vaultItems.push({ el: item, entry: vaultEntry });
+      });
+
+      fullModalGrid.appendChild(frag);
+      applyVaultFilter(activeFilterYear);
+    };
+
     if (openFullBtn && fullModal) {
       openFullBtn.addEventListener('click', () => {
+        ensureVaultRendered();
         fullModal.removeAttribute('hidden');
         this.updateBodyScrollLock();
       });
@@ -1622,14 +1849,7 @@ class MatagiApp {
             b.classList.toggle('is-active', isSelected);
             b.setAttribute('aria-selected', isSelected ? 'true' : 'false');
           });
-
-          vaultItems.forEach(({ el }) => {
-            if (year === 'all' || el.getAttribute('data-year') === year) {
-              el.removeAttribute('hidden');
-            } else {
-              el.setAttribute('hidden', '');
-            }
-          });
+          applyVaultFilter(year);
         });
       });
     }
@@ -1649,6 +1869,49 @@ class MatagiApp {
       if (e.key === 'Escape' && fullModal && !fullModal.hasAttribute('hidden')) {
         closeFullModal();
       }
+    });
+  }
+
+  // SP 専用：サポーター人数が12名を超える場合に折りたたみ／展開トグルを有効化
+  setupSupportersExpand() {
+    const stage = document.querySelector('#sec-crowdfunding .patron-marquee-stage');
+    const toggleWrap = document.getElementById('spSupportersToggleWrap');
+    const toggleBtn = document.getElementById('spSupportersToggleBtn');
+    const toggleLabel = document.getElementById('spSupportersToggleLabel');
+    if (!stage || !toggleWrap || !toggleBtn || !toggleLabel) return;
+
+    const realChips = Array.from(
+      stage.querySelectorAll('.patron-tag-chip:not([aria-hidden="true"]):not(.is-stamp):not(.is-accent)')
+    );
+    const INITIAL_VISIBLE = 12;
+
+    if (realChips.length <= INITIAL_VISIBLE) {
+      toggleWrap.setAttribute('hidden', '');
+      return;
+    }
+
+    realChips.forEach((chip, idx) => {
+      if (idx >= INITIAL_VISIBLE) {
+        chip.classList.add('is-sp-extra');
+      }
+    });
+
+    const totalCount = realChips.length;
+    const setExpanded = (expanded) => {
+      stage.classList.toggle('is-sp-expanded', expanded);
+      toggleBtn.classList.toggle('is-expanded', expanded);
+      toggleBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+      toggleLabel.textContent = expanded
+        ? '表示を折りたたむ'
+        : `すべてのサポーターを見る（全${totalCount}名）`;
+    };
+
+    toggleWrap.removeAttribute('hidden');
+    setExpanded(false);
+
+    toggleBtn.addEventListener('click', () => {
+      const isCurrentlyExpanded = stage.classList.contains('is-sp-expanded');
+      setExpanded(!isCurrentlyExpanded);
     });
   }
 }

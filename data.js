@@ -12,6 +12,7 @@ window.MATAGI_DATA = {
       headline: 'チーム創設と新たな挑戦の始まり',
       summary: '秋田の株式会社S2が日本初のシニアプロeスポーツチームを発足。平均年齢69歳の1期生8名が基礎訓練から挑み、国内外メディアの注目を集めた原点の一年。',
       heroImageUrl: './img/21活動/history_2021.webp',
+      includeHeroInArchive: true,
       heroPosition: 'center 52%',
       events: [
         {
@@ -26,7 +27,7 @@ window.MATAGI_DATA = {
           tag: '1ST GEN',
           isPressNote: true,
           pressOutlet: '1期創設メンバー8名',
-          pressCategory: 'FOUNDING ROSTER // TRAINING',
+          pressCategory: 'FOUNDING ROSTER · TRAINING',
           pressBadge: '平均年齢69歳',
           title: '1期創設メンバー8名合流＆基礎訓練スタート',
           description: '60代〜70代の創設メンバー8名（平均年齢69歳）が集結。PCの基本操作やマウス・キーボード操作の基礎から一歩ずつプロへの道を歩み始める。'
@@ -36,7 +37,7 @@ window.MATAGI_DATA = {
           tag: 'DOMESTIC PRESS',
           isPressNote: true,
           pressOutlet: '4Gamer・ファミ通・秋田魁新報',
-          pressCategory: 'DOMESTIC MEDIA // PRESS',
+          pressCategory: 'DOMESTIC MEDIA · PRESS',
           pressBadge: '国内主要媒体掲載',
           title: '4Gamer・ファミ通・秋田魁新報など国内主要媒体で多数掲載',
           description: '地元紙・秋田魁新報をはじめ、国内主要ゲームメディア（4Gamer、ファミ通等）で創設インタビューが相次ぎ掲載され、全国から大きな注目を集める。'
@@ -46,7 +47,7 @@ window.MATAGI_DATA = {
           tag: 'GLOBAL PRESS',
           isPressNote: true,
           pressOutlet: 'SCMP・Kotaku',
-          pressCategory: 'GLOBAL MEDIA // TRAINING',
+          pressCategory: 'GLOBAL MEDIA · TRAINING',
           pressBadge: '海外メディア注目',
           title: '初期タイトル訓練開始と海外メディアからの注目',
           description: '『Fortnite』『Apex Legends』等で本格的な練習を開始。創設直後から香港SCMPやKotakuなど海外主要メディアにも「日本初のシニアプロチーム」として紹介される。'
@@ -56,12 +57,12 @@ window.MATAGI_DATA = {
     {
       year: '2022',
       badge: '2022 — 2ND YEAR',
-      period: '2022.09 // 1ST ANNIVERSARY',
+      period: '2022.09 · 1ST ANNIVERSARY',
       headline: '創設1周年を迎え、主力タイトル『VALORANT』へ本格転向',
       summary: '発足1周年の節目に、チーム連携と戦略性が求められるタクティカルFPS『VALORANT』を主力タイトルに確定。世界基準の競技シーンへ向けた新たな挑戦が幕を開ける。',
       heroImageUrl: '',
       heroTypoVisual: {
-        kicker: '2022.09 // 1ST ANNIVERSARY',
+        kicker: '2022.09 · 1ST ANNIVERSARY',
         prefix: 'SHIFT TO',
         main: 'VALORANT',
         sub: 'TACTICAL FPS ERA — MATAGI SNIPERS'
@@ -72,7 +73,7 @@ window.MATAGI_DATA = {
           tag: 'VALORANT',
           isPressNote: true,
           pressOutlet: 'VALORANT転向',
-          pressCategory: 'MAIN TITLE // TACTICAL FPS',
+          pressCategory: 'MAIN TITLE · TACTICAL FPS',
           pressBadge: '本格戦術練習',
           title: '主力タイトル『VALORANT』へ転向＆本格戦術練習スタート',
           description: '創設1周年を節目に、チーム単位の連携と戦略が鍵を握るタクティカルFPS『VALORANT』を主力タイトルに確定。本格的な戦術研究とスクリム（練習試合）へ突入。'
@@ -82,7 +83,7 @@ window.MATAGI_DATA = {
           tag: '1ST ANNIV.',
           isPressNote: true,
           pressOutlet: '創設1周年記念',
-          pressCategory: 'SPECIAL PROGRAM // INTERVIEW',
+          pressCategory: 'SPECIAL PROGRAM · INTERVIEW',
           pressBadge: '特別番組配信',
           title: '創設1周年記念特別番組＆メンバーインタビュー公開',
           description: 'チーム発足1周年を記念した特別番組を配信。激動の1年を駆け抜けた創設メンバーたちの挑戦の軌跡と本音インタビューを公開し、全国へ発信。'
@@ -95,7 +96,7 @@ window.MATAGI_DATA = {
       period: '2023.03 – 2023.09',
       headline: '初の自主主催大会「マタギスナイパーズカップ」開催',
       summary: 'チームの長年の目標だった初の自主主催大会「マタギスナイパーズカップ」を開催し、全国の若年層プレイヤーとの世代を超えた対戦を実現。内閣官房「冬のDigi田甲子園」本選進出・政府事例集掲載や「ゆるe」出演など、対外的な実績を大きく広げた。',
-      heroImageUrl: './img/23活動/2023_03.webp',
+      heroImageUrl: './img/23活動/2023_02.webp',
       heroTone: 'light',
       heroPosition: 'center 42%',
       events: [
@@ -104,7 +105,7 @@ window.MATAGI_DATA = {
           tag: 'DIGIDEN',
           isPressNote: true,
           pressOutlet: '冬のDigi田甲子園',
-          pressCategory: '内閣官房 // 政府事例集掲載',
+          pressCategory: '内閣官房 · 政府事例集掲載',
           pressBadge: '本選進出・9位',
           title: '内閣官房「冬のDigi田甲子園」本選進出＆政府事例集掲載',
           description: 'デジタル技術を活用した地域活性化の優良事例として秋田県代表で出場。全国172事例中インターネット投票9位を記録し、政府の優良事例集に掲載される。'
@@ -131,7 +132,7 @@ window.MATAGI_DATA = {
       period: '2024.01 – 2024.11',
       headline: '北広島福祉会キャリアパス支援研修に登壇・講演',
       summary: '社会福祉法人北広島福祉会の研修事業に招かれ、福祉・介護分野とシニアeスポーツの可能性について講演。Xでの439万回再生バイラル、秋田県警の防犯啓発、韓国MBC取材など活動の幅を大きく広げた。',
-      heroImageUrl: './img/24活動/2024_05.jpg',
+      heroImageUrl: './img/24活動/2024_04.webp',
       heroTone: 'light',
       heroPosition: 'center 34%',
       events: [
@@ -140,7 +141,7 @@ window.MATAGI_DATA = {
           tag: '4.39M VIEWS',
           isPressNote: true,
           pressOutlet: '439万回再生突破',
-          pressCategory: 'X（旧Twitter） // VIRAL',
+          pressCategory: 'X（旧Twitter） · VIRAL',
           pressBadge: 'SNS話題',
           title: 'X（旧Twitter）プレイ動画が439万回再生を突破',
           description: '公式アカウントに投稿した『VALORANT』クラッチ（逆転）プレイ動画が439万回超の再生を記録。年齢を超えたスーパープレイが日本全国で爆発的な話題に。'
@@ -150,7 +151,7 @@ window.MATAGI_DATA = {
           tag: 'NATIONAL NETWORK',
           isPressNote: true,
           pressOutlet: '全国シニア交流戦',
-          pressCategory: 'NATIONAL NETWORK // MATCH',
+          pressCategory: 'NATIONAL NETWORK · MATCH',
           pressBadge: '交流戦拡大',
           title: '東京・大阪・福岡など国内他地域シニアチームと交流戦拡大',
           description: '全国各地に誕生したシニアeスポーツチームとの交流戦を積極的に展開し、日本のシニアeスポーツシーン全体の活性化を牽引。'
@@ -196,7 +197,7 @@ window.MATAGI_DATA = {
           tag: 'GUEST EVENT',
           isPressNote: true,
           pressOutlet: '日本薬科大学eスポーツDAY',
-          pressCategory: 'SPECIAL GUEST // EVENT',
+          pressCategory: 'SPECIAL GUEST · EVENT',
           pressBadge: 'ゲスト出演',
           title: '「日本薬科大学eスポーツDAY」スペシャルゲスト出演',
           description: '日本薬科大学主催の「日本薬科大学eスポーツDAY」に特別ゲストとして出演し、多彩な出演者とともにエキシビション企画・世代間交流イベントに参加。'
@@ -321,7 +322,7 @@ window.MATAGI_DATA = {
           tag: 'PRESS',
           isPressNote: true,
           pressOutlet: 'ニッキン',
-          pressCategory: '金融総合専門紙 // 記事掲載',
+          pressCategory: '金融総合専門紙 · 記事掲載',
           title: '金融総合専門紙「ニッキン」に代表インタビュー掲載',
           description: '金融業界専門紙「ニッキン」にて、シニアeスポーツ事業を通じた地域活性化と新たなコミュニティ創出の取り組みが掲載。'
         },
@@ -330,7 +331,7 @@ window.MATAGI_DATA = {
           tag: 'MAGAZINE',
           isPressNote: true,
           pressOutlet: '婦人公論',
-          pressCategory: 'ライフスタイル誌 // 記事掲載',
+          pressCategory: 'ライフスタイル誌 · 記事掲載',
           title: '雑誌「婦人公論」にインタビュー記事掲載',
           description: '中央公論新社のライフスタイル誌「婦人公論」にて、シニア世代がプロとして挑戦し続ける日常とチームの絆が特集。'
         },
@@ -367,7 +368,7 @@ window.MATAGI_DATA = {
           tag: 'NEWSPAPER',
           isPressNote: true,
           pressOutlet: '東京新聞',
-          pressCategory: '新聞紙面 // 記事掲載',
+          pressCategory: '新聞紙面 · 記事掲載',
           title: '「東京新聞」にチーム活動記事が掲載',
           description: '「東京新聞」紙面にて、年齢にとらわれず挑戦を続けるシニアeスポーツ選手の活躍と社会的意義が紹介。'
         },
@@ -465,7 +466,7 @@ window.MATAGI_DATA = {
       cutoutUrl: './img/ひろBoo_prof.webp',
       cutoutPos: 'center top',
       cutoutScale: 0.98,
-      tagBar: '#01 COLLECTED // MATAGI SNIPERS ROSTER',
+      tagBar: 'ROSTER #01 · MATAGI SNIPERS ROSTER',
       qa: [
         {
           q: 'Q. 5年間で最も印象に残る瞬間は？',
@@ -486,7 +487,7 @@ window.MATAGI_DATA = {
       cutoutUrl: './img/mark25_prof.webp',
       cutoutPos: 'center top',
       cutoutScale: 1.05,
-      tagBar: '#02 COLLECTED // MATAGI SNIPERS ROSTER',
+      tagBar: 'ROSTER #02 · MATAGI SNIPERS ROSTER',
       qa: [
         {
           q: 'Q. チーム結成からの一番の変化は？',
@@ -507,7 +508,7 @@ window.MATAGI_DATA = {
       cutoutUrl: './img/NAGI_prof.webp',
       cutoutPos: 'center top',
       cutoutScale: 0.94,
-      tagBar: '#03 COLLECTED // MATAGI SNIPERS ROSTER',
+      tagBar: 'ROSTER #03 · MATAGI SNIPERS ROSTER',
       qa: [
         {
           q: 'Q. eスポーツの魅力とは？',
@@ -528,7 +529,7 @@ window.MATAGI_DATA = {
       cutoutUrl: './img/CaitSith_prof.webp',
       cutoutPos: 'center top',
       cutoutScale: 0.98,
-      tagBar: '#04 COLLECTED // MATAGI SNIPERS ROSTER',
+      tagBar: 'ROSTER #04 · MATAGI SNIPERS ROSTER',
       qa: [
         {
           q: 'Q. 試合中に心がけていることは？',
@@ -548,7 +549,7 @@ window.MATAGI_DATA = {
       isPlaceholder: true,
       catchphrase: '「インタビュー公開準備中 — COMING SOON」',
       cutoutUrl: '',
-      tagBar: '#05 SLOT // MATAGI SNIPERS ROSTER',
+      tagBar: 'ROSTER #05 · MATAGI SNIPERS ROSTER',
       qa: [
         {
           q: 'Q. インタビュー準備中',
@@ -564,7 +565,7 @@ window.MATAGI_DATA = {
       isPlaceholder: true,
       catchphrase: '「インタビュー公開準備中 — COMING SOON」',
       cutoutUrl: '',
-      tagBar: '#06 SLOT // MATAGI SNIPERS ROSTER',
+      tagBar: 'ROSTER #06 · MATAGI SNIPERS ROSTER',
       qa: [
         {
           q: 'Q. インタビュー準備中',

@@ -15,9 +15,9 @@
   <!-- Typography: Tactical Athletic Editorial -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&family=Share+Tech+Mono&family=Shippori+Mincho:wght@500;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="./style.css?v=1.0">
+  <link rel="stylesheet" href="./style.css?v=2.12">
 </head>
 <body class="site-body">
 
@@ -39,13 +39,27 @@
         <span class="header-meta-dot">•</span>
         <span>SENIOR ESPORTS UNIT</span>
       </div>
+
+      <!-- SP・タブレット専用 ハンバーガーメニューボタン -->
+      <button
+        type="button"
+        id="spMenuBtn"
+        class="sp-menu-btn"
+        aria-controls="spNavDrawer"
+        aria-expanded="false"
+        aria-label="メニューを開く"
+      >
+        <span class="sp-menu-bar" aria-hidden="true"></span>
+        <span class="sp-menu-bar" aria-hidden="true"></span>
+        <span class="sp-menu-bar" aria-hidden="true"></span>
+      </button>
     </header>
 
     <!-- Floating Frosted Glass Aside Navigation -->
     <aside class="editorial-nav-aside">
       <div class="editorial-nav-panel">
         <nav class="editorial-nav-list">
-          <div class="nav-index-header">// INDEX</div>
+          <div class="nav-index-header">INDEX</div>
 
           <a href="#sec-home" data-target="sec-home" class="nav-editorial-item">
             <span class="nav-num">01</span> HOME
@@ -88,6 +102,37 @@
         </div>
       </div>
     </aside>
+
+    <!-- SP・タブレット専用 フルスクリーン・ナビゲーションドロワー -->
+    <div id="spNavDrawer" class="sp-nav-drawer" role="dialog" aria-modal="true" aria-label="サイトナビゲーション" hidden>
+      <div class="sp-nav-header">
+        <div>
+          <span class="sp-nav-kicker">MATAGI SNIPERS · 5TH ANNIVERSARY</span>
+          <div class="sp-nav-title">INDEX</div>
+        </div>
+        <button type="button" id="spNavCloseBtn" class="sp-nav-close" aria-label="メニューを閉じる">✕</button>
+      </div>
+
+      <nav class="sp-nav-list" aria-label="モバイルナビゲーション">
+        <a href="#sec-home" data-target="sec-home" class="sp-nav-item"><span class="sp-nav-num">01</span><span>HOME</span></a>
+        <a href="#sec-message" data-target="sec-message" class="sp-nav-item"><span class="sp-nav-num">02</span><span>MESSAGE</span></a>
+        <a href="#sec-history" data-target="sec-history" class="sp-nav-item"><span class="sp-nav-num">03</span><span>HISTORY</span></a>
+        <a href="#sec-interview" data-target="sec-interview" class="sp-nav-item"><span class="sp-nav-num">04</span><span>INTERVIEW</span></a>
+        <a href="#sec-behind" data-target="sec-behind" class="sp-nav-item"><span class="sp-nav-num">05</span><span>UNSORTED NOTES</span></a>
+        <a href="#sec-archives" data-target="sec-archives" class="sp-nav-item"><span class="sp-nav-num">06</span><span>ARCHIVES</span></a>
+        <a href="#sec-partners" data-target="sec-partners" class="sp-nav-item"><span class="sp-nav-num">07</span><span>PARTNERS</span></a>
+        <a href="#sec-crowdfunding" data-target="sec-crowdfunding" class="sp-nav-item"><span class="sp-nav-num">08</span><span>SUPPORTERS</span></a>
+        <a href="#sec-goods" data-target="sec-goods" class="sp-nav-item"><span class="sp-nav-num">09</span><span>GOODS</span></a>
+      </nav>
+
+      <div class="sp-nav-footer">
+        <a href="https://matagi-snps.com" target="_blank" rel="noopener noreferrer" class="sp-nav-external">
+          <span>OFFICIAL SITE</span>
+          <span aria-hidden="true">↗</span>
+        </a>
+        <p class="sp-nav-meta">EST. 2021 AKITA, JAPAN · SENIOR ESPORTS UNIT</p>
+      </div>
+    </div>
 
     <!-- [SECTION 01] HOME // UNIFIED HERO -->
     <section id="sec-home" data-theme="dark" class="hero-section">
@@ -304,12 +349,11 @@
             <!-- [PART 01-A] 初代GM 尾形 夢想 -->
             <article class="iv-white-box">
               <div class="iv-gm-meta-col">
-                <span class="iv-gm-num" aria-hidden="true">01</span>
                 <div class="commander-meta-row">
                   <span class="commander-badge">FIRST GM</span>
                   <span class="commander-year">2021 — 2023</span>
                 </div>
-                <h4 class="commander-name">初代GM<br>緒方 無双</h4>
+                <h4 class="commander-name"><span class="commander-role">初代GM</span>緒方 無双</h4>
               </div>
               <div class="iv-gm-content-col">
                 <blockquote class="commander-quote">
@@ -330,12 +374,11 @@
             <!-- [PART 01-B] 現GM・オーナー 須藤 晃平 -->
             <article class="iv-white-box">
               <div class="iv-gm-meta-col">
-                <span class="iv-gm-num" aria-hidden="true">02</span>
                 <div class="commander-meta-row">
                   <span class="commander-badge">OWNER &amp; CURRENT GM</span>
                   <span class="commander-year">2021 — 2026</span>
                 </div>
-                <h4 class="commander-name">現GM 兼 オーナー<br>須藤 晃平</h4>
+                <h4 class="commander-name"><span class="commander-role">現GM 兼 オーナー</span>須藤 晃平</h4>
               </div>
               <div class="iv-gm-content-col">
                 <blockquote class="commander-quote">
@@ -403,7 +446,7 @@
               <div class="iv-dossier-identity">
                 <div class="iv-speech-top-row">
                   <span class="iv-showcase-badge" id="ivShowcaseBadge">HUNTER #01</span>
-                  <span class="iv-speech-tag" id="ivShowcaseTagText">#01 COLLECTED // MATAGI SNIPERS ROSTER</span>
+                  <span class="iv-speech-tag" id="ivShowcaseTagText">ROSTER #01 · MATAGI SNIPERS</span>
                 </div>
 
                 <h4 class="iv-showcase-name" id="ivShowcaseName">ひろ　Boo</h4>
@@ -448,7 +491,7 @@
           <!-- [NOTE 01] LOGO EVOLUTION（新旧ロゴの変遷） -->
           <article class="unsorted-note-block">
             <div class="note-block-header">
-              <span class="note-index-pill">NOTE 01 // LOGO EVOLUTION</span>
+              <span class="note-index-pill">NOTE 01 · LOGO EVOLUTION</span>
               <span class="note-ja-label">新旧ロゴ変遷</span>
             </div>
             <h3 class="behind-panel-headline">「伝統と狙撃の融合」：マタギの魂を宿すマークの進化</h3>
@@ -515,7 +558,7 @@
                       <line x1="36" y1="36" x2="84" y2="84" stroke="#0F172A" stroke-width="2.2" />
                       <circle cx="60" cy="60" r="6" fill="#8B2A7D" />
                     </svg>
-                    <span class="emblem-slot-label">CURRENT EMBLEM // ASSET SLOT</span>
+                    <span class="emblem-slot-label">CURRENT EMBLEM</span>
                   </div>
                 </div>
                 <h4 class="logo-version-title">CURRENT EMBLEM</h4>
@@ -526,7 +569,7 @@
             </div>
 
             <div class="behind-bottom-editorial">
-              <h4 class="behind-sub-heading">MATAGI CULTURE &amp; BACKGROUND // マタギ文化の背景</h4>
+              <h4 class="behind-sub-heading">MATAGI CULTURE · マタギ文化の背景</h4>
               <div class="behind-two-col-text">
                 <p>
                   マタギは単なる猟師ではなく、山への感謝と共生を尊ぶ特別な存在。その精神を受け継ぎ、チームの誇りとして二つの武器を重ねたエンブレムには、厳冬期の秋田の山々を生き抜く知恵と、一撃に全神経を集中させる狙撃手の美学が込められています。
@@ -541,7 +584,7 @@
           <!-- [NOTE 02] BEAR STICKERS（クマキャラクター図鑑） -->
           <article class="unsorted-note-block">
             <div class="note-block-header">
-              <span class="note-index-pill">NOTE 02 // BEAR STICKERS</span>
+              <span class="note-index-pill">NOTE 02 · BEAR STICKERS</span>
               <span class="note-ja-label">クマキャラクター紹介</span>
             </div>
             <h3 class="behind-panel-headline">「個性豊かな森の狩人たち」：選手別クマキャラクター図鑑</h3>
@@ -553,7 +596,7 @@
               <article class="bear-profile-card">
                 <div class="bear-sticker-thumb">BEAR #01</div>
                 <div class="bear-info">
-                  <span class="bear-player-tag">MOTIF // EVA</span>
+                  <span class="bear-player-tag">EVA</span>
                   <h4 class="bear-char-title">双眼鏡の偵察グマ</h4>
                   <p class="bear-char-desc">趣味のバードウォッチングと、戦況を冷静に見渡すオーダー力を表現。首から下げた愛用の双眼鏡がトレードマーク。</p>
                 </div>
@@ -562,7 +605,7 @@
               <article class="bear-profile-card">
                 <div class="bear-sticker-thumb">BEAR #02</div>
                 <div class="bear-info">
-                  <span class="bear-player-tag">MOTIF // MARK2</span>
+                  <span class="bear-player-tag">MARK2</span>
                   <h4 class="bear-char-title">盆栽と精密狙撃グマ</h4>
                   <p class="bear-char-desc">休日の日課である盆栽の手入れのように、1ミリ単位の精密なエイムを追求する職人気質のクマ。</p>
                 </div>
@@ -571,7 +614,7 @@
               <article class="bear-profile-card">
                 <div class="bear-sticker-thumb">BEAR #03</div>
                 <div class="bear-info">
-                  <span class="bear-player-tag">MOTIF // NAGI</span>
+                  <span class="bear-player-tag">NAGI</span>
                   <h4 class="bear-char-title">温泉手ぬぐい突撃グマ</h4>
                   <p class="bear-char-desc">秋田の秘湯巡りが大好きな一面を反映。頭に乗せた手ぬぐいとは裏腹に、前線を切り開く大胆な突破力を誇る。</p>
                 </div>
@@ -580,7 +623,7 @@
               <article class="bear-profile-card">
                 <div class="bear-sticker-thumb">BEAR #04</div>
                 <div class="bear-info">
-                  <span class="bear-player-tag">MOTIF // KOJIRO</span>
+                  <span class="bear-player-tag">KOJIRO</span>
                   <h4 class="bear-char-title">きりたんぽ補給グマ</h4>
                   <p class="bear-char-desc">郷土料理づくりが得意なムードメーカー。味方のピンチにすかさず駆けつけ、的確なカバーでチームを支える。</p>
                 </div>
@@ -591,7 +634,7 @@
           <!-- [NOTE 03] COLLABORATION（地域連携の軌跡） -->
           <article class="unsorted-note-block">
             <div class="note-block-header">
-              <span class="note-index-pill">NOTE 03 // COLLABORATION</span>
+              <span class="note-index-pill">NOTE 03 · COLLABORATION</span>
               <span class="note-ja-label">地域連携の軌跡</span>
             </div>
             <h3 class="behind-panel-headline">「秋田の街と共に歩む」：異業種コラボレーション制作秘話</h3>
@@ -638,7 +681,7 @@
           </div>
           <h2 class="memory-board-title">PHOTO ARCHIVES</h2>
           <p class="memory-board-desc">
-            秋田の拠点から世界のステージへ。5年間の挑戦を刻んだ公式フォトアーカイブ（クリックで拡大）。
+            秋田の拠点から世界のステージへ。5年間の挑戦を刻んだ公式フォトアーカイブ。
           </p>
         </div>
 
@@ -1030,6 +1073,19 @@
           </div>
         </div>
       </div>
+
+      <!-- SP 専用：サポーター一覧の開閉ボタン（13名以上の場合のみ JS で表示） -->
+      <div class="sp-supporters-toggle-wrap" id="spSupportersToggleWrap" hidden>
+        <button
+          type="button"
+          id="spSupportersToggleBtn"
+          class="sp-supporters-toggle-btn"
+          aria-expanded="false"
+        >
+          <span id="spSupportersToggleLabel">すべてのサポーターを見る</span>
+          <span class="sp-supporters-toggle-arrow" aria-hidden="true">↓</span>
+        </button>
+      </div>
     </section>
 
     <!-- [SECTION 09] OFFICIAL GOODS STORE // 斜線2分割フルブリードルックブックバナー -->
@@ -1038,10 +1094,10 @@
         <!-- 左右2分割フルスクリーン背景（上下斜線カット） -->
         <div class="goods-split-bg" aria-hidden="true">
           <div class="goods-half-slot">
-            <img src="./img/goods-left.webp" alt="5th Uniform">
+            <img src="./img/goods-left.webp" alt="5th Uniform" loading="lazy" decoding="async">
           </div>
           <div class="goods-half-slot">
-            <img src="./img/goods-right.webp" alt="5th Uniform">
+            <img src="./img/goods-right.webp" alt="5th Uniform" loading="lazy" decoding="async">
           </div>
           <div class="goods-dark-veil"></div>
         </div>
@@ -1100,7 +1156,7 @@
 
   </main>
 
-  <script src="./data.js?v=1.0"></script>
-  <script src="./script.js?v=1.0"></script>
+  <script src="./data.js?v=1.3"></script>
+  <script src="./script.js?v=2.0"></script>
 </body>
 </html>

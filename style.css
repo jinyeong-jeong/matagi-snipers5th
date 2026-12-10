@@ -4,14 +4,22 @@
 /* ========================================================================= */
 :root {
   --color-primary: #9A1F8B;
-  --color-primary-glow: #B829A6;
+  --color-primary-glow: #C42CAD;
   --color-paper: #FFFFFF;
   --color-charcoal: #09090B;
   --color-border: #E4E4E7;
   --font-sport: 'Bebas Neue', sans-serif;
-  --font-serif: 'Shippori Mincho', 'Noto Sans JP', serif;
-  --font-mono: 'Share Tech Mono', monospace;
+  --font-serif: 'Noto Sans JP', 'Inter', sans-serif;
+  --font-mono: 'Inter', 'Noto Sans JP', sans-serif;
   --font-sans: 'Noto Sans JP', 'Inter', sans-serif;
+
+  /* 統一タイポグラフィスケール（セクション見出し〜本文） */
+  --type-eyebrow: clamp(0.76rem, 0.9vw, 0.84rem);
+  --type-section-h2: clamp(3.15rem, 6.6vw, 5.6rem);
+  --type-section-lead: clamp(0.9rem, 1.05vw, 1rem);
+  --type-sub-h3: clamp(1.3rem, 2.1vw, 1.72rem);
+  --type-card-h4: clamp(1.02rem, 1.35vw, 1.18rem);
+  --type-body: clamp(0.91rem, 1.02vw, 0.98rem);
 }
 /* Reset & Base */
 *,
@@ -1281,7 +1289,7 @@ body.theme-light .nav-progress-track {
   margin: 0;
   z-index: 2;
   scroll-snap-align: start;
-  background-color: #050507;
+  background-color: #000000;
   padding: 1.5rem 0 0;
   border-top: none;
   border-bottom: none;
@@ -2435,10 +2443,6 @@ body.site-body {
   border-radius: 0;
   padding: 1.35rem;
   gap: 1.25rem;
-  transition: border-color 0.22s ease;
-}
-.bear-profile-card:hover {
-  border-color: #8B2A7D;
 }
 .bear-sticker-thumb {
   width: 5.5rem;
@@ -3752,10 +3756,10 @@ body.site-body {
 /* 08 CROWDFUNDING SUPPORTERS — 3段交差無限マーキー・サポーターウォール */
 .supporters-stream-section {
   position: relative;
-  background-color: #0E0E14;
+  background-color: #000000;
   color: #FFFFFF;
   padding: 5.5rem 0 5.5rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-top: none;
   overflow: hidden;
 }
 .supporters-header-wrap {
@@ -4440,14 +4444,6 @@ body.theme-light .nav-external-portal {
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
-}
-.iv-gm-num {
-  font-family: var(--font-sport);
-  font-size: clamp(4.2rem, 6.5vw, 6.4rem);
-  line-height: 0.84;
-  letter-spacing: 0.02em;
-  color: #9A1F8B;
-  user-select: none;
 }
 .iv-white-box .commander-meta-row {
   justify-content: flex-start;
@@ -5272,8 +5268,15 @@ body.theme-light .nav-external-portal {
   grid-auto-rows: max-content;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem;
-  padding-right: 0.25rem;
+  padding-right: 0;
   overflow-y: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.full-modal-grid::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
 }
 @media (min-width: 768px) {
   .full-modal-grid {
@@ -5473,7 +5476,7 @@ body.theme-light .nav-external-portal {
   color: #FFFFFF;
 }
 #sec-crowdfunding.supporters-stream-section {
-  background-color: #050507;
+  background-color: #000000;
 }
 .supporters-thanks-lead {
   display: flex;
@@ -5526,5 +5529,1287 @@ body.theme-light .nav-external-portal {
   .patron-marquee-track.track-right,
   .patron-marquee-track.track-left-slow {
     animation: none;
+  }
+}
+
+/* ========================================================================= */
+/* [SP / TABLET] ハンバーガーメニュー & モバイル専用サポーター縦積み表示         */
+/* ========================================================================= */
+@media (max-width: 1024px) {
+  .header-right-meta {
+    display: none;
+  }
+}
+@media (max-width: 479px) {
+  .editorial-header {
+    padding: 1rem 1.15rem;
+  }
+  .header-logo-group {
+    gap: 0.45rem;
+  }
+  .header-logo-title {
+    font-size: 1.4rem;
+  }
+  .header-subtext {
+    font-size: 0.74rem;
+    letter-spacing: 0.05em;
+  }
+}
+.sp-menu-btn {
+  pointer-events: auto;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  flex-shrink: 0;
+  background-color: rgba(0, 0, 0, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 0;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+.sp-menu-bar {
+  display: block;
+  width: 18px;
+  height: 2px;
+  background-color: #FFFFFF;
+  transition: background-color 0.2s ease;
+}
+body.theme-light .sp-menu-btn {
+  background-color: rgba(255, 255, 255, 0.92);
+  border-color: rgba(0, 0, 0, 0.2);
+}
+body.theme-light .sp-menu-bar {
+  background-color: #000000;
+}
+.sp-menu-btn:focus-visible {
+  outline: 2px solid #9A1F8B;
+  outline-offset: 2px;
+}
+@media (min-width: 1025px) {
+  .sp-menu-btn,
+  .sp-nav-drawer {
+    display: none;
+  }
+}
+
+/* SP フルスクリーン・ナビゲーションドロワー（モーダル群と統一のブラックシアター） */
+.sp-nav-drawer {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  background-color: #000000;
+  color: #FFFFFF;
+  border-top: 3px solid #9A1F8B;
+  padding: 1.25rem 1.25rem 2rem;
+  overflow-y: auto;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition: opacity 0.22s ease, transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.sp-nav-drawer[hidden] {
+  display: none;
+}
+.sp-nav-drawer.is-open {
+  opacity: 1;
+  transform: translateY(0);
+}
+.sp-nav-header {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.sp-nav-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: #9A1F8B;
+}
+.sp-nav-title {
+  margin-top: 0.2rem;
+  font-family: var(--font-sport);
+  font-size: 1.9rem;
+  line-height: 0.95;
+  letter-spacing: 0.06em;
+  color: #FFFFFF;
+}
+.sp-nav-close {
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 0;
+  color: #FFFFFF;
+  font-size: 1.15rem;
+  cursor: pointer;
+}
+.sp-nav-close:focus-visible {
+  outline: 2px solid #9A1F8B;
+  outline-offset: 2px;
+}
+.sp-nav-list {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.75rem;
+}
+.sp-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 50px;
+  padding: 0.7rem 0.4rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  border-left: 2px solid transparent;
+  text-decoration: none;
+  font-family: var(--font-sport);
+  font-size: 1.5rem;
+  letter-spacing: 0.06em;
+  color: #D4D4D8;
+  transition: color 0.18s ease, border-color 0.18s ease, padding-left 0.18s ease;
+}
+.sp-nav-num {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: #71717A;
+}
+.sp-nav-item.is-active {
+  color: #FFFFFF;
+  border-left-color: #9A1F8B;
+  padding-left: 0.9rem;
+}
+.sp-nav-item.is-active .sp-nav-num {
+  color: #9A1F8B;
+}
+.sp-nav-footer {
+  flex: 0 0 auto;
+  margin-top: 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+.sp-nav-external {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 1.15rem;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  color: #FFFFFF;
+  text-decoration: none;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+.sp-nav-meta {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.1em;
+  color: #71717A;
+  text-align: center;
+}
+
+/* SP（< 768px）：08 SUPPORTERS のお名前をコンパクト2列縦積み＋12名超過時トグルで表示 */
+.sp-supporters-toggle-wrap {
+  display: none;
+}
+@media (max-width: 767px) {
+  #sec-crowdfunding.supporters-stream-section {
+    padding: 4.5rem 0 4.75rem;
+  }
+  #sec-crowdfunding .patron-marquee-stage {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+    max-width: 26rem;
+    margin: 0 auto;
+    padding: 0 1.15rem;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+  #sec-crowdfunding .patron-marquee-row,
+  #sec-crowdfunding .patron-marquee-track {
+    display: contents;
+    animation: none;
+    transform: none;
+  }
+  #sec-crowdfunding .patron-tag-chip {
+    min-width: 0;
+    width: 100%;
+    min-height: 44px;
+    justify-content: center;
+    padding: 0.6rem 0.55rem;
+    background-color: #111118;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 0.88rem;
+    line-height: 1.4;
+    text-align: center;
+    white-space: normal;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  #sec-crowdfunding .patron-tag-chip[aria-hidden="true"],
+  #sec-crowdfunding .patron-tag-chip.is-stamp,
+  #sec-crowdfunding .patron-tag-chip.is-accent {
+    display: none;
+  }
+  #sec-crowdfunding .patron-marquee-stage:not(.is-sp-expanded) .patron-tag-chip.is-sp-extra {
+    display: none;
+  }
+  .sp-supporters-toggle-wrap {
+    display: block;
+    max-width: 26rem;
+    margin: 1.15rem auto 0;
+    padding: 0 1.15rem;
+  }
+  .sp-supporters-toggle-wrap[hidden] {
+    display: none;
+  }
+  .sp-supporters-toggle-btn {
+    width: 100%;
+    min-height: 48px;
+    padding: 0.75rem 1.1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    background-color: transparent;
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    border-radius: 0;
+    color: #FFFFFF;
+    font-family: var(--font-sans);
+    font-size: 0.88rem;
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+  }
+  .sp-supporters-toggle-btn:focus-visible {
+    outline: 2px solid #9A1F8B;
+    outline-offset: 2px;
+  }
+  .sp-supporters-toggle-arrow {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    color: #9A1F8B;
+    transition: transform 0.2s ease;
+  }
+  .sp-supporters-toggle-btn.is-expanded .sp-supporters-toggle-arrow {
+    transform: rotate(180deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sp-nav-drawer {
+    transition: none;
+    transform: none;
+  }
+}
+
+/* ========================================================================= */
+/* [SP / MOBILE POLISH] SNS 流入向けスマートフォン最適化（<= 959px / <= 767px） */
+/* ========================================================================= */
+
+/* 固定ヘッダーにアンカー遷移先が隠れないようスクロール余白を確保 */
+@media (max-width: 1024px) {
+  section[id]:not(#sec-home) {
+    scroll-margin-top: 68px;
+  }
+}
+
+/* 03 HISTORY（SP）：年度タブ44px確保・カウンター1行固定・要約全文表示・全幅CTA */
+@media (max-width: 959px) {
+  #sec-history .history-arc-item {
+    min-height: 44px;
+  }
+  #sec-history .history-top-bar {
+    flex-wrap: nowrap;
+    gap: 0.75rem;
+  }
+  #sec-history .history-wide-top-kicker {
+    font-size: 0.78rem;
+    letter-spacing: 0.12em;
+    min-width: 0;
+  }
+  #sec-history .history-year-counter {
+    white-space: nowrap;
+    flex-shrink: 0;
+    font-size: 0.84rem;
+  }
+  #sec-history .history-wide-summary {
+    display: block;
+    -webkit-line-clamp: unset;
+    overflow: visible;
+    font-size: 0.94rem;
+    line-height: 1.75;
+  }
+  #sec-history .history-detail-cta {
+    width: 100%;
+    min-height: 50px;
+    justify-content: space-between;
+  }
+}
+
+/* 04 INTERVIEW / 05 UNSORTED NOTES / 06 ARCHIVES / モーダル群の SP 最適化 */
+@media (max-width: 767px) {
+  /* 04 INTERVIEW PART 02：選手カットアウトと左右44pxボタンの干渉解消＆下部ライン整理 */
+  #sec-interview .iv-carousel-side-btn {
+    width: 44px;
+    height: 44px;
+    z-index: 20;
+    background-color: rgba(0, 0, 0, 0.78);
+  }
+  #sec-interview .iv-slanted-card[data-slot="0"] {
+    --iv-visual-scale: 0.8;
+    width: 216px;
+    height: 300px;
+  }
+  #sec-interview .iv-spotlight-center-prism {
+    display: none;
+  }
+  #sec-interview .iv-spotlight-band {
+    bottom: 0;
+  }
+  #sec-interview .iv-speech-box {
+    margin-top: 0.5rem;
+    padding-top: 1.5rem;
+  }
+
+  /* 05 UNSORTED NOTES：NOTE 02 クマ図鑑カードを縦積み構成にし本文幅を十分確保 */
+  #sec-behind.unsorted-notes-section {
+    padding: 4.5rem 1.15rem 5rem;
+  }
+  #sec-behind .unsorted-note-block + .unsorted-note-block {
+    margin-top: 3.75rem;
+    padding-top: 3.75rem;
+  }
+  #sec-behind .bear-profile-card {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.9rem;
+    padding: 1.25rem;
+  }
+  #sec-behind .bear-sticker-thumb {
+    width: 100%;
+    height: 3.25rem;
+    justify-content: flex-start;
+    padding: 0 1rem;
+    font-size: 0.84rem;
+    letter-spacing: 0.14em;
+  }
+  #sec-behind .bear-profile-body {
+    width: 100%;
+  }
+  #sec-behind .bear-profile-body p {
+    font-size: 0.94rem;
+    line-height: 1.8;
+    word-break: auto-phrase;
+  }
+
+  /* 06 ARCHIVES：キャプション視認性強化・1文字孤立防止・全年度CTAボタン1行整形 */
+  #sec-archives .polaroid-photo-box::after {
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.25) 0%, rgba(0, 0, 0, 0.18) 34%, rgba(0, 0, 0, 0.82) 72%, rgba(0, 0, 0, 0.96) 100%);
+  }
+  #sec-archives .polaroid-caption-area {
+    padding: 1rem 1.05rem;
+  }
+  #sec-archives .polaroid-hand-note {
+    font-size: 0.96rem;
+    line-height: 1.48;
+    word-break: auto-phrase;
+    text-wrap: balance;
+    text-shadow: 0 2px 10px rgba(0, 0, 0, 0.95);
+  }
+  #sec-archives .archive-more-btn {
+    width: 100%;
+    flex-wrap: nowrap;
+    justify-content: space-between;
+    gap: 0.65rem;
+    padding: 1rem 1.15rem;
+    min-height: 52px;
+  }
+  #sec-archives .archive-btn-kicker,
+  #sec-archives .archive-btn-divider {
+    display: none;
+  }
+  #sec-archives .archive-btn-label {
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+
+  /* モーダル共通（#historyZigzagModal & #fullArchiveModal）：ヘッダー1行化・横スクロール1段タブ・44px閉じるボタン */
+  .zz-modal-shell,
+  .full-modal-window {
+    padding: 1.15rem 1.15rem 1.25rem;
+  }
+  .zz-modal-header,
+  .full-modal-header {
+    padding-bottom: 0.85rem;
+  }
+  .zz-head-kicker,
+  .full-modal-tag {
+    font-size: 0.64rem;
+    letter-spacing: 0.11em;
+    white-space: nowrap;
+  }
+  .zz-head-title,
+  .full-modal-title {
+    font-size: 1.85rem;
+  }
+  .zz-head-sub {
+    font-size: 0.8rem;
+  }
+  .zz-close-btn,
+  .full-modal-close {
+    flex-shrink: 0;
+    width: 44px;
+    height: 44px;
+  }
+  .zz-year-tabs,
+  .full-modal-filters {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    gap: 1.25rem;
+    margin: 0.65rem 0 0.9rem;
+    padding-bottom: 0;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  .zz-year-tabs::-webkit-scrollbar,
+  .full-modal-filters::-webkit-scrollbar {
+    display: none;
+  }
+  .zz-year-tab,
+  .year-filter-btn {
+    flex: 0 0 auto;
+    min-height: 44px;
+    align-items: center;
+    padding: 0.5rem 0.1rem;
+    font-size: 1.25rem;
+  }
+  .zz-scroll-track {
+    padding: 1.5rem 0 4rem;
+    gap: 3rem;
+  }
+  .zz-row-watermark {
+    display: none;
+  }
+  .zz-press-outlet {
+    font-size: 1.24rem;
+    word-break: auto-phrase;
+  }
+  .zz-text-col h4 {
+    font-size: 1.08rem;
+  }
+  .zz-text-col p {
+    font-size: 0.9rem;
+    line-height: 1.8;
+  }
+  .full-modal-grid {
+    gap: 1rem 0.75rem;
+  }
+  .archive-vault-item h4 {
+    font-size: 0.82rem;
+    line-height: 1.48;
+    word-break: auto-phrase;
+  }
+  .lightbox-nav-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  /* SP セクションタイトル中央揃え統一（02・04・05・06・07・08）＆ 4段階タイポ階層 */
+  #sec-message .message-title-header,
+  #sec-interview .torn-section-header,
+  #sec-behind .unsorted-header,
+  #sec-archives .memory-board-header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+  #sec-message .section-index-badge,
+  #sec-interview .section-index-badge,
+  #sec-behind .section-index-badge,
+  #sec-archives .section-index-badge {
+    justify-content: center;
+  }
+
+  /* Tier 1（大見出し H2）：全セクション 3.25rem（52px）で統一し小見出しとの明確な差を確保 */
+  #sec-message .message-display-en,
+  #sec-interview .torn-main-title,
+  #sec-behind .unsorted-main-title,
+  #sec-archives .memory-board-title,
+  #sec-partners .editorial-section-title,
+  #sec-crowdfunding .editorial-section-title {
+    font-size: 3.25rem;
+    line-height: 0.94;
+    text-align: center;
+  }
+  #sec-behind .unsorted-kana {
+    display: block;
+    margin: 0.45rem 0 0;
+    font-size: 0.8rem;
+  }
+  #sec-message .message-display-jp,
+  #sec-interview .torn-sub-desc,
+  #sec-behind .unsorted-subtitle,
+  #sec-archives .memory-board-desc {
+    margin-left: auto;
+    margin-right: auto;
+    text-align: center;
+    font-size: 0.92rem;
+    line-height: 1.75;
+    text-wrap: balance;
+    word-break: auto-phrase;
+  }
+  #sec-message .message-display-jp {
+    font-size: 1.15rem;
+    font-weight: 800;
+  }
+
+  /* Tier 2（中見出し H3：パート・章タイトル）：1.32rem（21px） */
+  #sec-interview .iv-part-heading,
+  #sec-behind .behind-panel-headline {
+    font-size: 1.32rem;
+    line-height: 1.42;
+    word-break: auto-phrase;
+  }
+
+  /* Tier 3（小見出し H4：人物名・カード見出し・引用）：H3 より小さく逆転を解消 */
+  #sec-interview .iv-white-box .commander-name {
+    font-size: 1.2rem;
+    line-height: 1.35;
+  }
+  #sec-interview .iv-white-box .commander-quote {
+    font-size: 1.02rem;
+    font-weight: 700;
+    line-height: 1.65;
+    color: #F4F4F5;
+    padding-left: 0.85rem;
+    border-left: 2px solid #9A1F8B;
+  }
+  #sec-interview .iv-showcase-name {
+    font-size: 1.45rem;
+    line-height: 1.2;
+  }
+  #sec-behind .logo-version-title,
+  #sec-behind .behind-sub-heading,
+  #sec-behind .bear-char-title,
+  #sec-behind .collab-author,
+  #sec-behind .collab-log-item h4 {
+    font-size: 1.06rem;
+    line-height: 1.42;
+  }
+
+  /* Tier 4（本文テキスト）：0.91rem（14.5px）で小見出しと明確に差別化 */
+  #sec-message .message-body-text,
+  #sec-interview .iv-white-box .commander-body-copy p,
+  #sec-interview .iv-speech-box .iv-showcase-story,
+  #sec-behind .unsorted-note-block p,
+  #sec-behind .behind-two-col-text,
+  #sec-behind .collab-essay-col p,
+  #sec-behind .bear-char-desc {
+    font-size: 0.91rem;
+    line-height: 1.85;
+  }
+}
+
+/* ========================================================================= */
+/* [CLEAN REFINEMENT] 装飾の削ぎ落とし・パープルアトモスフィア・一覧性向上      */
+/* ========================================================================= */
+
+/* 1. 過剰な背景ウォーターマーク・装飾ライン・破線チップを撤去し2フォントで整頓 */
+.editorial-bg-watermark,
+.iv-stage-watermark,
+.zz-row-watermark,
+.index-badge-line {
+  display: none;
+}
+.section-index-badge {
+  gap: 0.55rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+}
+.patron-tag-chip.is-stamp {
+  background-color: rgba(196, 44, 173, 0.1);
+  border: 1px solid rgba(196, 44, 173, 0.28);
+  color: #E295D6;
+}
+
+/* 3. 純黒背景＋ブランドパープルのアトモスフィアグロー＆大胆なパープル大見出し */
+#sec-interview.torn-interview-section,
+#sec-archives.memory-board-section,
+#sec-crowdfunding.supporters-stream-section {
+  position: relative;
+  overflow: hidden;
+}
+.full-archive-modal {
+  z-index: 95;
+}
+.archive-lightbox {
+  z-index: 105;
+}
+#sec-interview.torn-interview-section::before,
+#sec-archives.memory-board-section::before,
+#sec-crowdfunding.supporters-stream-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+#sec-interview.torn-interview-section::before {
+  background:
+    radial-gradient(ellipse 60% 35% at 88% 8%, rgba(184, 38, 162, 0.3) 0%, transparent 64%),
+    radial-gradient(ellipse 75% 36% at 18% 92%, rgba(184, 38, 162, 0.34) 0%, transparent 66%);
+}
+#sec-archives.memory-board-section::before {
+  background:
+    radial-gradient(ellipse 72% 52% at 90% 96%, rgba(196, 44, 173, 0.42) 0%, rgba(154, 31, 139, 0.14) 48%, transparent 74%);
+}
+#sec-crowdfunding.supporters-stream-section::before {
+  background:
+    radial-gradient(ellipse 78% 58% at 50% 100%, rgba(188, 40, 166, 0.34) 0%, rgba(154, 31, 139, 0.1) 50%, transparent 76%);
+}
+#sec-interview .torn-section-header,
+#sec-interview .iv-unified-stage,
+#sec-archives .memory-board-inner,
+#sec-crowdfunding .supporters-header-wrap,
+#sec-crowdfunding .patron-marquee-stage,
+#sec-crowdfunding .sp-supporters-toggle-wrap {
+  position: relative;
+  z-index: 2;
+}
+#sec-interview .torn-main-title,
+#sec-archives .memory-board-title,
+#sec-partners .editorial-section-title,
+#sec-crowdfunding .editorial-section-title {
+  color: #FFFFFF;
+}
+
+/* 4. 06 ARCHIVES：写真上のスタンプ・文字オーバーレイを廃止しクリーンな3列カードへ */
+#sec-archives .polaroid-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.75rem 1.35rem;
+}
+@media (min-width: 640px) {
+  #sec-archives .polaroid-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (min-width: 960px) {
+  #sec-archives .polaroid-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 2rem 1.5rem;
+  }
+}
+#sec-archives .polaroid-card,
+#sec-archives .polaroid-card.is-span-4,
+#sec-archives .polaroid-card.is-span-5,
+#sec-archives .polaroid-card.is-span-6,
+#sec-archives .polaroid-card.is-span-7,
+#sec-archives .polaroid-card.is-span-8,
+#sec-archives .polaroid-card.is-anniv-card {
+  grid-column: span 1;
+  display: flex;
+  flex-direction: column;
+  height: auto;
+  min-height: 0;
+  background-color: transparent;
+  border: none;
+  padding: 0;
+  box-shadow: none;
+  transform: none;
+  overflow: visible;
+}
+#sec-archives .polaroid-frame,
+#sec-archives .polaroid-card.is-span-5 .polaroid-frame,
+#sec-archives .polaroid-card.is-span-7 .polaroid-frame,
+#sec-archives .polaroid-card.is-span-8 .polaroid-frame,
+#sec-archives .is-anniv-card .polaroid-frame {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: auto;
+  background-color: transparent;
+  border: none;
+  overflow: visible;
+}
+#sec-archives .polaroid-card:hover .polaroid-frame {
+  background-color: transparent;
+  border: none;
+}
+#sec-archives .polaroid-photo-box {
+  position: relative;
+  width: 100%;
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background-color: #0A0A0D;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: border-color 0.24s ease;
+}
+#sec-archives .polaroid-card:hover .polaroid-photo-box {
+  border-color: var(--color-primary-glow);
+}
+#sec-archives .polaroid-photo-box::after,
+#sec-archives .photo-tag-stamp {
+  display: none;
+}
+#sec-archives .polaroid-caption-area {
+  position: static;
+  padding: 0.7rem 0 0;
+  gap: 0.22rem;
+  background: transparent;
+}
+#sec-archives .polaroid-date {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  color: #71717A;
+}
+#sec-archives .polaroid-hand-note {
+  font-size: 0.96rem;
+  font-weight: 700;
+  line-height: 1.48;
+  color: #F4F4F5;
+  text-shadow: none;
+  word-break: auto-phrase;
+}
+.sp-archive-more-overlay {
+  display: none;
+}
+@media (max-width: 767px) {
+  /* SP は2×2（4枚）グリッド＋4枚目「+N / ALL PHOTOS →」オーバーレイで直感誘導（下部ボタン不要） */
+  #sec-archives .polaroid-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.55rem;
+  }
+  #sec-archives .polaroid-grid .polaroid-card:nth-child(n + 5) {
+    display: none;
+  }
+  #sec-archives .polaroid-caption-area,
+  #sec-archives .archive-more-action {
+    display: none;
+  }
+  #sec-archives .polaroid-photo-box {
+    aspect-ratio: 4 / 3;
+  }
+  #sec-archives .polaroid-grid .polaroid-card:nth-child(4) .polaroid-photo-box {
+    border-color: rgba(196, 44, 173, 0.7);
+  }
+  .sp-archive-more-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.25rem;
+    background: linear-gradient(145deg, rgba(0, 0, 0, 0.72) 0%, rgba(74, 14, 66, 0.82) 100%);
+    pointer-events: none;
+  }
+  .sp-archive-more-count {
+    font-family: var(--font-sport);
+    font-size: 2.65rem;
+    line-height: 0.92;
+    letter-spacing: 0.04em;
+    color: #FFFFFF;
+  }
+  .sp-archive-more-label {
+    font-family: var(--font-sans);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    color: #F4F4F5;
+  }
+}
+@media (min-width: 768px) and (max-width: 959px) {
+  /* タブレット2列表示時は8枚（2×4）に揃えて最終行の余り枠を防止 */
+  #sec-archives .polaroid-grid .polaroid-card:nth-child(n + 9) {
+    display: none;
+  }
+}
+
+/* 5. 07 PARTNERS：縦8段スクロールを横グリッド（PC 4×2 ／ SP 2×4）へコンパクト集約 */
+#sec-partners.partners-showcase-section {
+  min-height: 0;
+  padding: 4.5rem 1.25rem 5rem;
+  background-color: #000000;
+}
+@media (min-width: 1025px) and (max-width: 1580px) {
+  #sec-partners.partners-showcase-section {
+    padding-left: 2.5rem;
+    padding-right: 14rem;
+  }
+}
+#sec-partners .partners-showcase-header {
+  margin-bottom: 2.75rem;
+}
+#sec-partners .partners-lead-desc {
+  font-size: 0.9rem;
+  color: #71717A;
+}
+#sec-partners .partner-tier-list {
+  max-width: 68rem;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 2rem 1.5rem;
+  align-items: center;
+  justify-items: center;
+}
+@media (min-width: 768px) {
+  #sec-partners .partner-tier-list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2.75rem 2.5rem;
+  }
+}
+#sec-partners .partner-tier-row {
+  width: 100%;
+  padding: 0;
+  margin: 0;
+}
+#sec-partners .partner-tier-row::after {
+  display: none;
+}
+#sec-partners .partner-tier-inner {
+  width: 100%;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+#sec-partners .partner-logo-stage {
+  padding: 0.4rem 0.5rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+#sec-partners .partner-logo-light-plate {
+  padding: 0.45rem 0.9rem;
+  border-radius: 3px;
+  box-shadow: none;
+}
+#sec-partners .partner-logo-img {
+  max-width: 100%;
+  width: auto;
+  object-fit: contain;
+}
+#sec-partners .partner-logo--gigacrysta { height: 1.55rem; }
+#sec-partners .partner-logo--rohto { height: 2.15rem; }
+#sec-partners .partner-logo--denba { height: 2.1rem; }
+#sec-partners .partner-logo--sokunosuke { height: 2.25rem; }
+#sec-partners .partner-logo--hiraga { height: 2.15rem; }
+#sec-partners .partner-logo--keigo { height: 2.3rem; }
+#sec-partners .partner-logo--steelseries { height: 1.55rem; }
+#sec-partners .partner-logo--afm { height: 2.5rem; }
+@media (min-width: 768px) {
+  #sec-partners .partner-logo--gigacrysta { height: 1.9rem; }
+  #sec-partners .partner-logo--rohto { height: 2.65rem; }
+  #sec-partners .partner-logo--denba { height: 2.55rem; }
+  #sec-partners .partner-logo--sokunosuke { height: 2.85rem; }
+  #sec-partners .partner-logo--hiraga { height: 2.6rem; }
+  #sec-partners .partner-logo--keigo { height: 2.75rem; }
+  #sec-partners .partner-logo--steelseries { height: 1.85rem; }
+  #sec-partners .partner-logo--afm { height: 3.1rem; }
+}
+
+/* ========================================================================= */
+/* [UNIFIED SECTION HEADER & TYPOGRAPHY SYSTEM]                              */
+/* 全コンテンツセクション（02・04・05・06・07・08）のタイトル／本文スタイル統一   */
+/* ========================================================================= */
+
+/* セクション区切り余白と境界ラインを統一 */
+#sec-message.message-clean-section,
+#sec-interview.torn-interview-section,
+#sec-behind.unsorted-notes-section,
+#sec-archives.memory-board-section,
+#sec-partners.partners-showcase-section,
+#sec-crowdfunding.supporters-stream-section {
+  padding-top: clamp(4.75rem, 8vw, 7rem);
+  padding-bottom: clamp(4.75rem, 8vw, 6.75rem);
+}
+#sec-archives.memory-board-section,
+#sec-partners.partners-showcase-section {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* 共通セクションヘッダー構造（PC・SP ともに中央揃え＋下部40pxアクセントバーで新セクション開始を明示） */
+#sec-message .message-title-header,
+#sec-interview .torn-section-header,
+#sec-behind .unsorted-header,
+#sec-archives .memory-board-header,
+#sec-partners .partners-showcase-header,
+#sec-crowdfunding .supporters-header-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 52rem;
+  margin-left: auto;
+  margin-right: auto;
+  margin-bottom: clamp(2.5rem, 4.5vw, 3.75rem);
+  padding-left: 1.25rem;
+  padding-right: 1.25rem;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+#sec-message .message-title-header::after,
+#sec-interview .torn-section-header::after,
+#sec-behind .unsorted-header::after,
+#sec-archives .memory-board-header::after,
+#sec-partners .partners-showcase-header::after,
+#sec-crowdfunding .supporters-header-wrap::after {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 2px;
+  margin-top: 1.35rem;
+  background-color: var(--color-primary);
+}
+#sec-interview .torn-section-header::after,
+#sec-archives .memory-board-header::after,
+#sec-partners .partners-showcase-header::after,
+#sec-crowdfunding .supporters-header-wrap::after {
+  background-color: var(--color-primary-glow);
+}
+
+/* [TITLE 1] セクション番号・アイブロウ */
+#sec-message .section-index-badge,
+#sec-interview .section-index-badge,
+#sec-behind .section-index-badge,
+#sec-archives .section-index-badge,
+#sec-partners .section-index-badge,
+#sec-crowdfunding .section-index-badge {
+  justify-content: center;
+  margin-bottom: 0.75rem;
+  font-family: var(--font-sans);
+  font-size: var(--type-eyebrow);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--color-primary);
+}
+#sec-interview .section-index-badge,
+#sec-archives .section-index-badge,
+#sec-partners .section-index-badge,
+#sec-crowdfunding .section-index-badge {
+  color: var(--color-primary-glow);
+}
+
+/* [TITLE 2] セクション大見出し H2（全セクション完全同一サイズ・行間） */
+#sec-message .message-display-en,
+#sec-interview .torn-main-title,
+#sec-behind .unsorted-main-title,
+#sec-archives .memory-board-title,
+#sec-partners .editorial-section-title,
+#sec-crowdfunding .editorial-section-title {
+  font-family: var(--font-sport);
+  font-size: var(--type-section-h2);
+  font-weight: 400;
+  line-height: 0.94;
+  letter-spacing: 0.03em;
+  text-align: center;
+  margin-bottom: 0.75rem;
+}
+#sec-message .message-display-en,
+#sec-behind .unsorted-main-title {
+  color: #000000;
+}
+#sec-interview .torn-main-title,
+#sec-archives .memory-board-title,
+#sec-partners .editorial-section-title,
+#sec-crowdfunding .editorial-section-title {
+  color: #FFFFFF;
+}
+#sec-behind .unsorted-kana {
+  display: block;
+  margin: 0.45rem 0 0;
+  font-family: var(--font-sans);
+  font-size: 0.82rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: #71717A;
+}
+
+/* [TITLE 3] セクション導入リード文 */
+#sec-interview .torn-sub-desc,
+#sec-behind .unsorted-subtitle,
+#sec-archives .memory-board-desc,
+#sec-partners .partners-lead-desc,
+#sec-crowdfunding .section-sub-notice {
+  max-width: 40rem;
+  margin: 0 auto;
+  font-family: var(--font-sans);
+  font-size: var(--type-section-lead);
+  font-weight: 500;
+  line-height: 1.8;
+  text-align: center;
+  text-wrap: balance;
+  word-break: auto-phrase;
+}
+#sec-behind .unsorted-subtitle {
+  color: #52525B;
+}
+#sec-interview .torn-sub-desc,
+#sec-archives .memory-board-desc,
+#sec-partners .partners-lead-desc,
+#sec-crowdfunding .section-sub-notice {
+  color: #A1A1AA;
+}
+#sec-message .message-display-jp {
+  margin: 0.25rem auto 0;
+  font-family: var(--font-sans);
+  font-size: var(--type-sub-h3);
+  font-weight: 900;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  color: #000000;
+  text-align: center;
+}
+
+/* [SUBHEADING H3] パート・章タイトル統一 */
+#sec-interview .iv-part-heading,
+#sec-behind .behind-panel-headline {
+  font-family: var(--font-sans);
+  font-size: var(--type-sub-h3);
+  font-weight: 900;
+  line-height: 1.4;
+  letter-spacing: -0.02em;
+  word-break: auto-phrase;
+}
+#sec-interview .iv-part-heading {
+  color: #FFFFFF;
+}
+#sec-behind .behind-panel-headline {
+  color: #000000;
+}
+
+/* [SUBHEADING H4] 人物名・カード見出し統一 */
+#sec-behind .logo-version-title,
+#sec-behind .behind-sub-heading,
+#sec-behind .bear-char-title,
+#sec-behind .collab-author,
+#sec-behind .collab-log-item h4,
+#sec-archives .polaroid-hand-note {
+  font-family: var(--font-sans);
+  font-size: var(--type-card-h4);
+  font-weight: 800;
+  line-height: 1.45;
+  letter-spacing: -0.01em;
+}
+#sec-archives .polaroid-hand-note {
+  color: #F4F4F5;
+}
+/* 04 INTERVIEW リーダーシップ（初代GM・現GM）の氏名表示を主役サイズへ引き上げ */
+#sec-interview .iv-white-box .commander-name {
+  font-family: var(--font-sans);
+  font-size: clamp(1.7rem, 2.65vw, 2.45rem);
+  font-weight: 900;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  color: #FFFFFF;
+}
+#sec-interview .iv-white-box .commander-role {
+  display: block;
+  font-size: 0.56em;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  color: #D4D4D8;
+  margin-bottom: 0.25em;
+}
+#sec-behind .logo-version-title,
+#sec-behind .behind-sub-heading,
+#sec-behind .bear-char-title,
+#sec-behind .collab-author,
+#sec-behind .collab-log-item h4 {
+  color: #09090B;
+}
+
+/* [BODY] 全セクション本文スタイル統一（読みやすさ重視の左揃え・行間1.88） */
+#sec-message .message-body-text,
+#sec-message .message-body-text p,
+#sec-interview .iv-white-box .commander-body-copy p,
+#sec-interview .iv-speech-box .iv-showcase-story,
+#sec-behind .unsorted-note-block p,
+#sec-behind .behind-two-col-text,
+#sec-behind .collab-essay-col p,
+#sec-behind .bear-char-desc {
+  font-family: var(--font-sans);
+  font-size: var(--type-body);
+  font-weight: 400;
+  line-height: 1.88;
+  letter-spacing: 0.01em;
+}
+#sec-message .message-body-text,
+#sec-message .message-body-text p,
+#sec-behind .unsorted-note-block p,
+#sec-behind .behind-two-col-text,
+#sec-behind .collab-essay-col p,
+#sec-behind .bear-char-desc {
+  color: #3F3F46;
+}
+#sec-interview .iv-white-box .commander-body-copy p,
+#sec-interview .iv-speech-box .iv-showcase-story {
+  color: #D4D4D8;
+}
+
+/* ========================================================================= */
+/* [03 HISTORY SP] 6等分プログレスタイムライン＆自動スライド演出（<= 959px）     */
+/* ========================================================================= */
+.history-arc-bar {
+  display: none;
+}
+@keyframes historyMobileProgress {
+  0% { transform: scaleX(0); }
+  100% { transform: scaleX(1); }
+}
+@media (max-width: 959px) {
+  #sec-history .history-wide-foreground {
+    display: contents;
+  }
+  #sec-history .history-top-bar {
+    order: 1;
+    position: relative;
+    z-index: 6;
+    padding: 2.25rem 1.25rem 0.65rem;
+    gap: 0.5rem;
+  }
+  #sec-history .history-wide-top-kicker {
+    gap: 0.45rem;
+    font-size: 0.68rem;
+    letter-spacing: 0.1em;
+    white-space: nowrap;
+    min-width: 0;
+  }
+  #sec-history .history-wide-top-kicker .scope-kicker-line {
+    width: 18px;
+    flex-shrink: 0;
+  }
+  #sec-history .history-year-counter {
+    font-size: 0.72rem;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  #sec-history .history-arc-rail-aside {
+    order: 2;
+    padding: 0 1.25rem 0.85rem;
+  }
+  #sec-history .history-wide-bg-layer {
+    order: 3;
+  }
+  #sec-history .history-bottom-bar {
+    order: 4;
+    position: relative;
+    z-index: 4;
+    padding: 1.25rem 1.25rem 2.75rem;
+    border-top: none;
+  }
+  #sec-history .history-arc-items {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 0.4rem;
+    width: 100%;
+    padding: 0;
+  }
+  #sec-history .history-arc-item {
+    width: 100%;
+    min-height: 44px;
+    padding: 0.35rem 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.4rem;
+    background-color: transparent;
+    border: none;
+    color: rgba(255, 255, 255, 0.4);
+    font-size: 1.15rem;
+    letter-spacing: 0.04em;
+  }
+  #sec-history .history-arc-item.is-passed {
+    color: rgba(255, 255, 255, 0.68);
+  }
+  #sec-history .history-arc-item.is-active {
+    background-color: transparent;
+    border: none;
+    color: #FFFFFF;
+  }
+  #sec-history .history-arc-idx {
+    display: none;
+  }
+  #sec-history .history-arc-bar {
+    display: block;
+    width: 100%;
+    height: 2px;
+    background-color: rgba(255, 255, 255, 0.16);
+    overflow: hidden;
+  }
+  #sec-history .history-arc-bar-fill {
+    display: block;
+    width: 100%;
+    height: 100%;
+    background-color: var(--color-primary-glow);
+    transform-origin: left center;
+    transform: scaleX(0);
+  }
+  #sec-history .history-arc-item.is-passed .history-arc-bar-fill {
+    transform: scaleX(1);
+    background-color: rgba(196, 44, 173, 0.55);
+  }
+  #sec-history .history-arc-item.is-active .history-arc-bar-fill {
+    animation: historyMobileProgress 4.2s linear forwards;
+  }
+  #sec-history.is-auto-paused .history-arc-item.is-active .history-arc-bar-fill {
+    animation: none;
+    transform: scaleX(1);
+  }
+  #sec-history .history-wide-bg-layer {
+    cursor: pointer;
+  }
+  #sec-history .history-detail-cta {
+    border-left: 4px solid var(--color-primary-glow);
+    padding: 0.95rem 1.2rem;
+    font-size: 0.94rem;
+  }
+}
+
+/* ========================================================================= */
+/* [06 ARCHIVES SP] 100vh 固定を解除し上下余白をコンパクトに最適化              */
+/* ========================================================================= */
+@media (max-width: 959px) {
+  #sec-archives.memory-board-section {
+    min-height: 0;
+  }
+}
+@media (max-width: 767px) {
+  #sec-archives.memory-board-section {
+    padding-top: 3.75rem;
+    padding-bottom: 4rem;
+  }
+  #sec-archives .memory-board-header {
+    margin-bottom: 2rem;
   }
 }
